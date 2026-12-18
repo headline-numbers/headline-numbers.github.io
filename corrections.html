@@ -4,7 +4,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--t);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--y)}a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.wrap{width:100%;max-width:1080px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto;padding-inline:0}html,body{overflow-x:clip}
 header{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid #1C2433}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;white-space:nowrap;gap:12px;align-items:center;color:var(--t);text-decoration:none;font-weight:900;letter-spacing:-.01em}
