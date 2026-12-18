@@ -51,12 +51,15 @@ try {
     for (let k = 0; k < nLine; k++, i++) { const t = (k + 0.5) / nLine, arc = Math.sin(t * Math.PI) * 0.9;
       put(l, i, ax + (bx - ax) * t, ay + (by - ay) * t + arc, -0.2, 0.07, 0.07, 0.07, k % 3 === 0 ? 1 : 0); }
     L.push(l); }
-  // 3 — explained: a bar chart that builds up to the answer (last bar = the number)
-  { const l = make(), cell = 0.2, bars = 12; let i = 0; const per = []; let tot = 0; for (let b = 0; b < bars; b++) { per.push(b + 1); tot += b + 1; }
-    for (let b = 0; b < bars && i < N; b++) { const cnt = Math.floor((per[b] / tot) * N * 0.92); const x0 = -3.3 + b * 0.62;
-      for (let k = 0; k < cnt && i < N; k++, i++) { const layer = Math.floor(k / 4), q = k % 4;
-        put(l, i, x0 + ((q % 2) - 0.5) * cell, -2.2 + layer * cell * 0.62, ((Math.floor(q / 2)) - 0.5) * cell, cell * 0.9, cell * 0.58, cell * 0.9, b === bars - 1 ? 1 : (b > bars - 4 ? 1 : 2)); } }
-    for (; i < N; i++) { const k = i; put(l, i, -3.6 + (k % 40) * 0.2, -2.35, -1.2 + Math.floor((k % 400) / 40) * 0.2 * 0.6, 0.18, 0.03, 0.12, 0); } // floor plate
+  // 3 — explained: the claim itself. One bar filled to 100% (all parts checked) next to an empty prize bar ($0 paid)
+  { const l = make(), cell = 0.2, side = 4; const nOut = 140, nFull = N - nOut; let i = 0;
+    for (; i < nFull; i++) { const layer = Math.floor(i / (side * side)), k = i % (side * side);
+      put(l, i, -1.6 + ((k % side) - (side - 1) / 2) * cell, -2.2 + layer * cell * (small ? 0.5 : 0.62), (Math.floor(k / side) - (side - 1) / 2) * cell, cell * 0.9, cell * (small ? 0.48 : 0.58), cell * 0.9, 1); }
+    const h = (Math.ceil(nFull / (side * side))) * cell * (small ? 0.5 : 0.62), x0 = 1.6, w = (side - 1) * cell / 2;
+    for (let k = 0; k < nOut; k++, i++) { const t = k / nOut; // dotted outline of an empty bar of the same size
+      const per = 2 * (2 * w) + 2 * h; let d = t * per, x, y;
+      if (d < 2 * w) { x = x0 - w + d; y = -2.2; } else if ((d -= 2 * w) < h) { x = x0 + w; y = -2.2 + d; } else if ((d -= h) < 2 * w) { x = x0 + w - d; y = -2.2 + h; } else { d -= 2 * w; x = x0 - w; y = -2.2 + h - d; }
+      put(l, i, x, y, 0, 0.07, 0.07, 0.07, 2); }
     L.push(l); }
   // 4 — five series, one method: five towers of the same build
   { const l = make(), cell = 0.2, per = Math.floor(N / 5); let i = 0;
