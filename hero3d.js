@@ -86,8 +86,8 @@ try {
     const span = Math.max(1, r.height - innerHeight);
     const sp = reduce ? 0 : Math.min(1, Math.max(0, -r.top / span));
     const morphRaw = Math.min(1, Math.max(0, (sp - 0.15) / 0.7)); const morph = ease(morphRaw);
-    const ct = Math.min(1, Math.max(0, (t - 0.3) / 1.2)); // count-up ≤1.2 s, expo-out
-    const lit = Math.min(N, Math.round(N * (ct >= 1 ? 1 : 1 - Math.pow(2, -10 * ct))));
+    const ct = Math.min(1, Math.max(0, (t - 0.3) / 1.4)); // count-up 1.4 s, ease-out cubic (leesbaar, geen sprong naar 900)
+    const lit = Math.min(N, Math.round(N * (1 - Math.pow(1 - ct, 3))));
     if (counter) counter.textContent = `${Math.round((lit / N) * 925)} / 925`;
 
     pointer.x += (pointer.tx - pointer.x) * 0.05; pointer.y += (pointer.ty - pointer.y) * 0.05;
@@ -99,8 +99,8 @@ try {
       const tgt = glyph[i];
       if (tgt) {
         // column-by-column sweep: each bar starts its trip a little later the further right its cell is
-        const dly = gx0 === gx1 ? 0 : ((tgt.x - gx0) / (gx1 - gx0)) * 0.3;
-        const mi = ease(Math.min(1, Math.max(0, (morphRaw - dly) / 0.7)));
+        const dly = gx0 === gx1 ? 0 : ((tgt.x - gx0) / (gx1 - gx0)) * 0.22; // korte veeg: alles staat vóór 80% scroll
+        const mi = ease(Math.min(1, Math.max(0, (morphRaw - dly) / 0.55)));
         p.set(g.x + (tgt.x - g.x) * mi, tgt.y * mi, g.z + (tgt.z - g.z) * mi);
         const sy = h + (CELL * 0.92 - h) * mi;
         const sc = 1 + ((CELL * 0.92) / 0.42 - 1) * mi; s.set(sc, sy + ((CELL * 0.92) - sy) * morph * 0, sc);
