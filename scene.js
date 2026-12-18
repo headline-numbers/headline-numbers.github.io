@@ -17,9 +17,10 @@ try {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0b0f17, 18, 36);
   const camera = new THREE.PerspectiveCamera(small ? 50 : 38, 1, 0.1, 100);
-  scene.add(new THREE.HemisphereLight(0xfff4d6, 0x2a2410, 1.0));
+  scene.add(new THREE.HemisphereLight(0xfff1cc, 0x6a4200, 1.05));
   const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(6, 10, 9); scene.add(key);
   const rim = new THREE.PointLight(0xffd43b, 30, 30); rim.position.set(-6, 6, -3); scene.add(rim);
+  const back = new THREE.DirectionalLight(0xffe7a0, 1.2); back.position.set(-4, 3, -8); scene.add(back); // rand-licht: blokjes lezen scherp
 
   const N = small ? 500 : 900;
   const geo = new THREE.BoxGeometry(1, 1, 1);
@@ -68,10 +69,11 @@ try {
     for (; i < N; i++) park(l, i); L.push(l); }
   // 5 — the № mark (same geometry as the logo)
   { const l = make(); const W = 240, H = 160, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.save(); g.translate(W / 2, H / 2); g.scale(0.2, 0.2); g.translate(-406, -400);
-    g.fillRect(110, 200, 132, 400); g.fillRect(372, 200, 132, 400);
-    g.beginPath(); g.moveTo(110, 200); g.lineTo(242, 200); g.lineTo(504, 600); g.lineTo(372, 600); g.closePath(); g.fill();
-    g.beginPath(); g.arc(618, 292, 66, 0, Math.PI * 2); g.lineWidth = 56; g.strokeStyle = '#fff'; g.stroke(); g.fillRect(534, 430, 168, 70); g.restore();
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.save(); g.translate(W / 2, H / 2); g.scale(0.2, 0.2); g.translate(-400, -400);
+    g.fillRect(113.5, 224.0, 88, 352); g.fillRect(342.5, 224.0, 88, 352);
+    g.beginPath(); g.moveTo(113.5, 224.0); g.lineTo(201.5, 224.0); g.lineTo(430.5, 576.0); g.lineTo(342.5, 576.0); g.closePath(); g.fill();
+    g.fillRect(510.5, 224.0, 176, 58); g.fillRect(510.5, 342.0, 176, 58); g.fillRect(510.5, 224.0, 58, 176); g.fillRect(628.5, 224.0, 58, 176);
+    g.fillRect(510.5, 458.0, 176, 58); g.restore();
     const d = g.getImageData(0, 0, W, H).data; let pts = [], step = 2;
     for (; step < 14; step++) { pts = []; for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) if (d[((y | 0) * W + (x | 0)) * 4 + 3] > 128) pts.push([x, y]); if (pts.length <= N) break; }
     const cell = 0.17 * (small ? 1.25 : 1);
