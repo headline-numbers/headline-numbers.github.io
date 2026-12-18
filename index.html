@@ -30,8 +30,8 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 24px}
 .pillars{display:flex;flex-wrap:wrap;gap:12px}.pillars span{background:var(--s);border:1px solid #1C2433;border-radius:99px;padding:10px 18px;font-weight:800}
 .trust{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
 .corr{display:inline-block;background:var(--r);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;letter-spacing:.08em}
-footer{padding:40px 0 60px;color:var(--m);font-size:14px;border-top:1px solid #161D2A}footer a{margin-right:16px}
-.doc h1{font-size:clamp(36px,6vw,56px)}.doc{padding:64px 0}.doc p,.doc li{color:var(--m)}
+footer{padding:40px 0 60px;color:var(--m);font-size:14px;border-top:1px solid #161D2A}footer a{margin-right:16px;display:inline-block;white-space:nowrap;line-height:2}
+.doc h1{font-size:clamp(36px,6vw,56px)}.doc{padding:64px 0}.doc p,.doc li{color:var(--m);max-width:68ch}.doc ul{list-style:none;padding-left:0;counter-reset:d}.doc li{position:relative;padding-left:44px;margin:10px 0}.doc li::before{counter-increment:d;content:counter(d,decimal-leading-zero);position:absolute;left:0;top:1px;color:var(--y);font-weight:900;font-size:14px;letter-spacing:.08em}.doc h1{font-size:clamp(36px,6vw,56px)}.doc h1::after{content:'';display:block;width:72px;height:8px;border-radius:4px;background:var(--y);margin-top:16px}
 @media(max-width:820px){.demo,.steps,.trust{grid-template-columns:1fr}nav a{margin-left:14px}.hero{padding:64px 0 48px}}
 @media(max-width:640px){nav a:not(.keep){display:none}}@media(max-width:480px){h1{font-size:46px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -39,7 +39,7 @@ footer{padding:40px 0 60px;color:var(--m);font-size:14px;border-top:1px solid #1
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
 
 
-.poster{aspect-ratio:9/16;border-radius:26px;background:#0B0F17;border:1px solid #2A3446;box-shadow:0 30px 80px rgba(0,0,0,.5);padding:28px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;overflow:hidden}
+.poster{aspect-ratio:9/16;border-radius:26px;background:radial-gradient(ellipse at 50% 35%,rgba(255,212,59,.14),transparent 60%),#0B0F17;border:1px solid #2A3446;box-shadow:0 30px 80px rgba(0,0,0,.5);padding:64px 22px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;overflow:hidden}.poster .top{color:var(--y);font-weight:800;font-size:13px;letter-spacing:.14em}.poster .mid{display:flex;flex-direction:column;gap:10px}.poster .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #1C2433;padding-top:14px;font-weight:800;font-size:14px}.poster .foot svg{width:30px;height:30px}.poster .foot a{color:var(--t);text-decoration:none}
 .poster .tag{position:absolute;top:16px;left:16px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--m);border:1px solid #2A3446;border-radius:99px;padding:3px 9px}
 .poster .n{font-size:clamp(40px,4.4vw,60px);font-weight:900;letter-spacing:-.04em;color:var(--y);line-height:.95;font-variant-numeric:tabular-nums}
 .poster .h{font-size:22px;font-weight:900;line-height:1.15}
@@ -51,16 +51,11 @@ img,svg{max-width:100%}.hero .wrap>*,.demo>*,.steps>*,.example>*,.trust>*{min-wi
 
 
 .poster>*{opacity:1}
-.js .poster .h,.js .poster .base,.js .poster .pill{opacity:0;transform:translateY(8px);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1)}
-.js .poster.on .h{opacity:1;transform:none;transition-delay:.65s}.js .poster.on .base{opacity:1;transform:none;transition-delay:.85s}.js .poster.on .pill{opacity:1;transform:none;transition-delay:1.05s}
 </style></head><body><header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" rx="120" fill="#FFD43B"/><g fill="#0B0F17" transform="translate(84,0)"><rect x="118" y="215" width="104" height="370"/><rect x="362" y="215" width="104" height="370"/><polygon points="118,215 222,215 466,585 362,585"/><ellipse cx="572" cy="322" rx="70" ry="85" fill="none" stroke="#0B0F17" stroke-width="44"/><rect x="480" y="471" width="184" height="40"/></g></svg>Headline Numbers</a><nav><a href="index.html#how">How it works</a><a href="corrections.html">Corrections</a><a class="keep" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe</a></nav></div></header><main><div class="hero"><div class="wrap"><div><span class="kicker">EVERY NUMBER SOURCED</span>
 <h1>The number<br>behind <mark>the news.</mark></h1>
 <p class="lead">One surprising, checkable number that changes how you see a headline you already care about. Sport, politics and AI, explained in under a minute.</p>
 <div class="cta"><a class="btn primary" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Get the next number on YouTube →</a><a class="btn ghost" href="#how">How we check our numbers</a></div></div>
-<aside class="poster" aria-label="Preview of a Headline Numbers Short"><span class="tag">PREVIEW · FIRST SHORT</span>
-<div class="n" data-count="925">925/925</div><div class="h">Every check passed.<br>The $1M is still unpaid.</div>
-<div class="base">Compared with: the prize rules, which need a refereed journal paper</div>
-<span class="pill">SOURCE · MIT / AMS, DEC 2026</span></aside></div></div>
+<aside class="poster" aria-label="Preview of a Headline Numbers Short"><span class="tag">PREVIEW · FIRST SHORT</span><div class="top">AI · MATH · $1M PRIZE</div><div class="mid"><div class="n">925/925</div><div class="h">Every check passed.<br>The $1M is still unpaid.</div><div class="base">Compared with: the prize rules, which need a refereed journal paper</div><span class="pill">SOURCE · MIT / AMS, DEC 2026</span></div><div class="foot"><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" rx="120" fill="#FFD43B"/><g fill="#0B0F17" transform="translate(84,0)"><rect x="118" y="215" width="104" height="370"/><rect x="362" y="215" width="104" height="370"/><polygon points="118,215 222,215 466,585 362,585"/><ellipse cx="572" cy="322" rx="70" ry="85" fill="none" stroke="#0B0F17" stroke-width="44"/><rect x="480" y="471" width="184" height="40"/></g></svg><a href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Get the next number →</a></div></aside></div></div>
 <section><div class="wrap"><div class="demo" aria-label="What a Headline Numbers Short looks like">
 <div class="card"><div class="big">1 number</div><p>The headline is the story. The number shows you what it really means.</p></div>
 <div class="card"><div class="big">÷ base</div><p>We always show what a number is compared with, not just how big it looks.</p></div>
@@ -79,11 +74,4 @@ img,svg{max-width:100%}.hero .wrap>*,.demo>*,.steps>*,.example>*,.trust>*{min-wi
 <section><div class="wrap"><h2>What we cover</h2><div class="pillars"><span>⚽ Sport</span><span>🏛 Politics, even-handed</span><span>🤖 AI &amp; tech</span></div></div></section>
 <section><div class="wrap"><h2>Who makes this</h2><p class="lead">Headline Numbers is an independent channel. No sponsor, party or company decides what we cover. We pick stories because one number changes the picture, and we show where that number comes from.</p></div></section>
 <section><div class="wrap trust"><div><h2>Made with AI, checked against sources</h2><p class="lead">We use AI tools to draft scripts, generate the voice and build animation. Every video passes a fact check and a review before it goes out, and we label synthetic media where platforms require it.</p></div>
-<div class="card"><p style="margin:0">Spotted an error?</p><p style="color:var(--t);font-weight:800;margin:6px 0 12px">headlinenumbers@proton.me</p><span class="corr">CORRECTION</span><p>This is the label you will see on any video we have corrected.</p></div></div></section></main><footer><div class="wrap"><a href="https://www.youtube.com/@headlinenumbers">YouTube</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="corrections.html">Corrections</a><p>© 2026 Headline Numbers · headlinenumbers@proton.me</p></div></footer><script>
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('js');
-var p=document.querySelector('.poster'),n=p&&p.querySelector('[data-count]');if(!p||!n)return;
-function run(){p.classList.remove('on');var end=+n.dataset.count,t0=null;
-function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/600),e=1-Math.pow(2,-10*k);n.textContent=Math.round(end*e)+'/'+end;
-if(k<1)requestAnimationFrame(f);else{n.style.textShadow='0 0 0 transparent';p.classList.add('on');}}requestAnimationFrame(f);}
-run();setInterval(run,6000);})();
-</script></body></html>
+<div class="card"><p style="margin:0">Spotted an error?</p><p style="color:var(--t);font-weight:800;margin:6px 0 12px">headlinenumbers@proton.me</p><span class="corr">CORRECTION</span><p>This is the label you will see on any video we have corrected.</p></div></div></section></main><footer><div class="wrap"><a href="https://www.youtube.com/@headlinenumbers">YouTube</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="corrections.html">Corrections</a><p>© 2026 Headline Numbers · headlinenumbers@proton.me</p></div></footer></body></html>
