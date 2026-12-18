@@ -35,8 +35,8 @@ async function start() {
   // printed paper: gently curved sheet, lit like real paper, with a fine grain
   const grain = tex(512, 512, (g) => { const d = g.createImageData(512, 512); let s = 9; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 200 + (s % 56); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); });
   grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.repeat.set(3, 4); grain.colorSpace = THREE.NoColorSpace;
-  const paper = (w, h, map) => { const geo = new THREE.PlaneGeometry(w, h, 40, 8); const p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i) / w, y = p.getY(i) / h; p.setZ(i, 0.08 * Math.cos(x * Math.PI) + 0.03 * Math.cos(y * Math.PI * 0.8) + 0.015 * Math.sin((x + 0.5) * 9) * (0.5 + y)); }
+  const paper = (w, h, map) => { const geo = new THREE.PlaneGeometry(w, h, 40, 48); const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i) / w, y = p.getY(i) / h; p.setZ(i, 0.08 * Math.cos(x * Math.PI) + 0.03 * Math.cos(y * Math.PI * 0.8) + 0.015 * Math.sin((x + 0.5) * 9) * (0.5 + y) - 0.05 * Math.abs(y + 0.02) + (Math.abs(y + 0.02) < 0.012 ? -0.012 : 0)); }
     geo.computeVertexNormals();
     return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map, roughness: 0.92, metalness: 0, bumpMap: grain, bumpScale: 0.6, transparent: true })); };
   const lines = (g, x, y, w, n, lh, col, seed = 3) => { let s = seed; g.fillStyle = col;
