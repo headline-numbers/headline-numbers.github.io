@@ -159,4 +159,4 @@ footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer
 (()=>{const dots=[...document.querySelectorAll('.rail a')],secs=[...document.querySelectorAll('[data-chapter]')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i));}}),{rootMargin:'-45% 0px -45% 0px'});secs.forEach(s=>io.observe(s));})();
 </script>
-<script type="module" src="story.js?v=13.1"></script></body></html>
+<script type="module" src="story.js?v=13.2"></script></body></html>
