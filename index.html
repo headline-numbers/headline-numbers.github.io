@@ -22,16 +22,16 @@ main{position:relative;z-index:2}
 .ch .copy{max-width:540px}#top .copy{max-width:720px}
 .eyebrow{display:inline-flex;gap:10px;align-items:center;color:var(--y);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow b{font-variant-numeric:tabular-nums;border:1.5px solid var(--y);border-radius:99px;padding:1px 9px;letter-spacing:.04em}
-h1{font-size:clamp(46px,7.4vw,104px);line-height:1.0;letter-spacing:-.04em;margin:18px 0 22px;font-weight:900}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:1.0;letter-spacing:-.03em;margin:18px 0 22px;font-weight:900}
 h1 mark{background:var(--y);color:var(--bg);padding:.02em .1em 0;border-radius:10px;white-space:nowrap;display:inline-block;margin-top:.1em;line-height:.98}
 h2{font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.035em;margin:16px 0 18px;font-weight:900}
 .mission{font-size:clamp(20px,2.2vw,26px);line-height:1.4;color:var(--t);font-weight:600;margin:0}
-.mission em{font-style:normal;color:var(--t);font-weight:800;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:5px}
+.mission em{font-style:normal;color:var(--y);font-weight:800}
 p{color:var(--m)}.copy p{margin:0 0 14px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;text-decoration:none;transition:transform .15s var(--ease)}
 .btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--y);color:var(--bg)}.btn.ghost{border:1px solid #2A3446;color:var(--t);background:rgba(11,15,23,.5)}
-.small{font-size:14px;color:#9AA3B2;margin-top:16px}
+.small{font-size:15px;color:#B4BCC9;margin-top:16px}
 .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(11,15,23,.62);backdrop-filter:blur(6px)}
 .steps li::before{counter-increment:s;content:"0" counter(s);font-weight:900;color:var(--y);font-size:22px;font-variant-numeric:tabular-nums}
@@ -94,7 +94,7 @@ footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer
 <dl class="ex">
 <dt>The headline</dt><dd class="hl">&ldquo;Empty stadiums almost halved home advantage.&rdquo;</dd>
 <dt>The number</dt><dd class="big">0.39 &rarr; 0.22</dd>
-<dt>What it means</dt><dd>With fans in the stands, home teams earned 0.39 more points per game than away teams. Behind closed doors, that edge shrank to 0.22.</dd>
+<dt>What it means</dt><dd>In top European football leagues, home teams earned 0.39 more points per game than away teams while fans were in the stands. In the matches played behind closed doors, that home edge shrank to 0.22.</dd>
 <dt>The source</dt><dd class="src"><a href="https://doi.org/10.1016/j.psychsport.2021.102013">McCarrick et al., <i>Psychology of Sport and Exercise</i>, 2021</a> &middot; European leagues, 2019&ndash;20 season</dd>
 </dl>
 <p class="small">Other studies of the same seasons found smaller or mixed effects. When the evidence is mixed, we say so.</p>
@@ -130,4 +130,4 @@ footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer
 (()=>{const dots=[...document.querySelectorAll('.rail a')],secs=[...document.querySelectorAll('[data-chapter]')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i));}}),{rootMargin:'-45% 0px -45% 0px'});secs.forEach(s=>io.observe(s));})();
 </script>
-<script type="module" src="scene.js?v=12"></script></body></html>
+<script type="module" src="scene.js?v=12.2"></script></body></html>

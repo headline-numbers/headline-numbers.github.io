@@ -147,7 +147,9 @@ async function start() {
   let shown = 0; const t0 = performance.now();
   function frame(now) {
     const t = (now - t0) / 1000; const [idx, prog] = where();
-    const target = idx + (reduce ? 0 : smooth(0.6, 1.0, prog));
+    let target = idx + (reduce ? 0 : smooth(0.6, 1.0, prog));
+    // short intro on load: after ~1 s the headline blurs and the number lifts out, then scroll takes over
+    if (!reduce && idx === 0) target = Math.max(target, 0.85 * smooth(1.0, 2.6, t));
     shown += (target - shown) * (reduce ? 1 : 0.09);
     const a = Math.floor(shown), b = Math.min(5, a + 1), k = shown - a;
     document.documentElement.style.setProperty('--story', shown.toFixed(3));
