@@ -43,8 +43,12 @@ try {
   const glyph = (() => {
     const W = 120, H = 80, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d'); g.fillStyle = '#fff';
-    g.font = '900 78px Inter, system-ui, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'center';
-    g.fillText('№', W / 2, H / 2 + 4);
+    // the drawn brand mark (same geometry as the logo: N, thick ring, heavy bar), not a font glyph
+    g.save(); g.translate(W / 2, H / 2); const k = 0.1; g.scale(k, k); g.translate(-406, -400);
+    g.fillRect(110, 200, 132, 400); g.fillRect(372, 200, 132, 400);
+    g.beginPath(); g.moveTo(110, 200); g.lineTo(242, 200); g.lineTo(504, 600); g.lineTo(372, 600); g.closePath(); g.fill();
+    g.beginPath(); g.arc(618, 292, 66, 0, Math.PI * 2); g.lineWidth = 56; g.strokeStyle = '#fff'; g.stroke();
+    g.fillRect(534, 430, 168, 70); g.restore();
     const d = g.getImageData(0, 0, W, H).data, pts = [];
     for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
     const step = Math.max(1, pts.length / N), out = [];
