@@ -86,8 +86,8 @@ async function start() {
   })));
   addHot(L0, 0, px2w(leadR, TW, TH, PW, PH), () => dive(1, numberSpot0), 'The stadium story');
   const numberSpot0 = new THREE.Vector3(...Object.values(px2w([90, 930, 640, 120], TW, TH, PW, PH)).slice(0, 2), 0.16);
-  addHot(L0, 0, px2w(methR, TW, TH, PW, PH), () => { location.href = 'method.html'; }, 'Our method');
-  addHot(L0, 0, px2w(serR, TW, TH, PW, PH), () => { exitStory(); document.getElementById('series').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 'The series');
+  addHot(L0, 0, px2w(methR, TW, TH, PW, PH), () => dive(4, hotspots.find((h) => h.label === 'Our method').center.clone()), 'Our method');
+  addHot(L0, 0, px2w(serR, TW, TH, PW, PH), () => dive(8, hotspots.find((h) => h.label === 'The series').center.clone()), 'The series');
 
   // ================= LEVEL 1: the article =================
   const L1 = new THREE.Group(); scene.add(L1);
@@ -184,40 +184,140 @@ async function start() {
     lines(g, 90, 1310, 1356, 9, 56, '#cfcfcf', 8); })));
   const stamp3 = plane(1.6, 1.6, stampTex, { depthWrite: false }); stamp3.position.set(1.25, -1.7, 0.2); L3.add(stamp3);
 
+
+  // ================= METHOD STORY: find (magnifier) → check (threads to sources) → explain (Short + full story) → correct (red pen) =================
+  const roundGlow = tex(512, 512, (g) => { g.strokeStyle = Y; g.lineWidth = 16; g.beginPath(); g.arc(256, 256, 236, 0, 7); g.stroke(); });
+  const hotRound = (group, level, x, y, z, rad, go, label) => { addHot(group, level, { x, y, w: rad * 2, h: rad * 2 }, go, label, z); const h = hotspots[hotspots.length - 1]; h.glow.material.map = roundGlow; return h; };
+  const docTex = (kind, title, sub, hl) => tex(1024, 1320, (g, w, h) => { rr(g, 0, 0, w, h, 18); g.fillStyle = kind === 'claim' ? '#E6E3DA' : '#FFFFFF'; g.fill();
+    g.fillStyle = '#777'; g.font = `700 34px ${SANS}`; g.fillText(kind, 60, 90); g.fillStyle = '#111'; g.font = `700 58px ${SERIF}`; wrap(g, title, 60, 180, 900, 66);
+    g.fillStyle = '#666'; g.font = `400 32px ${SANS}`; g.fillText(sub, 60, 380); lines(g, 60, 450, 900, 6, 46, '#d2d2d2', title.length);
+    if (hl) { rr(g, 50, 760, 924, 90, 12); g.fillStyle = 'rgba(255,212,59,.65)'; g.fill(); g.fillStyle = '#111'; g.font = `600 36px ${SANS}`; g.fillText(hl, 76, 818); }
+    lines(g, 60, 900, 900, 7, 46, '#d2d2d2', 3); });
+
+  // ---- M1 FIND: a wall of news noise, one magnifying glass, one sharp number ----
+  const M1 = new THREE.Group(); scene.add(M1);
+  const noiseTex = tex(2048, 1536, (g, w, h) => { g.fillStyle = '#E9E6DD'; g.fillRect(0, 0, w, h); let s = 5; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const words = ['RECORD', 'SHOCK', '+12%', '$4.2bn', '3 in 5', 'SLUMP', '72%', 'EXCLUSIVE', '1.8m', 'BREAKING', '-0.4', '£250m', '9/10', 'CRISIS', '2x', '40%', 'SURGE', '0.7', '15 YEARS', 'LIVE'];
+    g.filter = 'blur(2.5px)'; for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(20,20,20,${0.25 + rnd() * 0.5})`; g.font = `${rnd() < 0.5 ? 800 : 400} ${22 + rnd() * 70}px ${rnd() < 0.5 ? SERIF : SANS}`;
+      g.fillText(words[(rnd() * words.length) | 0], rnd() * w - 60, rnd() * h); } g.filter = 'none'; });
+  const wall = paper(7.6, 5.7, noiseTex); M1.add(wall);
+  const lensTex = tex(1024, 1024, (g, w) => { g.fillStyle = '#F3F1EA'; g.beginPath(); g.arc(512, 512, 512, 0, 7); g.fill(); g.fillStyle = INK; rr(g, 120, 400, 784, 220, 30); g.fill();
+    g.fillStyle = Y; g.font = `900 128px ${SANS}`; g.textAlign = 'center'; g.fillText('0.39 → 0.22', 512, 560); g.fillStyle = '#333'; g.font = `italic 400 50px ${SERIF}`; g.fillText('home edge, with fans → without', 512, 700); });
+  const glassHi = tex(512, 512, (g) => { const gr = g.createRadialGradient(170, 150, 10, 256, 256, 256); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.35, 'rgba(255,255,255,.08)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(256, 256, 256, 0, 7); g.fill(); });
+  const mag = new THREE.Group(); M1.add(mag);
+  mag.add(new THREE.Mesh(new THREE.CircleGeometry(1.15, 64), new THREE.MeshBasicMaterial({ map: lensTex, toneMapped: false })));
+  const hi = new THREE.Mesh(new THREE.CircleGeometry(1.15, 64), new THREE.MeshBasicMaterial({ map: glassHi, transparent: true, depthWrite: false, toneMapped: false })); hi.position.z = 0.02; mag.add(hi);
+  mag.add(new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.1, 18, 96), new THREE.MeshStandardMaterial({ color: 0x20252f, metalness: 0.7, roughness: 0.3 })));
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 1.7, 20), new THREE.MeshStandardMaterial({ color: 0x15181e, roughness: 0.5 })); handle.position.set(1.45, -1.45, 0); handle.rotation.z = Math.PI / 4; mag.add(handle);
+  const lensShadow = plane(3.0, 3.0, tex(256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 40, 128, 128, 128); gr.addColorStop(0, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }), { depthWrite: false }); M1.add(lensShadow);
+  const magHot = hotRound(M1, 4, 0, 0, 0.9, 1.25, () => dive(5, magHot.center.clone()), 'Find');
+
+  // ---- M2 CHECK: yellow threads from the number to the original sources ----
+  const M2 = new THREE.Group(); scene.add(M2);
+  const numCard = plane(2.8, 1.12, tex(1400, 560, (g, w, h) => { rr(g, 0, 0, w, h, 50); g.fillStyle = INK; g.fill(); g.lineWidth = 8; g.strokeStyle = Y; rr(g, 4, 4, w - 8, h - 8, 46); g.stroke();
+    g.fillStyle = Y; g.font = `900 210px ${SANS}`; g.textAlign = 'center'; g.fillText('0.39 → 0.22', w / 2, 330); g.fillStyle = '#C3C9D4'; g.font = `600 60px ${SANS}`; g.fillText('where does it come from?', w / 2, 460); }));
+  numCard.position.set(0, 0.2, 0.6); M2.add(numCard);
+  const docs = [
+    { kind: 'PEER-REVIEWED STUDY', title: 'Home advantage during the COVID-19 pandemic', sub: 'Psychology of Sport and Exercise, 2021', hl: 'With fans +0.39 · without +0.22', p: [3.1, 1.5, -0.4], r: -0.25, main: true },
+    { kind: 'OFFICIAL DATASET', title: 'League results, season by season', sub: 'Every match, home and away', p: [-3.1, 1.5, -0.6], r: 0.25 },
+    { kind: 'COURT / RULE BOOK', title: 'Competition rules and official filings', sub: 'What the rules actually say', p: [-2.7, -2.0, -0.5], r: 0.2 },
+    { kind: 'claim', title: 'Press release: "fans are our 12th man"', sub: 'Labelled as a CLAIM, never as a fact', p: [2.7, -2.0, -0.7], r: -0.2 },
+  ];
+  const threads = [];
+  docs.forEach((d) => { const m = plane(1.75, 2.26, docTex(d.kind, d.title, d.sub, d.hl)); m.position.set(...d.p); m.rotation.y = d.r; M2.add(m);
+    const sh = shadow(1.75, 2.26); sh.position.set(d.p[0] + 0.2, d.p[1] - 0.25, d.p[2] - 0.05); sh.rotation.y = d.r; M2.add(sh);
+    const from = new THREE.Vector3(0, 0.2, 0.55), to = new THREE.Vector3(d.p[0] * 0.78, d.p[1] * 0.8, d.p[2] + 0.05), mid = from.clone().lerp(to, 0.5).add(new THREE.Vector3(0, 0.5, 0.6));
+    const geo = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(from, mid, to), 60, d.kind === 'claim' ? 0.014 : 0.024, 8, false);
+    const th = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: d.kind === 'claim' ? 0x8a93a3 : 0xffd43b, emissive: d.kind === 'claim' ? 0x000000 : 0x6b5200, roughness: 0.4 }));
+    M2.add(th); threads.push(th); if (d.main) d.mesh = m; });
+  const stampM2 = plane(1.1, 1.1, stampTex, { depthWrite: false }); stampM2.position.set(3.55, 0.95, -0.2); stampM2.rotation.y = -0.25; M2.add(stampM2);
+  const claimTag = plane(1.5, 0.42, tex(768, 216, (g, w, h) => { rr(g, 0, 0, w, h, 30); g.fillStyle = '#C8102E'; g.fill(); g.fillStyle = '#fff'; g.font = `900 92px ${SANS}`; g.textAlign = 'center'; g.fillText('CLAIM', w / 2, 140); }));
+  claimTag.position.set(2.95, -1.0, -0.45); claimTag.rotation.set(0, -0.2, 0.18); M2.add(claimTag);
+  const stampHot = hotRound(M2, 5, 3.55, 0.95, -0.1, 0.62, () => dive(6, stampHot.center.clone()), 'Check');
+
+  // ---- M3 EXPLAIN: fast in a Short, in depth in the full story ----
+  const M3 = new THREE.Group(); scene.add(M3);
+  const rrShape = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x14171d, metalness: 0.5, roughness: 0.35 });
+  const phone = new THREE.Group(); phone.add(new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(2.0, 4.0, 0.3), { depth: 0.16, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 }), bodyMat));
+  const shortScr = plane(1.82, 3.82, tex(728, 1528, (g, w, h) => { rr(g, 0, 0, w, h, 70); g.fillStyle = '#0B0F17'; g.fill(); g.fillStyle = '#7a5d00'; g.font = `800 34px ${SANS}`; g.fillText('SPORT IN NUMBERS', 50, 260);
+    g.fillStyle = '#F5F7FA'; g.font = `900 66px ${SANS}`; wrap(g, 'Empty stadiums almost halved home advantage', 50, 340, 620, 74);
+    g.fillStyle = Y; g.font = `900 120px ${SANS}`; g.fillText('0.39', 50, 820); g.fillText('→ 0.22', 50, 950); g.fillStyle = '#9AA3B2'; g.font = `600 30px ${SANS}`; g.fillText('Source: McCarrick et al., 2021', 50, 1050);
+    g.fillStyle = '#2A3446'; rr(g, 50, 1420, 628, 10, 5); g.fill(); g.fillStyle = Y; rr(g, 50, 1420, 380, 10, 5); g.fill(); g.fillStyle = '#F5F7FA'; g.font = `800 36px ${SANS}`; g.fillText('SHORT', 50, 1380); }));
+  shortScr.position.z = 0.2; phone.add(shortScr); phone.position.set(-2.6, 0.1, 0.2); phone.rotation.y = 0.28; M3.add(phone);
+  const tv = new THREE.Group(); tv.add(new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(5.2, 3.1, 0.12), { depth: 0.14, bevelEnabled: false }), bodyMat));
+  const longScr = plane(5.0, 2.9, tex(2000, 1160, (g, w, h) => { g.fillStyle = '#0B0F17'; g.fillRect(0, 0, w, h); g.fillStyle = Y; g.font = `800 44px ${SANS}`; g.fillText('THE FULL STORY', 90, 140);
+    g.fillStyle = '#F5F7FA'; g.font = `900 104px ${SANS}`; g.fillText('Why home advantage', 90, 290); g.fillText('almost halved', 90, 400);
+    g.font = `600 46px ${SANS}`; ['01  The number', '02  The study behind it', '03  What else could explain it', '04  Sources on screen'].forEach((s, i) => { g.fillStyle = i ? '#C3C9D4' : Y; g.fillText(s, 90, 560 + i * 80); });
+    g.fillStyle = '#2A3446'; g.fillRect(90, 1010, w - 180, 12); g.fillStyle = Y; g.fillRect(90, 1010, 520, 12); }));
+  longScr.position.z = 0.16; tv.add(longScr); tv.position.set(1.4, 0.4, -0.4); tv.rotation.y = -0.18; M3.add(tv);
+  const pen = new THREE.Group(); { const bodyP = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.0, 24), new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.35 }));
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.3, 24), new THREE.MeshStandardMaterial({ color: 0xe9e2d0, roughness: 0.5 })); tip.position.y = -1.15;
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.5, 24), new THREE.MeshStandardMaterial({ color: 0x15181e, roughness: 0.4 })); cap.position.y = 0.85; pen.add(bodyP, tip, cap); }
+  pen.position.set(3.0, -2.0, 0.9); pen.rotation.z = -0.9; M3.add(pen);
+  const penHot = hotRound(M3, 6, 3.0, -2.0, 1.05, 0.95, () => dive(7, penHot.center.clone()), 'Wrong?');
+
+  // ---- M4 CORRECT: the corrections log (honest: none yet) ----
+  const M4 = new THREE.Group(); scene.add(M4);
+  M4.add(shadow(4.4, 5.6));
+  M4.add(paper(4.4, 5.6, tex(1408, 1792, (g, w, h) => { rr(g, 0, 0, w, h, 22); g.fillStyle = '#FFFFFF'; g.fill(); g.fillStyle = '#C8102E'; g.font = `800 34px ${SANS}`; g.fillText('HEADLINE NUMBERS · PUBLIC LOG', 80, 120);
+    g.fillStyle = '#111'; g.font = `800 96px ${SERIF}`; g.fillText('Corrections log', 80, 250); g.fillStyle = '#555'; g.font = `400 40px ${SANS}`; wrap(g, 'If we get a number wrong, the fix goes here: dated, visible, and on the video too. Never silently.', 80, 340, 1240, 54);
+    g.fillStyle = '#111'; g.font = `800 34px ${SANS}`; ['DATE', 'WHAT WAS WRONG', 'FIX'].forEach((s, i) => g.fillText(s, [80, 380, 1040][i], 560)); g.fillRect(80, 585, 1248, 3);
+    g.fillStyle = '#777'; g.font = `italic 400 46px ${SERIF}`; g.fillText('No corrections yet.', 80, 680); for (let i = 0; i < 9; i++) { g.fillStyle = '#e4e4e4'; g.fillRect(80, 760 + i * 100, 1248, 2); } })));
+  const pen2 = pen.clone(); pen2.position.set(1.7, -1.6, 0.6); pen2.rotation.set(0.2, 0, -2.2); M4.add(pen2);
+
+  // ================= SERIES: five beats, one rule (Sport first) =================
+  const SE = new THREE.Group(); scene.add(SE);
+  const SER2 = [['AI', 'What new AI really costs, scores and changes.'], ['Money', 'What prices, pay and deals really add up to.'], ['Sport', 'What today\'s big performance really shows, by the science.', 'NOW'], ['Science', 'What discoveries and records really mean.'], ['Politics', 'The options, in numbers. Never a side.']];
+  const serTiles = SER2.map(([s, d, badge], i) => { const m = plane(1.9, 2.6, tex(760, 1040, (g, w, h) => { rr(g, 0, 0, w, h, 60); g.fillStyle = s === 'Sport' ? '#1a2333' : '#121a28'; g.fill(); g.lineWidth = 8; g.strokeStyle = s === 'Sport' ? Y : '#2A3446'; rr(g, 4, 4, w - 8, h - 8, 56); g.stroke();
+      g.fillStyle = Y; rr(g, 60, 60, 130, 130, 32); g.fill(); g.fillStyle = INK; g.font = `900 76px ${SANS}`; g.textAlign = 'center'; g.fillText('№', 125, 152); g.textAlign = 'left';
+      if (badge) { rr(g, 520, 80, 180, 70, 35); g.fillStyle = Y; g.fill(); g.fillStyle = INK; g.font = `900 40px ${SANS}`; g.fillText(badge, 556, 130); }
+      g.fillStyle = '#F5F7FA'; g.font = `900 ${s.length > 6 ? 104 : 120}px ${SANS}`; g.fillText(s, 60, 560); g.fillStyle = Y; g.font = `700 60px ${SANS}`; g.fillText('in Numbers', 60, 650);
+      g.fillStyle = '#C3C9D4'; g.font = `500 40px ${SANS}`; wrap(g, d, 60, 770, 640, 52); }));
+    const c = i - 2; m.position.set(c * 2.1, -Math.abs(c) * 0.15, -Math.abs(c) * 0.6); m.rotation.y = -c * 0.18; SE.add(m); return m; });
+
   // ---------- level views (camera position + target), captions and actions ----------
   const LV = [
-    { g: L0, fit: [4.8, 6.4], cam: [0, -0.4, 10.2], look: [0, 0, 0], crumb: 'Front page', hint: 'Tap a glowing story to step inside.', cap: '' },
-    { g: L1, fit: [4.8, 6.4], cam: [0, -0.3, 9.6], look: [0, 0, 0], crumb: 'Empty stadiums', hint: 'Tap the number.', cap: '' },
+    { g: L0, fit: [4.8, 6.4], look: [0, 0, 0], crumb: 'Front page', hint: 'Tap a glowing story to step inside.', cap: '' },
+    { g: L1, fit: [4.8, 6.4], look: [0, 0, 0], crumb: 'Empty stadiums', hint: 'Tap the number.', cap: '' },
     { g: L2, cam: [0, 8.6, 11.5], look: [0, 0.2, 0], crumb: 'Inside the number', hint: 'Tap the SOURCED stamp.', cap: '' },
-    { g: L3, fit: [3.9, 8.6], cam: [0, -0.2, 8.6], look: [0, 0.15, 0], crumb: 'The source', hint: '', cap: 'Every number we show leads back to a source like this one.' },
+    { g: L3, fit: [3.9, 8.6], look: [0, 0.15, 0], crumb: 'The source', hint: '', cap: 'Every number we show leads back to a source like this one.' },
+    { g: M1, fit: [7.6, 6.6], look: [0, 0, 0], crumb: 'How we check', hint: 'Tap the magnifying glass.', cap: '1 · Find: out of all the noise, the one number that changes how you see the story.' },
+    { g: M2, fit: [8.6, 6.6], fitP: [7.0, 6.6], look: [0, 0, 0], crumb: 'Check', hint: 'Tap the SOURCED stamp.', cap: '2 · Check: traced to the original. A company or campaign claim stays labelled as a claim.' },
+    { g: M3, fit: [9.4, 6.0], fitP: [5.2, 7.6], look: [0, 0, 0], crumb: 'Explain', hint: 'Tap the red pen: what if we get it wrong?', cap: '3 · Explain: fast in a Short, in depth in the full story. The source always on screen.' },
+    { g: M4, fit: [4.4, 7.4], look: [0, 0.1, 0], crumb: 'Correct', hint: '', cap: '4 · Wrong? We fix it in public.' },
+    { g: SE, fit: [11.2, 5.4], fitP: [6.6, 6.4], look: [0, 0, 0], crumb: 'Five series', hint: '', cap: 'Five beats, one rule: show the source. We start with Sport.' },
   ];
-  const view = (i) => { const l = LV[i], L = new THREE.Vector3(...l.look);
+  const ACT = {
+    3: () => `<a class="btn primary" href="${DOI}" target="_blank" rel="noopener">Open the study ↗</a><a class="btn ghost" href="${YT}">Watch on YouTube</a><button type="button" class="btn ghost" data-d="0">Front page</button>`,
+    2: () => `<button type="button" class="btn ghost" data-replay>Replay</button>`,
+    7: () => `<a class="btn primary" href="method.html">Read the full method</a><a class="btn ghost" href="corrections.html">Corrections log</a><button type="button" class="btn ghost" data-d="0">Front page</button>`,
+    8: () => `<a class="btn primary" href="${YT}/shorts?sub_confirmation=1">Subscribe on YouTube →</a><button type="button" class="btn ghost" data-d="0">Front page</button>`,
+  };
+  const portrait = () => camera.aspect < 0.8;
+  const view = (i) => { const l = { ...LV[i] }; if (portrait() && l.fitP) l.fit = l.fitP; const L = new THREE.Vector3(...l.look);
     if (l.fit) { const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); const d = Math.max(l.fit[1] / 2 / t, l.fit[0] / 2 / (t * camera.aspect)) * 1.12;
       return [new THREE.Vector3(L.x, L.y - 0.25, d), L]; }
     const P = new THREE.Vector3(...l.cam).sub(L).multiplyScalar(camera.aspect < 1 ? 1.35 : 1).add(L); return [P, L]; };
-  let level = 0, busy = false, levelT0 = performance.now();
+  let path = [0], level = 0, busy = false, levelT0 = performance.now();
   const camPos = new THREE.Vector3(0, 0, 11), camLook = new THREE.Vector3();
   const setLevelVisible = (i) => LV.forEach((l, k) => { l.g.visible = k === i; });
   setLevelVisible(0);
 
   function renderHud() {
-    const trail = LV.slice(0, level + 1).map((l, i) => i < level ? `<button type="button" data-l="${i}">${l.crumb}</button>` : `<b>${l.crumb}</b>`).join('<span>›</span>');
-    hud.crumbs.innerHTML = trail;
-    hud.hint.textContent = LV[level].hint;
-    hud.back.hidden = level === 0;
-    hud.actions.innerHTML = level === 3
-      ? `<a class="btn primary" href="${DOI}" target="_blank" rel="noopener">Open the study ↗</a><a class="btn ghost" href="${YT}">Watch on YouTube</a><button type="button" class="btn ghost" data-l="0">Back to the front page</button>`
-      : level === 2 ? `<button type="button" class="btn ghost" data-replay>Replay</button>` : '';
-    hud.cap.textContent = LV[level].cap;
+    hud.crumbs.innerHTML = path.map((id, d) => d < path.length - 1 ? `<button type="button" data-d="${d}">${LV[id].crumb}</button>` : `<b>${LV[id].crumb}</b>`).join('<span>›</span>');
+    hud.hint.textContent = LV[level].hint; hud.back.hidden = path.length < 2;
+    hud.actions.innerHTML = ACT[level] ? ACT[level]() : ''; hud.cap.textContent = LV[level].cap;
   }
-  stage.addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (b) { e.stopPropagation(); goBackTo(+b.dataset.l); }
+  stage.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) { e.stopPropagation(); goBackTo(+b.dataset.d); }
     if (e.target.closest('[data-replay]')) { e.stopPropagation(); levelT0 = performance.now(); } });
-  hud.back.addEventListener('click', (e) => { e.stopPropagation(); goBackTo(level - 1); });
+  hud.back.addEventListener('click', (e) => { e.stopPropagation(); goBackTo(path.length - 2); });
   hud.exit.addEventListener('click', (e) => { e.stopPropagation(); exitStory(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.contains('full')) { level ? goBackTo(level - 1) : exitStory(); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.contains('full')) { path.length > 1 ? goBackTo(path.length - 2) : exitStory(); } });
 
   function enterStory() { if (!stage.classList.contains('full')) { stage.classList.add('full'); document.documentElement.classList.add('storymode'); resize(); } }
-  function exitStory() { if (level !== 0) jumpTo(0); try { if (history.state && history.state.hnLevel) history.replaceState({ hnLevel: 0 }, ''); } catch (e) {} stage.classList.remove('full'); document.documentElement.classList.remove('storymode'); resize(); }
+  function exitStory() { if (path.length > 1) jumpTo(0); try { if (history.state && history.state.hnDepth) history.replaceState({ hnDepth: 0 }, ''); } catch (e) {} stage.classList.remove('full'); document.documentElement.classList.remove('storymode'); resize(); }
 
   // ---------- camera tweens ----------
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -228,26 +328,25 @@ async function start() {
       if (k < 1) requestAnimationFrame(step); else onDone && onDone(); };
     requestAnimationFrame(step);
   }
-  addEventListener('popstate', (e) => { const want = (e.state && e.state.hnLevel) || 0; if (want < level) goBackTo(want); });
+  addEventListener('popstate', (e) => { const want = (e.state && e.state.hnDepth) || 0; if (want < path.length - 1) goBackTo(want); });
   function dive(to, spot) {
-    if (busy) return; busy = true; enterStory(); try { history.pushState({ hnLevel: to }, ''); } catch (e) {}
+    if (busy) return; busy = true; enterStory();
     const world = spot.clone().applyMatrix4(LV[level].g.matrixWorld);
     const inP = world.clone().add(new THREE.Vector3(0, 0, 0.35));
-    const ms = reduce ? 1 : 850;
-    tween(camPos, inP, camLook, world, ms, () => {
-      level = to; setLevelVisible(level); levelT0 = performance.now(); renderHud();
-      const [P, L] = view(level);
-      const far = L.clone().add(P.clone().sub(L).multiplyScalar(0.08)); // start almost inside the new level, then pull back to its view
+    tween(camPos, inP, camLook, world, reduce ? 1 : 850, () => {
+      path.push(to); level = to; try { history.pushState({ hnDepth: path.length - 1 }, ''); } catch (e) {}
+      setLevelVisible(level); levelT0 = performance.now(); renderHud();
+      const [P, L] = view(level); const far = L.clone().add(P.clone().sub(L).multiplyScalar(0.08));
       tween(far, P, L, L, reduce ? 1 : 1100, () => { busy = false; }, (k) => String(1 - Math.min(1, k * 2.2)));
     }, (k) => String(Math.max(0, (k - 0.55) / 0.45)));
   }
-  function jumpTo(i) { level = i; setLevelVisible(i); levelT0 = performance.now(); const [P, L] = view(i); camPos.copy(P); camLook.copy(L); renderHud(); }
-  function goBackTo(i) {
-    if (busy || i < 0 || i === level) return; busy = true;
+  function jumpTo(i, p) { path = p || (i === 0 ? [0] : [0, i]); level = i; setLevelVisible(i); levelT0 = performance.now(); const [P, L] = view(i); camPos.copy(P); camLook.copy(L); renderHud(); }
+  function goBackTo(d) {
+    if (busy || d < 0 || d >= path.length - 1) return; busy = true; const p = path.slice(0, d + 1);
     const away = camPos.clone().sub(camLook).multiplyScalar(1.9).add(camLook);
     tween(camPos, away, camLook, camLook.clone(), reduce ? 1 : 450, () => {
-      jumpTo(i); const P2 = camPos.clone(); camPos.multiplyScalar(0.35).add(camLook.clone().multiplyScalar(0.65));
-      tween(camPos.clone(), P2, camLook.clone(), camLook.clone(), reduce ? 1 : 650, () => { busy = false; if (i === 0) exitStory(); }, (k) => String(1 - k));
+      jumpTo(p[p.length - 1], p); const P2 = camPos.clone(); camPos.multiplyScalar(0.35).add(camLook.clone().multiplyScalar(0.65));
+      tween(camPos.clone(), P2, camLook.clone(), camLook.clone(), reduce ? 1 : 650, () => { busy = false; if (d === 0) exitStory(); }, (k) => String(1 - k));
     }, (k) => String(k));
   }
 
@@ -288,12 +387,27 @@ async function start() {
       const hs = hotspots.find((h) => h.level === 2); L2.updateMatrixWorld(); const qq = camera.quaternion.clone().premultiply(L2.quaternion.clone().invert()); stamp2.quaternion.copy(qq); hs.mesh.quaternion.copy(qq); hs.glow.quaternion.copy(qq);
     }
     if (level === 3) L3.rotation.y = reduce ? 0 : Math.sin(t * 0.4) * 0.06;
+    if (level === 4) { // the glass searches through the noise, then settles on the one number
+      const k = reduce ? 1 : Math.min(1, lt / 2.4), e2 = 1 - Math.pow(1 - k, 3);
+      const sx = Math.sin(lt * 1.7) * 2.4 * (1 - e2) + 0.3 * e2, sy = Math.cos(lt * 1.3) * 1.6 * (1 - e2) + 0.15 * e2;
+      mag.position.set(sx, sy, 0.75); lensShadow.position.set(sx + 0.35, sy - 0.35, 0.12); magHot.mesh.position.set(sx, sy, 0.9); magHot.glow.position.set(sx, sy, 0.91); magHot.center.set(sx, sy, 0.9);
+      mag.scale.setScalar(1 + 0.04 * Math.sin(t * 2) * e2); M1.rotation.set(-0.05, reduce ? 0 : Math.sin(t * 0.3) * 0.05, 0); }
+    if (level === 5) { const k = reduce ? 1 : Math.min(1, lt / 1.8); threads.forEach((th, i) => { const kk = Math.min(1, Math.max(0, k * 1.6 - i * 0.18)); th.geometry.setDrawRange(0, Math.floor(th.geometry.index.count * kk)); });
+      stampM2.visible = k > 0.85; stampM2.scale.setScalar(k > 0.85 ? 1 + (1 - Math.min(1, (k - 0.85) / 0.15)) * 1.5 : 1); M2.rotation.y = reduce ? 0 : Math.sin(t * 0.3) * 0.05; }
+    if (level === 6) { const P = portrait(); phone.position.set(P ? -1.3 : -2.6, P ? 1.55 : 0.1, 0.2); phone.scale.setScalar(P ? 0.78 : 1); tv.position.set(P ? 0.3 : 1.4, P ? -1.6 : 0.4, -0.4); tv.scale.setScalar(P ? 0.9 : 1);
+      pen.position.x = P ? 1.9 : 3.0; penHot.mesh.position.x = penHot.glow.position.x = pen.position.x; penHot.center.x = pen.position.x; }
+    if (level === 6) { M3.rotation.y = reduce ? 0 : Math.sin(t * 0.3) * 0.05; pen.position.y = -2.0 + (reduce ? 0 : Math.sin(t * 1.5) * 0.08); }
+    if (level === 7) { M4.rotation.y = reduce ? 0 : Math.sin(t * 0.35) * 0.05; }
+    if (level === 8) { const P = portrait(); serTiles.forEach((m, i) => { const c = i - 2;
+      if (P) { const row = i < 3 ? 0 : 1, col = i < 3 ? i - 1 : (i - 3) - 0.5; m.position.set(col * 2.1, row ? -1.45 : 1.45, 0); m.rotation.y = 0; }
+      else { m.position.set(c * 2.1, -Math.abs(c) * 0.15, -Math.abs(c) * 0.6); m.rotation.y = -c * 0.18; }
+      m.position.y += reduce ? 0 : Math.sin(t * 1.1 + i) * 0.05; }); }
     camera.position.copy(camPos); camera.lookAt(camLook);
     renderer.render(scene, camera);
   }
   function loop(now) { if (visible && !document.hidden) frame(now); requestAnimationFrame(loop); }
   renderHud(); requestAnimationFrame(loop);
-  window.__hnStory = { dive, goBackTo, jumpTo, frame, get level() { return level; }, numberSpot0, zeroSpot1 };
+  window.__hnStory = { dive, goBackTo, jumpTo, frame, get level() { return level; }, get path() { return path; }, numberSpot0, zeroSpot1, hotspots };
   document.documentElement.classList.add('has3d');
 }
 start().catch((e) => { console.warn('3D disabled:', e); document.documentElement.classList.add('no3d'); });
