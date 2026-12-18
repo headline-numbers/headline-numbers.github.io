@@ -40,23 +40,25 @@ try {
   const rank = new Float32Array(N); order.forEach((id, k) => { rank[id] = k; });
 
   // target shape: the № mark, sampled from a 2D canvas
+  const CELL = 0.17; // world spacing of the bars once they form the mark (bars shrink to fit, so the ring keeps its hole)
   const glyph = (() => {
-    const W = 120, H = 80, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const W = 240, H = 160, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d'); g.fillStyle = '#fff';
     // the drawn brand mark (same geometry as the logo: N, thick ring, heavy bar), not a font glyph
-    g.save(); g.translate(W / 2, H / 2); const k = 0.1; g.scale(k, k); g.translate(-406, -400);
+    g.save(); g.translate(W / 2, H / 2); const k = 0.2; g.scale(k, k); g.translate(-406, -400);
     g.fillRect(110, 200, 132, 400); g.fillRect(372, 200, 132, 400);
     g.beginPath(); g.moveTo(110, 200); g.lineTo(242, 200); g.lineTo(504, 600); g.lineTo(372, 600); g.closePath(); g.fill();
     g.beginPath(); g.arc(618, 292, 66, 0, Math.PI * 2); g.lineWidth = 56; g.strokeStyle = '#fff'; g.stroke();
     g.fillRect(534, 430, 168, 70); g.restore();
-    const d = g.getImageData(0, 0, W, H).data, pts = [];
-    for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
-    const step = Math.max(1, pts.length / N), out = [];
-    for (let k = 0; k < N && Math.floor(k * step) < pts.length; k++) {
-      const [x, y] = pts[Math.floor(k * step)];
-      out.push(new THREE.Vector3((x - W / 2) * 0.095, (H - y) * 0.095 - 0.6, 0));
+    const d = g.getImageData(0, 0, W, H).data;
+    // finest grid that still fits in the N bars we have: every cell of the mark gets one bar, no random gaps
+    let pts = [], step = 2;
+    for (; step < 12; step++) {
+      pts = [];
+      for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) if (d[((y | 0) * W + (x | 0)) * 4 + 3] > 128) pts.push([x, y]);
+      if (pts.length <= N) break;
     }
-    return out;
+    return pts.map(([x, y]) => new THREE.Vector3(((x - W / 2) / step) * CELL, ((H - y) / step) * CELL - 0.6, 0));
   })();
 
   const yellow = new THREE.Color(0xffd43b), dim = new THREE.Color(0x1b2434), tmpC = new THREE.Color();
@@ -94,8 +96,8 @@ try {
       const tgt = glyph[i];
       if (tgt) {
         p.set(g.x + (tgt.x - g.x) * morph, h * 0 + (tgt.y) * morph, g.z + (tgt.z - g.z) * morph);
-        const sy = h + (0.42 - h) * morph;
-        s.set(1, sy, 1);
+        const sy = h + (CELL * 0.92 - h) * morph;
+        const sc = 1 + ((CELL * 0.92) / 0.42 - 1) * morph; s.set(sc, sy + ((CELL * 0.92) - sy) * morph * 0, sc);
       } else {
         p.set(g.x, -4 * morph, g.z);
         s.set(1, Math.max(0.001, h * (1 - morph)), 1);
