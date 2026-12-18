@@ -1,156 +1,128 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="https://headline-numbers.com/"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Headline Numbers — the number behind the news</title><meta name="description" content="The number behind the news. One number. Always sourced."><meta property="og:title" content="Headline Numbers — the number behind the news"><meta property="og:description" content="The number behind the news. One number. Always sourced."><meta property="og:image" content="https://headline-numbers.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0B0F17"><link rel="icon" href="logo.png"><style>
-:root{--bg:#0B0F17;--s:#121826;--y:#FFD43B;--t:#F5F7FA;--m:#C3C9D4;--r:#FF4D4F;--line:#1C2433;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--bg:#0B0F17;--y:#FFD43B;--t:#F5F7FA;--m:#C3C9D4;--line:#1C2433;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--t);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--y)}a:focus-visible,button:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-header{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body{margin:0;background:var(--bg);color:var(--t);font:18px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--y)}a:focus-visible,summary:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--y);color:var(--bg);padding:8px 12px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;white-space:nowrap;gap:12px;align-items:center;color:var(--t);text-decoration:none;font-weight:900;letter-spacing:-.01em}
-.brand svg{width:34px;height:34px;flex-shrink:0}
-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--m);text-decoration:none;margin-left:22px;font-weight:600;font-size:15px}nav a:hover{color:var(--t)}
-/* hero: newsprint rules as signature texture instead of grid + glow */
-.hero{padding:88px 0 72px;background:linear-gradient(var(--bg),var(--bg)) padding-box,repeating-linear-gradient(180deg,transparent 0 31px,rgba(255,255,255,.035) 31px 32px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
-.kicker{display:inline-block;border:2px solid var(--y);color:var(--y);border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px;letter-spacing:.12em}
-h1{font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:22px 0 18px;font-weight:900}
-h1 mark{background:linear-gradient(var(--y),var(--y)) no-repeat 0 0/100% 100%;color:var(--bg);padding:0 .1em;border-radius:8px;display:inline-block;white-space:nowrap;line-height:1.02;margin-top:.04em}
-.lead{font-size:clamp(18px,2.2vw,22px);color:var(--m);max-width:min(600px,100%)}
+.brand{display:flex;gap:12px;align-items:center;color:var(--t);text-decoration:none;font-weight:900;white-space:nowrap}.brand svg{width:34px;height:34px}
+nav a{color:var(--m);text-decoration:none;margin-left:24px;font-weight:600;font-size:15px}nav a:hover{color:var(--t)}nav a.keep{color:var(--bg);background:var(--y);padding:8px 14px;border-radius:10px;font-weight:800}
+.mnav{display:none;position:relative}.mnav summary{list-style:none;cursor:pointer;border:1px solid #2A3446;border-radius:10px;padding:8px 14px;font-weight:700}
+.mnav summary::-webkit-details-marker{display:none}.mnav div{position:absolute;right:0;top:48px;background:#121826;border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;min-width:220px}
+.mnav div a{color:var(--t);text-decoration:none;padding:12px;border-radius:8px}.mnav div a:hover{background:#1A2232}
+/* the one 3D scene behind the whole story */
+#scene{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none}footer{z-index:2!important}
+.no3d #scene{display:none}.no3d body{background:linear-gradient(90deg,rgba(11,15,23,.97) 0 45%,rgba(11,15,23,.55)),#0B0F17 url(hero-still-desk.webp) right center/cover fixed no-repeat}
+main{position:relative;z-index:2}
+@media(min-width:861px){body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,15,23,.9) 0,rgba(11,15,23,.55) 38%,rgba(11,15,23,0) 55%)}}
+.ch{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0}
+.ch .copy{max-width:540px}#top .copy{max-width:720px}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;color:var(--y);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow b{font-variant-numeric:tabular-nums;border:1.5px solid var(--y);border-radius:99px;padding:1px 9px;letter-spacing:.04em}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:.94;letter-spacing:-.04em;margin:18px 0 22px;font-weight:900}
+h1 mark{background:var(--y);color:var(--bg);padding:0 .1em;border-radius:10px;white-space:nowrap}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.035em;margin:16px 0 18px;font-weight:900}
+.mission{font-size:clamp(20px,2.2vw,26px);line-height:1.4;color:var(--t);font-weight:600;margin:0}
+.mission em{font-style:normal;color:var(--y)}
+p{color:var(--m)}.copy p{margin:0 0 14px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:800;text-decoration:none;transition:transform .12s var(--ease),filter .12s var(--ease)}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn.primary{background:var(--y);color:var(--bg)}.btn.ghost{border:1px solid #2A3446;color:var(--t)}
-/* 3D preview card */
-.stage{perspective:1100px}
-
-
-
-
-
-.ticks{display:grid;grid-template-columns:repeat(37,1fr);gap:2px;--z:40px}.ticks i{height:10px;border-radius:2px;background:var(--y)}
-.slot{display:flex;align-items:center;gap:12px;--z:30px}.slot .box{flex:0 0 64px;height:40px;border:2px dashed #3A465C;border-radius:8px;display:grid;place-items:center;color:#5B6880;font-weight:900;font-size:13px}
-.slot p{margin:0;font-weight:900;font-size:19px;line-height:1.2}
-
-.pill{display:inline-block;border:1.5px solid var(--y);color:var(--y);border-radius:99px;padding:3px 11px;font-size:11.5px;font-weight:800;letter-spacing:.08em;line-height:1.5}
-
-
-section{padding:72px 0;border-top:1px solid #161D2A}
-h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 24px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{background:var(--s);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .18s var(--ease),border-color .18s}
-.card:hover{transform:translateY(-4px);border-color:#2A3446}
-.card .big{font-size:48px;line-height:1;color:var(--y);font-weight:900;letter-spacing:-.04em}.card p{margin:10px 0 0;color:var(--m)}
-.grid4 .card b{display:block;color:var(--y);font-size:12px;letter-spacing:.12em;margin-bottom:6px}
-.steps{counter-reset:s}.steps h3{margin:0 0 6px}.steps h3::before{counter-increment:s;content:"0" counter(s);display:block;color:var(--y);font-weight:900;font-size:14px;letter-spacing:.1em;margin-bottom:8px}
-.pillars{display:flex;flex-wrap:wrap;gap:12px}.pillars span{background:var(--s);border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:800}.pillars span.p1{border-color:var(--y)}
-.trust{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
-.corr{display:inline-block;background:var(--r);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;letter-spacing:.08em}
-footer{padding:40px 0 60px;color:var(--m);font-size:14px;border-top:1px solid #161D2A}footer a{margin-right:16px;display:inline-block;white-space:nowrap;line-height:2.2}
-.mail{overflow-wrap:anywhere}
-img,svg{max-width:100%}.hero .wrap>*,.grid3>*,.grid4>*,.trust>*{min-width:0}p,li,.card{overflow-wrap:break-word}
-/* one-time entrance: number → context → source */
-@media(prefers-reduced-motion:no-preference){
- h1 mark{animation:wipe .5s var(--ease) .15s both}
- @keyframes wipe{from{background-size:0% 100%;color:var(--t)}to{background-size:100% 100%}}
- .ticks i{animation:tick .02s linear both;animation-delay:calc(.5s + var(--i) * 14ms)}@keyframes tick{from{opacity:.12}to{opacity:1}}
- @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;text-decoration:none;transition:transform .15s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--y);color:var(--bg)}.btn.ghost{border:1px solid #2A3446;color:var(--t);background:rgba(11,15,23,.5)}
+.small{font-size:14px;color:#9AA3B2;margin-top:16px}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(11,15,23,.62);backdrop-filter:blur(6px)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-weight:900;color:var(--y);font-size:22px;font-variant-numeric:tabular-nums}
+.steps b{display:block;color:var(--t);font-size:19px}.steps span{color:var(--m);font-size:16px}
+.big{font-size:clamp(64px,9vw,120px);font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--y);font-variant-numeric:tabular-nums;margin:8px 0 10px}
+.tension{color:var(--t);font-weight:800;font-size:22px;margin:0 0 10px}
+.src{font-size:14px;color:#9AA3B2}
+.series{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.series li{padding:14px 16px;border-left:3px solid var(--y);background:rgba(11,15,23,.62);backdrop-filter:blur(6px);border-radius:0 12px 12px 0}
+.series b{color:var(--t)}.series span{color:var(--m);font-size:16px;display:block}
+.final{text-align:left}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);background:var(--bg);padding:36px 0 44px;font-size:15px}
+footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer .wrap>p{color:#8B94A3}
+/* progress rail: where you are in the story */
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:10px}
+.rail a{width:8px;height:8px;border-radius:99px;background:#2A3446;display:block}.rail a.on{background:var(--y);height:24px}
+@media(max-width:860px){
+ nav{display:none}.mnav{display:block}.rail{display:none}
+ .ch{align-items:flex-start;padding:44svh 0 64px;min-height:100svh}
+ .ch .copy{padding:22px;border-radius:18px;background:linear-gradient(180deg,rgba(11,15,23,.55),rgba(11,15,23,.94) 30%);backdrop-filter:blur(4px)}
+ body{font-size:17px}.btn{width:100%;justify-content:center}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px}.stage{order:-1}.grid3,.grid4,.trust{grid-template-columns:1fr}.hero{padding:40px 0 48px}nav a{margin-left:14px}}
-@media(max-width:640px){nav a:not(.keep){display:none}}@media(max-width:480px){h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style></head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" rx="120" fill="#FFD43B"/><g fill="#0B0F17" transform="translate(400,400) scale(0.92) translate(-406,-400)"><rect x="110" y="200" width="132" height="400"/><rect x="372" y="200" width="132" height="400"/><polygon points="110,200 242,200 504,600 372,600"/><circle cx="618" cy="292" r="66" fill="none" stroke="#0B0F17" stroke-width="56"/><rect x="534" y="430" width="168" height="70" rx="6"/></g></svg>Headline Numbers</a><nav><a href="#mission">Mission</a><a href="#method">How we check</a><a href="#series">Series</a><a class="keep" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe</a></nav><details class="mnav"><summary aria-label="Menu">Menu</summary><div><a href="#mission">Mission</a><a href="#method">How we check</a><a href="#series">Series</a><a href="corrections.html">Corrections</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a><a href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe on YouTube</a></div></details></div></header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<nav class="rail" aria-label="Story progress"><a href="#top" aria-label="Start"></a><a href="#mission" aria-label="Mission"></a><a href="#method" aria-label="How we check"></a><a href="#example" aria-label="This week's number"></a><a href="#series" aria-label="Series"></a><a href="#follow" aria-label="Follow"></a></nav>
+<main id="main">
 
-/* 3D hero (Three.js, self-hosted) */
-.hero3d{position:relative;height:190vh;background:var(--bg)}
-.hero3d .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#hero3d{position:absolute;inset:0;width:100%;height:100%;display:block}
-.shade{position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--morph,0));background:linear-gradient(90deg,rgba(11,15,23,.95) 0%,rgba(11,15,23,.86) 40%,rgba(11,15,23,.35) 58%,rgba(11,15,23,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(11,15,23,0) 22%)}
-.h3text{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;opacity:calc(1 - var(--morph,0) * 1.6);transform:translateY(calc(var(--morph,0) * -40px))}
-.h3text .lead{max-width:min(560px,100%)}.h3text .kicker{align-self:flex-start;background:rgba(11,15,23,.88);backdrop-filter:blur(6px)}.h3text>*{animation:arrive .6s cubic-bezier(.2,.8,.2,1) both}.h3text>*:nth-child(2){animation-delay:.06s}.h3text>*:nth-child(3){animation-delay:.12s}.h3text>*:nth-child(4){animation-delay:.2s}.h3text>*:nth-child(n+5){animation-delay:.28s}@keyframes arrive{from{opacity:0;transform:translateY(18px)}}
-.h3cap{margin:26px 0 0;color:var(--m);font-size:15px;max-width:min(470px,100%)}.h3cap b{color:var(--y);font-variant-numeric:tabular-nums;margin-right:6px}
-.h3after{position:absolute;left:0;right:0;bottom:12vh;z-index:2;opacity:calc(var(--morph,0) * 1.4 - .4);text-align:center}
-.h3after p{margin:0;font-size:clamp(34px,6vw,72px);font-weight:900;letter-spacing:-.03em;line-height:1}.h3after span{color:var(--y)}
-.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;color:var(--m);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:calc(1 - var(--morph,0) * 4)}
-.scrollhint::after{content:"";display:block;width:1px;height:28px;margin:8px auto 0;background:linear-gradient(var(--y),transparent)}
-.no3d .hero3d{height:auto}.no3d .hero3d .pin{position:relative;height:auto;padding:96px 0 72px}.no3d #hero3d,.no3d .h3after,.no3d .scrollhint{display:none}.no3d .shade{display:none}
-@media(max-width:860px){.h3text .lead{font-size:17px}.h3text h1{margin-top:14px}.shade{background:linear-gradient(0deg,rgba(11,15,23,.96) 0%,rgba(11,15,23,.82) 48%,rgba(11,15,23,.15) 78%,rgba(11,15,23,0) 100%)}.h3text{justify-content:flex-end;padding-bottom:13vh}.hero3d{height:170vh}}
-@media(prefers-reduced-motion:reduce){.hero3d{height:auto}.hero3d .pin{position:relative}.h3after,.scrollhint{display:none}}
-
-.steps4{list-style:none;padding:0;margin:0;display:grid;gap:18px;counter-reset:none}
-.steps4 li{background:var(--s);border:1px solid var(--line);border-radius:22px;padding:28px 30px}
-.steps4 b{color:var(--y);font-size:12px;letter-spacing:.14em}.steps4 .big{font-size:clamp(30px,4.6vw,56px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:10px 0 8px;color:var(--t)}.steps4 .big.y{color:var(--y);font-variant-numeric:tabular-nums}.steps4 p{margin:0;color:var(--m)}
-@supports (animation-timeline: view()){@media(prefers-reduced-motion:no-preference){
- .steps4 li{animation:stepin linear both;animation-timeline:view();animation-range:entry 5% cover 35%}
- @keyframes stepin{from{opacity:.35;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
- .steps4 .big{animation:bigin linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
- @keyframes bigin{from{letter-spacing:.06em;opacity:.2}to{letter-spacing:-.03em;opacity:1}}
-}}
-@media(max-width:640px){header nav{display:flex;gap:14px;white-space:nowrap;flex-shrink:0}header nav a{font-size:14px}header img,header .brand img{flex-shrink:0}}@media(max-width:400px){header nav a[href="corrections.html"]{display:none}}.no3d .hero3d .pin{background:linear-gradient(90deg,rgba(11,15,23,.94) 0%,rgba(11,15,23,.82) 42%,rgba(11,15,23,.2) 72%,rgba(11,15,23,0) 100%),#0B0F17 url(hero-still-desk.webp) center bottom/cover no-repeat}@media(max-width:860px){.no3d .hero3d .pin{background:linear-gradient(180deg,rgba(11,15,23,.55) 0%,rgba(11,15,23,.86) 30%,rgba(11,15,23,.86) 80%,rgba(11,15,23,.5) 100%),#0B0F17 url(hero-still-mob.webp) center bottom/cover no-repeat}}
-.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--y);color:#0B0F17;padding:10px 14px;border-radius:8px;font-weight:800}.skip:focus{left:12px}
-.promise{margin:14px 0 0;color:var(--m);font-size:15px}.promise a{color:var(--y)}
-sup{color:var(--y);font-weight:800;font-size:.7em;margin-left:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.chip{display:inline-block;border:1px solid rgba(255,212,59,.45);color:var(--t);background:rgba(255,212,59,.07);border-radius:999px;padding:6px 12px;font-size:14px;line-height:1.35}
-.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}.series .s{text-decoration:none;color:var(--t);border-top:3px solid var(--y);transition:transform .2s}.series .s:hover{transform:translateY(-3px)}.series b{font-size:19px;letter-spacing:-.01em}.series p{color:var(--m);margin:8px 0 0;font-size:15px}
-.final{text-align:left}.final h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.03em}.final .cta{margin-top:20px}
-
-.tags{margin:14px 0 0;color:#C9CED8;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.also{margin:6px 0 0;color:var(--m);font-size:15px}.also a{color:var(--t)}
-.h3cap .lbl{display:inline-block;margin-right:8px;border:1px solid rgba(255,212,59,.5);color:var(--y);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.btn.ghost{border:1.5px solid rgba(243,245,248,.55)!important;background:rgba(11,15,23,.72)!important}
-.h3text .lead,.h3cap,.promise{color:#E6E8EC}
-a[href^="mailto"]{overflow-wrap:anywhere}
-
-.h3text .lead{font-size:clamp(19px,2vw,24px);color:#E6E8EC;font-weight:600}
-.h3cap{margin-top:34px;max-width:520px}.h3cap .lbl{display:inline-block;border:1px solid rgba(255,212,59,.5);color:var(--y);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.exn{margin:10px 0 0;font-size:clamp(44px,6vw,72px);font-weight:900;letter-spacing:-.03em;line-height:1}.exn b{color:var(--y);font-variant-numeric:tabular-nums}
-.exl{margin:8px 0 0;font-size:18px;color:#E6E8EC;font-weight:600}.exs{margin:8px 0 0;font-size:14px;color:#AEB5C2}.exs a{color:var(--y)}
-.promise.big{font-size:18px;color:#E6E8EC;margin:-6px 0 22px}
-.mnav{display:none;position:relative}.mnav summary{list-style:none;cursor:pointer;border:1.5px solid rgba(243,245,248,.5);border-radius:10px;padding:7px 12px;font-weight:700;font-size:14px;color:var(--t)}.mnav summary::-webkit-details-marker{display:none}
-.mnav div{position:absolute;right:0;top:44px;background:#121826;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;min-width:220px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.5)}.mnav div a{color:var(--t);text-decoration:none;padding:11px 12px;border-radius:8px;font-weight:600}.mnav div a:hover{background:rgba(255,255,255,.06)}
-@media(max-width:640px){header nav{display:none!important}.mnav{display:block}.hero3d .pin{padding-top:28px!important}.h3text{padding-top:12px}}
-.nw{white-space:nowrap}
-@media(min-width:861px){.hero3d .pin{padding-top:40px!important}.h3text{padding-top:0!important;justify-content:center}}
-@media(max-width:640px){.h3text .cta{flex-direction:column}.h3text .cta .btn{width:100%;justify-content:center;text-align:center;box-sizing:border-box}}
-.exs{color:#B8BCC6}.exs a{color:var(--y)}a.chip{text-decoration:none}@media(max-width:640px){.h3text h1{font-size:clamp(40px,11vw,52px)!important}.hero3d .pin{padding-top:12px!important}.exn{font-size:48px}.exl{font-size:16px}}@media(max-width:860px){.hero3d #hero3d{opacity:calc(.28 + .72 * var(--morph,0))}}@media(min-width:901px){.h3text{justify-content:flex-start;padding-top:clamp(28px,5vh,72px)}.h3cap{margin-top:36px;max-width:620px}.h3text h1{font-size:clamp(56px,6.4vw,104px)!important}}.follow{margin:14px 0 0;font-size:14px;color:#B8BCC6}.follow a{color:var(--t);font-weight:700}.exs .nw{margin-left:12px}@media(min-width:901px) and (max-height:800px){.h3text h1{font-size:clamp(48px,5vw,76px)!important}.h3cap{margin-top:20px}.h3text .cta{margin-top:20px}}.exl .tension{display:block;color:var(--y);font-weight:800;margin-bottom:4px}.h3after p{opacity:clamp(0,calc(var(--morph,0)*2.2 - 1.1),1)}.h3after span{opacity:clamp(0,calc(var(--morph,0)*2.2 - 1.35),1)}@media(prefers-reduced-motion:reduce){.h3text>*{animation:none}}</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" rx="120" fill="#FFD43B"/><g fill="#0B0F17" transform="translate(400,400) scale(0.92) translate(-406,-400)"><rect x="110" y="200" width="132" height="400"/><rect x="372" y="200" width="132" height="400"/><polygon points="110,200 242,200 504,600 372,600"/><circle cx="618" cy="292" r="66" fill="none" stroke="#0B0F17" stroke-width="56"/><rect x="534" y="430" width="168" height="70" rx="6"/></g></svg>Headline Numbers</a><nav><a href="method.html">How we check</a><a href="corrections.html">Corrections</a><a class="keep" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe</a></nav><details class="mnav"><summary aria-label="Menu">Menu</summary><div><a href="method.html">How we check</a><a href="corrections.html">Corrections</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a><a href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe on YouTube</a></div></details></div></header>
-<main id="main"><section class="hero3d" aria-label="Introduction"><div class="pin">
-<canvas id="hero3d" aria-hidden="true"></canvas><div class="shade"></div>
-<div class="wrap h3text">
-<h1>The number<br>behind <mark>the news.</mark></h1>
-<p class="lead">One number. Always&nbsp;sourced.</p>
-<div class="cta"><a class="btn primary" href="https://www.youtube.com/@headlinenumbers/shorts?sub_confirmation=1">Subscribe on YouTube →</a><a class="btn ghost" href="method.html">How we check</a></div>
-<p class="follow">Also on <a href="https://www.tiktok.com/@headlinenumbers">TikTok</a> · <a href="https://www.instagram.com/headlinenumbers/">Instagram</a></p>
-<div class="h3cap"><span class="lbl">This week's number</span><p class="exn"><b id="h3count">925 / 925</b></p><p class="exl"><strong class="tension">All 925 parts checked. $0 of the $1M prize paid.</strong> An AI wrote a claimed proof of the Beal conjecture and a proof checker, Lean, accepted every part. The prize needs a published paper, then two years of acceptance by mathematicians.</p><p class="exs">Source: <a href="https://math.mit.edu/~drew/beal">Sutherland (MIT), Dec&nbsp;15,&nbsp;2026</a> <span class="nw"><a href="#example">Worked out&nbsp;↓</a></span></p></div>
-</div>
-<div class="wrap h3after"><p>One number.<br><span>Always&nbsp;sourced.</span></p></div>
-<div class="scrollhint" aria-hidden="true">Scroll</div>
-</div></section>
-<section><div class="wrap grid3" aria-label="What a Headline Numbers Short looks like">
-<div class="card"><div class="big">1 number</div><p>The headline is the story. The number shows you what it really means.</p></div>
-<div class="card"><div class="big">÷ base</div><p>We always show what a number is compared with, not just how big it looks.</p></div>
-<div class="card"><div class="big">&lt; 60 s</div><p>Short, visual and sourced. Watch it with the sound off and you still get it.</p></div>
-</div></section>
-<section id="example" class="story"><div class="wrap"><h2>One number, worked out</h2>
-<ol class="steps4">
-<li><b>01 · THE HEADLINE</b><p class="big">AI "proved" a $1M problem</p><p>OpenAI's math repository says an AI model proved Beal's conjecture.</p></li>
-<li><b>02 · THE NUMBER</b><p class="big y">925 / 925</p><p>parts (modules) of the computer-checked Lean proof were accepted in an independent check at MIT. The checked statement matches Google DeepMind's separate formal version of the conjecture.<sup>1</sup></p></li>
-<li><b>03 · COMPARED WITH</b><p class="big">0 refereed papers</p><p>The prize needs one, plus two years of acceptance. So the $1M stays unpaid, for now.<sup>2</sup></p></li>
-<li><b>04 · THE SOURCES</b><p class="big">2, named and dated</p><p class="chips"><a class="chip" href="https://math.mit.edu/~drew/beal"><sup>1</sup> Andrew Sutherland, MIT · verification status · Dec 15, 2026</a><span class="chip"><sup>2</sup> AMS · Beal Prize rules</span></p></li>
-</ol></div></section>
-<section id="how"><div class="wrap"><h2>How we check</h2><p class="promise big">We get numbers right, or we fix them in public. <a href="corrections.html">Corrections</a> · <a href="method.html">Full method</a></p><div class="grid3 steps">
-<div class="card"><h3>Named source</h3><p>Every figure comes from a named source with a date. The source is the first line of every description.</p></div>
-<div class="card"><h3>Fair context</h3><p>Claims that companies make about themselves are labeled as such. Politics covers how things work and the numbers, never which side is right.</p></div>
-<div class="card"><h3>Public corrections</h3><p>If we get something wrong, we say so in public and fix it. <a href="corrections.html">Read our corrections policy</a>.</p></div>
+<section class="ch" id="top" data-chapter><div class="wrap"><div class="copy">
+<span class="eyebrow">Headline Numbers</span>
+<h1>The number behind <mark>the news.</mark></h1>
+<p class="mission">Every headline hides one number that explains it. We <em>find</em> it, <em>check</em> it at the source, and <em>explain</em> it in under a minute.</p>
+<div class="cta"><a class="btn primary" href="https://www.youtube.com/@headlinenumbers/shorts?sub_confirmation=1">Subscribe on YouTube →</a><a class="btn ghost" href="#mission">Why we exist ↓</a></div>
+<p class="small">Also on <a href="https://www.tiktok.com/@headlinenumbers">TikTok</a> and <a href="https://www.instagram.com/headlinenumbers/">Instagram</a>.</p>
 </div></div></section>
-<section><div class="wrap"><h2>Five series, one method</h2><div class="series">
-<a class="card s" href="https://www.youtube.com/@headlinenumbers/playlists"><b>AI in Numbers</b><p>What the models, chips and money really add up to.</p></a>
-<a class="card s" href="https://www.youtube.com/@headlinenumbers/playlists"><b>Money in Numbers</b><p>Prices, deals and the business of entertainment, put in proportion.</p></a>
-<a class="card s" href="https://www.youtube.com/@headlinenumbers/playlists"><b>Science in Numbers</b><p>Space, physics and discoveries, measured in things you know.</p></a>
-<a class="card s" href="https://www.youtube.com/@headlinenumbers/playlists"><b>Sport Decoded</b><p>The science and statistics behind a performance.</p></a>
-<a class="card s" href="https://www.youtube.com/@headlinenumbers/playlists"><b>Politics: How It Works</b><p>How it came about, the options on the table, and what the numbers say. Never which side is right.</p></a>
+
+<section class="ch" id="mission" data-chapter><div class="wrap"><div class="copy">
+<span class="eyebrow"><b>01</b> Our mission</span>
+<h2>Make the news make sense. One checked number at a time.</h2>
+<p>News is loud. Numbers get rounded, stripped of context, or repeated without a source. That noise makes it hard to know what is actually true.</p>
+<p>We cut through it. Out of every story we pick the one number that changes how you see it, and we only show it once we can prove it.</p>
 </div></div></section>
-<section><div class="wrap"><h2>Who makes this</h2><p class="lead">Headline Numbers is independent. No sponsor, party or company decides what we cover. We pick a story because one number changes the picture, and we show where that number comes from.</p><p class="lead" style="margin-top:14px"><b style="color:var(--t)">Edited by Tim B., independent editor.</b> Every video is checked and approved by a human before it goes out.</p></div></section>
-<section><div class="wrap trust"><div><h2>Made with AI, checked against sources</h2><p class="lead">We use AI tools to draft scripts, generate the voice and build animation. Every video passes a fact check and a human review before it goes out, and we label synthetic media where platforms require it.</p></div>
-<div class="card"><p style="margin:0">Spotted an error?</p><p class="mail" style="color:var(--t);font-weight:800;margin:6px 0 12px"><a href="mailto:headlinenumbers@proton.me" style="color:var(--t)">headlinenumbers@proton.me</a></p><span class="corr">CORRECTION</span><p>This is the label you will see on any video we have corrected.</p></div></div></section><section class="final"><div class="wrap"><h2>Get the next number.</h2><p class="lead">One Short at a time. Sourced, checked, under a minute.</p><div class="cta"><a class="btn primary" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe on YouTube →</a><a class="btn ghost" href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a class="btn ghost" href="https://www.instagram.com/headlinenumbers/">Instagram</a></div></div></section></main>
-<footer><div class="wrap"><a href="https://www.youtube.com/@headlinenumbers">YouTube</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="corrections.html">Corrections</a><p>© 2026 Headline Numbers · independent, no sponsors · <a class="mail" href="mailto:headlinenumbers@proton.me" style="margin:0">headlinenumbers@proton.me</a></p></div></footer>
-<script type="module" src="hero3d.js"></script></body></html>
+
+<section class="ch" id="method" data-chapter><div class="wrap"><div class="copy">
+<span class="eyebrow"><b>02</b> How we check</span>
+<h2>Traced back to the source.</h2>
+<ol class="steps">
+<li><div><b>Find</b><span>The one number that matters, with what it is compared against.</span></div></li>
+<li><div><b>Check</b><span>At the original source: the court filing, the dataset, the paper. Claims by companies or campaigns are labeled as claims.</span></div></li>
+<li><div><b>Explain</b><span>Under a minute, with the source on screen. Wrong? We fix it in public.</span></div></li>
+</ol>
+<p class="small"><a href="method.html">Our full method</a> · <a href="corrections.html">Corrections log</a></p>
+</div></div></section>
+
+<section class="ch" id="example" data-chapter><div class="wrap"><div class="copy">
+<span class="eyebrow"><b>03</b> This week's number</span>
+<div class="big" id="count" aria-live="off">925 / 925</div>
+<p class="tension">All 925 parts checked. $0 of the $1M prize paid.</p>
+<p>An AI wrote a claimed proof of the Beal conjecture, and a proof checker, Lean, accepted every part. The prize still needs a published paper and two years of acceptance by mathematicians.</p>
+<p class="src">Source: <a href="https://math.mit.edu/~drew/beal">Sutherland (MIT), verification status, Dec&nbsp;15,&nbsp;2026</a></p>
+</div></div></section>
+
+<section class="ch" id="series" data-chapter><div class="wrap"><div class="copy">
+<span class="eyebrow"><b>04</b> Five series, one method</span>
+<h2>Different topics. Same standard.</h2>
+<ul class="series">
+<li><b>AI in Numbers</b><span>What the new models really cost, score and change.</span></li>
+<li><b>Money in Numbers</b><span>Prices, pay and the business behind what you watch.</span></li>
+<li><b>Science in Numbers</b><span>Discoveries and records, at the right scale.</span></li>
+<li><b>Sport Decoded</b><span>Today's big performance, explained by peer-reviewed science.</span></li>
+<li><b>Politics: How It Works</b><span>The options and the numbers. Never a side.</span></li>
+</ul>
+</div></div></section>
+
+<section class="ch final" id="follow" data-chapter><div class="wrap"><div class="copy">
+<span class="eyebrow"><b>05</b> Follow</span>
+<h2>Get the next number.</h2>
+<p class="mission">One number. <em>Always sourced.</em></p>
+<div class="cta"><a class="btn primary" href="https://www.youtube.com/@headlinenumbers/shorts?sub_confirmation=1">Subscribe on YouTube →</a><a class="btn ghost" href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a class="btn ghost" href="https://www.instagram.com/headlinenumbers/">Instagram</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<p class="who"><b style="color:var(--t)">Who's behind it.</b> Headline Numbers is edited by Tim B., an independent editor with no sponsors. We use AI tools to research, write, voice and animate; every fact is checked against its source and every video is approved by a person before it goes out. Spotted an error? <a href="mailto:headlinenumbers@proton.me">headlinenumbers@proton.me</a></p>
+<nav aria-label="Footer"><a href="method.html">How we check</a><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.youtube.com/@headlinenumbers">YouTube</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a></nav>
+<p>© 2026 Headline Numbers</p>
+</div></footer>
+<script>
+// progress rail: highlight the chapter in view (works without 3D too)
+(()=>{const dots=[...document.querySelectorAll('.rail a')],secs=[...document.querySelectorAll('[data-chapter]')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i));}}),{rootMargin:'-45% 0px -45% 0px'});secs.forEach(s=>io.observe(s));})();
+</script>
+<script type="module" src="scene.js"></script></body></html>
