@@ -77,7 +77,8 @@ try {
     const span = Math.max(1, r.height - innerHeight);
     const sp = reduce ? 0 : Math.min(1, Math.max(0, -r.top / span));
     const morph = ease(Math.min(1, Math.max(0, (sp - 0.15) / 0.7)));
-    const lit = Math.min(N, Math.floor(Math.max(0, t - 0.6) * (N / 2.6)));
+    const ct = Math.min(1, Math.max(0, (t - 0.3) / 1.2)); // count-up ≤1.2 s, expo-out
+    const lit = Math.min(N, Math.round(N * (ct >= 1 ? 1 : 1 - Math.pow(2, -10 * ct))));
     if (counter) counter.textContent = `${Math.round((lit / N) * 925)} / 925`;
 
     pointer.x += (pointer.tx - pointer.x) * 0.05; pointer.y += (pointer.ty - pointer.y) * 0.05;
