@@ -1,0 +1,2 @@
+{"name":"Headline Numbers","short_name":"Headline №","description":"The number behind the news. One number. Always sourced.","start_url":"/","display":"standalone","background_color":"#0B0F17","theme_color":"#0B0F17",
+"icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
