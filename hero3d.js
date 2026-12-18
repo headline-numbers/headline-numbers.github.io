@@ -19,14 +19,14 @@ try {
   scene.fog = new THREE.Fog(0x0b0f17, 16, 40);
   const camera = new THREE.PerspectiveCamera(small ? 52 : 40, 1, 0.1, 100);
 
-  scene.add(new THREE.HemisphereLight(0xdfe7ff, 0x0b0f17, 0.9));
+  scene.add(new THREE.HemisphereLight(0xfff4d6, 0x4a3600, 1.0)); // warm fill: shadow sides go dark brand-yellow, not olive
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(6, 12, 8); scene.add(key);
   const rim = new THREE.PointLight(0xffd43b, 40, 30); rim.position.set(-6, 5, -4); scene.add(rim);
 
   // grid of "checks": 37 x 25 = 925 on desktop (one bar per check); lighter on phones
   const C = small ? 25 : 37, R = small ? 18 : 25, N = C * R, GAP = small ? 0.62 : 0.55;
   const geo = new THREE.BoxGeometry(0.42, 1, 0.42); geo.translate(0, 0.5, 0);
-  const mat = new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.15 });
+  const mat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0 });
   const mesh = new THREE.InstancedMesh(geo, mat, N); scene.add(mesh);
 
   const grid = [], order = [];
@@ -40,7 +40,8 @@ try {
   const rank = new Float32Array(N); order.forEach((id, k) => { rank[id] = k; });
 
   // target shape: the № mark, sampled from a 2D canvas
-  const CELL = 0.17; // world spacing of the bars once they form the mark (bars shrink to fit, so the ring keeps its hole)
+  const CELL = 0.17;
+  let gx0 = 0, gx1 = 0; // world spacing of the bars once they form the mark (bars shrink to fit, so the ring keeps its hole)
   const glyph = (() => {
     const W = 240, H = 160, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d'); g.fillStyle = '#fff';
@@ -58,7 +59,9 @@ try {
       for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) if (d[((y | 0) * W + (x | 0)) * 4 + 3] > 128) pts.push([x, y]);
       if (pts.length <= N) break;
     }
-    return pts.map(([x, y]) => new THREE.Vector3(((x - W / 2) / step) * CELL, ((H - y) / step) * CELL - 0.6, 0));
+    const out = pts.map(([x, y]) => new THREE.Vector3(((x - W / 2) / step) * CELL, ((H - y) / step) * CELL - 0.6, 0));
+    gx0 = Math.min(...out.map((v) => v.x)); gx1 = Math.max(...out.map((v) => v.x));
+    return out;
   })();
 
   const yellow = new THREE.Color(0xffd43b), dim = new THREE.Color(0x1b2434), tmpC = new THREE.Color();
@@ -82,7 +85,7 @@ try {
     const r = stage.getBoundingClientRect();
     const span = Math.max(1, r.height - innerHeight);
     const sp = reduce ? 0 : Math.min(1, Math.max(0, -r.top / span));
-    const morph = ease(Math.min(1, Math.max(0, (sp - 0.15) / 0.7)));
+    const morphRaw = Math.min(1, Math.max(0, (sp - 0.15) / 0.7)); const morph = ease(morphRaw);
     const ct = Math.min(1, Math.max(0, (t - 0.3) / 1.2)); // count-up ≤1.2 s, expo-out
     const lit = Math.min(N, Math.round(N * (ct >= 1 ? 1 : 1 - Math.pow(2, -10 * ct))));
     if (counter) counter.textContent = `${Math.round((lit / N) * 925)} / 925`;
@@ -95,9 +98,12 @@ try {
       const h = (on ? 0.6 : 0.25) + wave * (on ? 2.2 : 0.6);
       const tgt = glyph[i];
       if (tgt) {
-        p.set(g.x + (tgt.x - g.x) * morph, h * 0 + (tgt.y) * morph, g.z + (tgt.z - g.z) * morph);
-        const sy = h + (CELL * 0.92 - h) * morph;
-        const sc = 1 + ((CELL * 0.92) / 0.42 - 1) * morph; s.set(sc, sy + ((CELL * 0.92) - sy) * morph * 0, sc);
+        // column-by-column sweep: each bar starts its trip a little later the further right its cell is
+        const dly = gx0 === gx1 ? 0 : ((tgt.x - gx0) / (gx1 - gx0)) * 0.3;
+        const mi = ease(Math.min(1, Math.max(0, (morphRaw - dly) / 0.7)));
+        p.set(g.x + (tgt.x - g.x) * mi, tgt.y * mi, g.z + (tgt.z - g.z) * mi);
+        const sy = h + (CELL * 0.92 - h) * mi;
+        const sc = 1 + ((CELL * 0.92) / 0.42 - 1) * mi; s.set(sc, sy + ((CELL * 0.92) - sy) * morph * 0, sc);
       } else {
         p.set(g.x, -4 * morph, g.z);
         s.set(1, Math.max(0.001, h * (1 - morph)), 1);
