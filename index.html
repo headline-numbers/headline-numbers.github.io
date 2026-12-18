@@ -47,7 +47,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:v
 footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer .wrap>p{color:#8B94A3}
 /* progress rail: where you are in the story */
 .rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:10px}
-.rail a{position:relative;width:24px;height:24px;display:grid;place-items:center}.rail a::before{content:"";width:8px;height:8px;border-radius:99px;background:#2A3446;transition:height .2s var(--ease)}.rail a.on::before{background:var(--y);height:22px}.rail a::after{content:attr(aria-label);position:absolute;left:30px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--t);background:#121826;border:1px solid var(--line);padding:3px 8px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}.rail a:hover::after,.rail a:focus-visible::after{opacity:1}@media(hover:none){.rail{display:none}}
+.rail a{position:relative;margin:0;width:24px;height:24px;display:grid;place-items:center}.rail a::before{content:"";width:8px;height:8px;border-radius:99px;background:#2A3446;transition:height .2s var(--ease)}.rail a.on::before{background:var(--y);height:22px}.rail a::after{content:attr(aria-label);position:absolute;left:30px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--t);background:#121826;border:1px solid var(--line);padding:3px 8px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}.rail a:hover::after,.rail a:focus-visible::after{opacity:1}@media(hover:none){.rail{display:none}}
 @media(max-width:860px){
  nav{display:none}.mnav{display:block}.rail{display:none}
  .ch{align-items:flex-start;padding:72px 0 56px;min-height:0}
@@ -81,6 +81,7 @@ footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer
 .no3d .stage{display:none}.no3d .hero{grid-template-columns:1fr}
 @media(max-width:600px){.crumbs{font-size:11px;left:12px;max-width:calc(100% - 70px);flex-wrap:nowrap;overflow:hidden}.crumbs>button,.crumbs>span{display:none}.crumbs>button:last-of-type,.crumbs>span:last-of-type{display:inline}.cap{top:46px;font-size:16px}.hint{bottom:60px;font-size:14px}.actions{bottom:96px;gap:8px}.actions .btn{width:auto;padding:10px 14px;font-size:14px}}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:14px}.hero .copy{display:contents}.hero h1{order:1}.stage{order:2;height:64svh}.hero .copy>*:not(h1){order:3}}
+.ch:not(#top){min-height:0;padding:88px 0}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="brand" href="index.html" aria-label="Headline Numbers home"><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" rx="176" fill="#FFD43B"/><g fill="#0B0F17"><rect x="113.5" y="224.0" width="88" height="352"/><rect x="342.5" y="224.0" width="88" height="352"/><polygon points="113.5,224.0 195.34,224.0 430.5,576.0 348.65999999999997,576.0"/><path fill-rule="evenodd" d="M510.5 224.0h176v176h-176z M561.5 275.0v74h74v-74z"/><rect x="510.5" y="451.0" width="176" height="51.0"/></g></svg>Headline Numbers</a><nav><a href="#mission">Mission</a><a href="#method">How we check</a><a href="#series">Sports</a><a href="corrections.html">Corrections</a><a class="keep" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe</a></nav><details class="mnav"><summary aria-label="Menu">Menu</summary><div><a href="#mission">Mission</a><a href="#method">How we check</a><a href="#series">Sports</a><a href="corrections.html">Corrections</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a><a href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe on YouTube</a></div></details></div></header>
 
@@ -102,20 +103,18 @@ footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer
 <section class="ch" id="mission" data-chapter><div class="wrap"><div class="copy">
 <span class="eyebrow"><b>01</b> Our mission</span>
 <h2>News is loud. The number gets lost.</h2>
-<p>Numbers get rounded, stripped of context, or repeated without a source. That noise makes it hard to know what is actually true.</p>
-<p>We cut through it. Out of every story we pick the one number that changes how you see it, and we only show it once we can prove it.</p>
+<p>From every story we pick the one number that changes how you see it, and show it only once we can prove it.</p>
 </div></div></section>
 
 <section class="ch" id="method" data-chapter><div class="wrap"><div class="copy">
 <span class="eyebrow"><b>02</b> How we check</span>
 <h2>Traced back to the source.</h2>
 <ol class="steps">
-<li><div><b>Find</b><span>The one number that matters, with what it is compared against.</span></div></li>
-<li><div><b>Check</b><span>At the original source: the court filing, the dataset, the paper. Claims by companies or campaigns are labeled as claims.</span></div></li>
-<li><div><b>Explain</b><span>Under a minute, with the source on screen.</span></div></li>
+<li><div><b>Find</b><span>The one number that matters, and what it is compared with.</span></div></li>
+<li><div><b>Check</b><span>At the original source: the paper, the dataset, the filing.</span></div></li>
+<li><div><b>Explain</b><span>Fast in a Short, in depth in the full story. The source always on screen.</span></div></li>
 </ol>
-<p class="mission" style="margin-top:18px">Wrong? <em>We fix it in public.</em></p>
-<p class="small"><a href="method.html">Our full method</a> · <a href="corrections.html">Corrections log</a></p>
+<p class="small">Wrong? We fix it in public. <a href="method.html">Our full method</a> · <a href="corrections.html">Corrections log</a></p>
 </div></div></section>
 
 <section class="ch" id="example" data-chapter><div class="wrap"><div class="copy">
@@ -123,24 +122,16 @@ footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer
 <dl class="ex">
 <dt>The headline</dt><dd class="hl">&ldquo;Empty stadiums almost halved home advantage.&rdquo;</dd>
 <dt>The number</dt><dd class="big">0.39 &rarr; 0.22</dd>
-<dt>What it means</dt><dd>In top European football leagues, home teams earned 0.39 more points per game than away teams while fans were in the stands. In the matches played behind closed doors, that home edge shrank to 0.22.</dd>
-<dt>The source</dt><dd class="src"><a href="https://doi.org/10.1016/j.psychsport.2021.102013">McCarrick et al., <i>Psychology of Sport and Exercise</i>, 2021</a> &middot; European leagues, 2019&ndash;20 season</dd>
+<dt>What it means</dt><dd>Extra points per home game in European football: with fans, then behind closed doors.</dd>
+<dt>The source</dt><dd class="src"><a href="https://doi.org/10.1016/j.psychsport.2021.102013">McCarrick et al., <i>Psychology of Sport and Exercise</i>, 2021</a></dd>
 </dl>
-<p class="small">Other studies of the same seasons found smaller or mixed effects. When the evidence is mixed, we say so.</p>
+<p class="small">Other studies found smaller or mixed effects. <a href="stories/empty-stadiums-home-advantage.html">Read the full story</a> · <a href="stories/">All stories</a></p>
 </div></div></section>
 
 <section class="ch" id="series" data-chapter><div class="wrap"><div class="copy">
 <span class="eyebrow"><b>04</b> Sport in Numbers</span>
 <h2>Every sport. One rule: show the source.</h2>
-<ul class="series">
-<li><b>Football</b><span>Goals, transfers and tactics, checked against the data.</span></li>
-<li><b>Tennis</b><span>Serves, streaks and surfaces, explained by the science.</span></li>
-<li><b>Formula 1</b><span>Lap times, tyres and budgets, in numbers.</span></li>
-<li><b>Athletics</b><span>Records and the limits of the human body.</span></li>
-<li><b>NBA &amp; NFL</b><span>The stats behind the biggest US games.</span></li>
-<li><b>Hockey</b><span>Field hockey, from club pitch to Olympics.</span></li>
-<li><b>The money</b><span>Transfer fees, wages and prize money, really.</span></li>
-</ul>
+<p>Football, tennis, Formula 1, athletics, NBA &amp; NFL, hockey, and the money behind them all.</p>
 </div></div></section>
 
 <section class="ch final" id="follow" data-chapter><div class="wrap"><div class="copy">
@@ -153,7 +144,7 @@ footer .who{max-width:760px;color:var(--m)}footer nav a{margin:0 18px 0 0}footer
 
 <footer><div class="wrap">
 <p class="who"><b style="color:var(--t)">Who's behind it.</b> Headline Numbers is edited by Tim B., an independent editor with no sponsors. We use AI tools to research, write, voice and animate; every fact is checked against its source and every video is approved by a person before it goes out. Spotted an error? <a href="mailto:headlinenumbers@proton.me">headlinenumbers@proton.me</a></p>
-<nav aria-label="Footer"><a href="method.html">How we check</a><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.youtube.com/@headlinenumbers">YouTube</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a></nav>
+<nav aria-label="Footer"><a href="stories/">Stories</a><a href="method.html">How we check</a><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.youtube.com/@headlinenumbers">YouTube</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a></nav>
 <p>© 2026 Headline Numbers</p>
 </div></footer>
 <script>
