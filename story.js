@@ -78,16 +78,16 @@ async function start() {
     g.fillStyle = '#111'; g.font = `800 64px ${SERIF}`; g.fillText('Every number,', 90, 1380); g.fillText('traced to its source', 90, 1450);
     lines(g, 90, 1500, 600, 6, 46, '#bdb9ae', 9); g.fillStyle = '#111'; g.font = `800 36px ${SANS}`; g.fillText('Our method ▸', 90, 1860);
     // series
-    g.fillStyle = '#7a5d00'; g.font = `800 30px ${SANS}`; g.fillText('FIVE SERIES', 826, 1300);
-    g.fillStyle = '#111'; g.font = `800 64px ${SERIF}`; g.fillText('Five beats.', 826, 1380); g.fillText('One rule.', 826, 1450);
-    g.font = `700 40px ${SANS}`; ['AI', 'Money', 'Science', 'Sport', 'Politics'].forEach((s, i) => { g.fillStyle = Y; g.fillRect(826, 1504 + i * 66, 18, 18); g.fillStyle = '#222'; g.fillText(s + ' in Numbers', 862, 1524 + i * 66); });
-    g.fillStyle = '#111'; g.font = `800 36px ${SANS}`; g.fillText('See the series ▸', 826, 1860);
+    g.fillStyle = '#7a5d00'; g.font = `800 30px ${SANS}`; g.fillText('SPORT IN NUMBERS', 826, 1300);
+    g.fillStyle = '#111'; g.font = `800 64px ${SERIF}`; g.fillText('Every sport.', 826, 1380); g.fillText('One rule.', 826, 1450);
+    g.font = `700 36px ${SANS}`; ['Football', 'Tennis', 'Formula 1', 'Athletics', 'NBA & NFL', 'Hockey', 'The money'].forEach((s, i) => { g.fillStyle = Y; g.fillRect(826, 1494 + i * 48, 16, 16); g.fillStyle = '#222'; g.fillText(s, 858, 1510 + i * 48); });
+    g.fillStyle = '#111'; g.font = `800 36px ${SANS}`; g.fillText('Pick a sport ▸', 826, 1860);
     g.fillStyle = '#151515'; g.fillRect(780, 1250, 3, 650);
   })));
   addHot(L0, 0, px2w(leadR, TW, TH, PW, PH), () => dive(1, numberSpot0), 'The stadium story');
   const numberSpot0 = new THREE.Vector3(...Object.values(px2w([90, 930, 640, 120], TW, TH, PW, PH)).slice(0, 2), 0.16);
   addHot(L0, 0, px2w(methR, TW, TH, PW, PH), () => dive(4, hotspots.find((h) => h.label === 'Our method').center.clone()), 'Our method');
-  addHot(L0, 0, px2w(serR, TW, TH, PW, PH), () => dive(8, hotspots.find((h) => h.label === 'The series').center.clone()), 'The series');
+  addHot(L0, 0, px2w(serR, TW, TH, PW, PH), () => dive(8, hotspots.find((h) => h.label === 'Sport in Numbers').center.clone()), 'Sport in Numbers');
 
   // ================= LEVEL 1: the article =================
   const L1 = new THREE.Group(); scene.add(L1);
@@ -269,25 +269,25 @@ async function start() {
 
   // ================= SERIES: five beats, one rule (Sport first) =================
   const SE = new THREE.Group(); scene.add(SE);
-  const SER2 = [['AI', 'What new AI really costs, scores and changes.'], ['Money', 'What prices, pay and deals really add up to.'], ['Sport', 'What today\'s big performance really shows, by the science.', 'NOW'], ['Science', 'What discoveries and records really mean.'], ['Politics', 'The options, in numbers. Never a side.']];
-  const serTiles = SER2.map(([s, d, badge], i) => { const m = plane(1.9, 2.6, tex(760, 1040, (g, w, h) => { rr(g, 0, 0, w, h, 60); g.fillStyle = s === 'Sport' ? '#1a2333' : '#121a28'; g.fill(); g.lineWidth = 8; g.strokeStyle = s === 'Sport' ? Y : '#2A3446'; rr(g, 4, 4, w - 8, h - 8, 56); g.stroke();
-      g.fillStyle = Y; rr(g, 60, 60, 130, 130, 32); g.fill(); g.fillStyle = INK; g.font = `900 76px ${SANS}`; g.textAlign = 'center'; g.fillText('№', 125, 152); g.textAlign = 'left';
-      if (badge) { rr(g, 520, 80, 180, 70, 35); g.fillStyle = Y; g.fill(); g.fillStyle = INK; g.font = `900 40px ${SANS}`; g.fillText(badge, 556, 130); }
-      g.fillStyle = '#F5F7FA'; g.font = `900 ${s.length > 6 ? 104 : 120}px ${SANS}`; g.fillText(s, 60, 560); g.fillStyle = Y; g.font = `700 60px ${SANS}`; g.fillText('in Numbers', 60, 650);
-      g.fillStyle = '#C3C9D4'; g.font = `500 40px ${SANS}`; wrap(g, d, 60, 770, 640, 52); }));
-    const c = i - 2; m.position.set(c * 2.1, -Math.abs(c) * 0.15, -Math.abs(c) * 0.6); m.rotation.y = -c * 0.18; SE.add(m); return m; });
+  const SER2 = [['Football', 'Goals, transfers and tactics, checked against the data.'], ['Tennis', 'Serves, streaks and surfaces, explained by the science.'], ['Formula 1', 'Lap times, tyres and budgets, in numbers.'],
+    ['Athletics', 'Records and the limits of the human body.'], ['NBA & NFL', 'The stats behind the biggest US games.'], ['Hockey', 'Field hockey, from club pitch to Olympics.'], ['The money', 'Transfer fees, wages and prize money, really.']];
+  const serTiles = SER2.map(([s, d], i) => { const m = plane(1.6, 2.2, tex(640, 880, (g, w, h) => { rr(g, 0, 0, w, h, 54); g.fillStyle = '#121a28'; g.fill(); g.lineWidth = 7; g.strokeStyle = i === 0 ? Y : '#2A3446'; rr(g, 4, 4, w - 8, h - 8, 50); g.stroke();
+      g.fillStyle = Y; rr(g, 50, 50, 110, 110, 28); g.fill(); g.fillStyle = INK; g.font = `900 64px ${SANS}`; g.textAlign = 'center'; g.fillText('№', 105, 130); g.textAlign = 'left';
+      g.fillStyle = '#F5F7FA'; g.font = `900 ${s.length > 8 ? 74 : 92}px ${SANS}`; g.fillText(s, 50, 470); g.fillStyle = Y; g.font = `700 46px ${SANS}`; g.fillText('in numbers', 50, 540);
+      g.fillStyle = '#C3C9D4'; g.font = `500 36px ${SANS}`; wrap(g, d, 50, 640, 540, 46); }));
+    SE.add(m); return m; });
 
   // ---------- level views (camera position + target), captions and actions ----------
   const LV = [
     { g: L0, fit: [4.8, 6.4], look: [0, 0, 0], crumb: 'Front page', hint: 'Tap a glowing story to step inside.', cap: '' },
     { g: L1, fit: [4.8, 6.4], look: [0, 0, 0], crumb: 'Empty stadiums', hint: 'Tap the number.', cap: '' },
-    { g: L2, cam: [0, 8.6, 11.5], look: [0, 0.2, 0], crumb: 'Inside the number', hint: 'Tap the SOURCED stamp.', cap: '' },
+    { g: L2, cam: [0, 8.6, 11.5], camP: [0, 13.5, 9.5], look: [0, 0.2, 0], crumb: 'Inside the number', hint: 'Tap the SOURCED stamp.', cap: '' },
     { g: L3, fit: [3.9, 8.6], look: [0, 0.15, 0], crumb: 'The source', hint: '', cap: 'Every number we show leads back to a source like this one.' },
     { g: M1, fit: [7.6, 6.6], look: [0, 0, 0], crumb: 'How we check', hint: 'Tap the magnifying glass.', cap: '1 · Find: out of all the noise, the one number that changes how you see the story.' },
     { g: M2, fit: [8.6, 6.6], fitP: [7.0, 6.6], look: [0, 0, 0], crumb: 'Check', hint: 'Tap the SOURCED stamp.', cap: '2 · Check: traced to the original. A company or campaign claim stays labelled as a claim.' },
     { g: M3, fit: [9.4, 6.0], fitP: [5.2, 7.6], look: [0, 0, 0], crumb: 'Explain', hint: 'Tap the red pen: what if we get it wrong?', cap: '3 · Explain: fast in a Short, in depth in the full story. The source always on screen.' },
     { g: M4, fit: [4.4, 7.4], look: [0, 0.1, 0], crumb: 'Correct', hint: '', cap: '4 · Wrong? We fix it in public.' },
-    { g: SE, fit: [11.2, 5.4], fitP: [6.6, 6.4], look: [0, 0, 0], crumb: 'Five series', hint: '', cap: 'Five beats, one rule: show the source. We start with Sport.' },
+    { g: SE, fit: [12.6, 5.0], fitP: [5.2, 10.6], look: [0, 0, 0], crumb: 'Sport in Numbers', hint: '', cap: 'Every sport, one rule: show the source.' },
   ];
   const ACT = {
     3: () => `<a class="btn primary" href="${DOI}" target="_blank" rel="noopener">Open the study ↗</a><a class="btn ghost" href="${YT}">Watch on YouTube</a><button type="button" class="btn ghost" data-d="0">Front page</button>`,
@@ -299,6 +299,7 @@ async function start() {
   const view = (i) => { const l = { ...LV[i] }; if (portrait() && l.fitP) l.fit = l.fitP; const L = new THREE.Vector3(...l.look);
     if (l.fit) { const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); const d = Math.max(l.fit[1] / 2 / t, l.fit[0] / 2 / (t * camera.aspect)) * 1.12;
       return [new THREE.Vector3(L.x, L.y - 0.25, d), L]; }
+    if (portrait() && l.camP) return [new THREE.Vector3(...l.camP), L];
     const P = new THREE.Vector3(...l.cam).sub(L).multiplyScalar(camera.aspect < 1 ? 1.35 : 1).add(L); return [P, L]; };
   let path = [0], level = 0, busy = false, levelT0 = performance.now();
   const camPos = new THREE.Vector3(0, 0, 11), camLook = new THREE.Vector3();
@@ -373,18 +374,19 @@ async function start() {
       h.glow.material.opacity = (h === hover ? 1 : 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(t * 3))); });
     if (level === 0 || level === 1) { LV[level].g.rotation.set(reduce ? 0 : Math.sin(t * 0.4) * 0.03 - 0.06, reduce ? 0 : Math.sin(t * 0.3) * 0.08, 0); }
     if (level === 2) { // fans leave, the home edge shrinks from 0.39 to 0.22
-      const k = reduce ? 1 : Math.min(1, Math.max(0, (lt - 1.6) / 3.2));
+      const k = Math.min(1, Math.max(0, (lt - 1.8) / (reduce ? 4.5 : 3.4))); const big = portrait() ? 1.6 : 1;
       for (let i = 0; i < NS; i++) { const [x, y, z] = seatPos[i]; const gone = Math.min(1, Math.max(0, (k - leave[i] * 0.8) / 0.2));
-        const s = 1 - gone, bob = reduce ? 0 : Math.max(0, Math.sin(t * 6 + leave[i] * 40)) * 0.025 * (1 - k);
+        const s = (1 - gone) * big, bob = reduce ? 0 : Math.max(0, Math.sin(t * 6 + leave[i] * 40)) * 0.025 * (1 - k);
         m4.compose(V.set(x, y + 0.085 + bob + gone * 0.3, z), rot[i], S1.set(s, s, s)); fans.setMatrixAt(i, m4);
-        m4.compose(V.set(x, y + 0.23 + bob + gone * 0.3, z), rot[i], S1); heads.setMatrixAt(i, m4); }
+        m4.compose(V.set(x, y + 0.085 + 0.145 * big + bob + gone * 0.3, z), rot[i], S1); heads.setMatrixAt(i, m4); }
       S1.set(1, 1, 1); fans.instanceMatrix.needsUpdate = true; heads.instanceMatrix.needsUpdate = true;
       const grow = reduce ? 1 : Math.min(1, lt / 1.2), hgt = (0.39 + (0.22 - 0.39) * k) * BAR * (1 - Math.pow(1 - grow, 3));
       bar.scale.set(1, Math.max(0.001, hgt), 1); ghost.scale.set(1, 0.39 * BAR, 1); ghost.material.opacity = 0.5 * k;
       valA.position.set(0, 0.39 * BAR + 0.5, 0); valA.material.opacity = 1 - k * 0.65; valB.position.set(0, hgt + 0.45, 0.6); valB.material.opacity = k;
-      hud.cap.textContent = k < 0.5 ? 'With fans in the stands: home teams +0.39 points per game.' : 'Behind closed doors: +0.22. The home edge almost halved.';
+      const pct = Math.round(100 * (1 - k)); const capTxt = (k < 0.5 ? 'With fans: home edge +0.39 points per game.' : 'Empty stadium: +0.22. Almost halved.') + ` · Fans ${pct}%`;
+      if (hud.cap.textContent !== capTxt) hud.cap.textContent = capTxt;
       L2.rotation.y = reduce ? 0 : t * 0.06;
-      const hs = hotspots.find((h) => h.level === 2); L2.updateMatrixWorld(); const qq = camera.quaternion.clone().premultiply(L2.quaternion.clone().invert()); stamp2.quaternion.copy(qq); hs.mesh.quaternion.copy(qq); hs.glow.quaternion.copy(qq);
+      const hs = hotspots.find((h) => h.level === 2); { const sp = portrait() ? [1.7, 3.4, 2.4] : [3.7, 2.4, 1.6]; stamp2.position.set(...sp); hs.mesh.position.set(sp[0], sp[1], sp[2] + 0.02); hs.glow.position.set(sp[0], sp[1], sp[2] + 0.03); hs.center.set(sp[0], sp[1], sp[2] + 0.02); } L2.updateMatrixWorld(); const qq = camera.quaternion.clone().premultiply(L2.quaternion.clone().invert()); stamp2.quaternion.copy(qq); hs.mesh.quaternion.copy(qq); hs.glow.quaternion.copy(qq);
     }
     if (level === 3) L3.rotation.y = reduce ? 0 : Math.sin(t * 0.4) * 0.06;
     if (level === 4) { // the glass searches through the noise, then settles on the one number
@@ -398,9 +400,9 @@ async function start() {
       pen.position.x = P ? 1.9 : 3.0; penHot.mesh.position.x = penHot.glow.position.x = pen.position.x; penHot.center.x = pen.position.x; }
     if (level === 6) { M3.rotation.y = reduce ? 0 : Math.sin(t * 0.3) * 0.05; pen.position.y = -2.0 + (reduce ? 0 : Math.sin(t * 1.5) * 0.08); }
     if (level === 7) { M4.rotation.y = reduce ? 0 : Math.sin(t * 0.35) * 0.05; }
-    if (level === 8) { const P = portrait(); serTiles.forEach((m, i) => { const c = i - 2;
-      if (P) { const row = i < 3 ? 0 : 1, col = i < 3 ? i - 1 : (i - 3) - 0.5; m.position.set(col * 2.1, row ? -1.45 : 1.45, 0); m.rotation.y = 0; }
-      else { m.position.set(c * 2.1, -Math.abs(c) * 0.15, -Math.abs(c) * 0.6); m.rotation.y = -c * 0.18; }
+    if (level === 8) { const P = portrait(); serTiles.forEach((m, i) => { const c = i - 3;
+      if (P) { m.position.set((i % 2 ? 0.95 : -0.95) + (i === 6 ? 0.95 : 0), 3.6 - Math.floor(i / 2) * 2.4, 0); m.rotation.y = 0; m.scale.setScalar(0.92); }
+      else { m.position.set(c * 1.78, -Math.abs(c) * 0.12, -Math.abs(c) * 0.45); m.rotation.y = -c * 0.14; m.scale.setScalar(1); }
       m.position.y += reduce ? 0 : Math.sin(t * 1.1 + i) * 0.05; }); }
     camera.position.copy(camPos); camera.lookAt(camLook);
     renderer.render(scene, camera);
