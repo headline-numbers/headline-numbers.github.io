@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Headline Numbers — the number behind the news</title><meta name="description" content="One checkable number that changes how you see the news. Under a minute. Source in the first line, always."><meta property="og:title" content="Headline Numbers — the number behind the news"><meta property="og:description" content="One checkable number that changes how you see the news. Every number sourced."><meta property="og:image" content="https://headline-numbers.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B0F17"><link rel="icon" href="logo.png"><style>
+<title>Headline Numbers — the number behind the news</title><meta name="description" content="One number that changes how you see the news. Under a minute. Source named in every description."><meta property="og:title" content="Headline Numbers — the number behind the news"><meta property="og:description" content="One checkable number that changes how you see the news. Every number sourced."><meta property="og:image" content="https://headline-numbers.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B0F17"><link rel="icon" href="logo.png"><style>
 :root{--bg:#0B0F17;--s:#121826;--y:#FFD43B;--t:#F5F7FA;--m:#C3C9D4;--r:#FF4D4F;--line:#1C2433;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--t);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -65,7 +65,7 @@ img,svg{max-width:100%}.hero .wrap>*,.grid3>*,.grid4>*,.trust>*{min-width:0}p,li
 .hero3d{position:relative;height:190vh;background:var(--bg)}
 .hero3d .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #hero3d{position:absolute;inset:0;width:100%;height:100%;display:block}
-.shade{position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--morph,0));background:linear-gradient(90deg,rgba(11,15,23,.92) 0%,rgba(11,15,23,.72) 34%,rgba(11,15,23,0) 62%),linear-gradient(0deg,var(--bg) 0%,rgba(11,15,23,0) 22%)}
+.shade{position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--morph,0));background:linear-gradient(90deg,rgba(11,15,23,.95) 0%,rgba(11,15,23,.86) 40%,rgba(11,15,23,.35) 58%,rgba(11,15,23,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(11,15,23,0) 22%)}
 .h3text{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;opacity:calc(1 - var(--morph,0) * 1.6);transform:translateY(calc(var(--morph,0) * -40px))}
 .h3text .lead{max-width:min(560px,100%)}.h3text .kicker{align-self:flex-start;background:rgba(11,15,23,.88);backdrop-filter:blur(6px)}.h3text>*{animation:arrive .9s cubic-bezier(.2,.8,.2,1) both}.h3text>*:nth-child(2){animation-delay:.12s}.h3text>*:nth-child(3){animation-delay:.24s}.h3text>*:nth-child(4){animation-delay:.36s}.h3text>*:nth-child(5){animation-delay:.9s}@keyframes arrive{from{opacity:0;transform:translateY(18px)}}
 .h3cap{margin:26px 0 0;color:var(--m);font-size:15px;max-width:min(470px,100%)}.h3cap b{color:var(--y);font-variant-numeric:tabular-nums;margin-right:6px}
@@ -82,7 +82,7 @@ img,svg{max-width:100%}.hero .wrap>*,.grid3>*,.grid4>*,.trust>*{min-width:0}p,li
 .steps4 b{color:var(--y);font-size:12px;letter-spacing:.14em}.steps4 .big{font-size:clamp(30px,4.6vw,56px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:10px 0 8px;color:var(--t)}.steps4 .big.y{color:var(--y);font-variant-numeric:tabular-nums}.steps4 p{margin:0;color:var(--m)}
 @supports (animation-timeline: view()){@media(prefers-reduced-motion:no-preference){
  .steps4 li{animation:stepin linear both;animation-timeline:view();animation-range:entry 5% cover 35%}
- @keyframes stepin{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
+ @keyframes stepin{from{opacity:.35;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
  .steps4 .big{animation:bigin linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
  @keyframes bigin{from{letter-spacing:.06em;opacity:.2}to{letter-spacing:-.03em;opacity:1}}
 }}
@@ -93,15 +93,23 @@ sup{color:var(--y);font-weight:800;font-size:.7em;margin-left:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.chip{display:inline-block;border:1px solid rgba(255,212,59,.45);color:var(--t);background:rgba(255,212,59,.07);border-radius:999px;padding:6px 12px;font-size:14px;line-height:1.35}
 .series{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}.series .s{text-decoration:none;color:var(--t);border-top:3px solid var(--y);transition:transform .2s}.series .s:hover{transform:translateY(-3px)}.series b{font-size:19px;letter-spacing:-.01em}.series p{color:var(--m);margin:8px 0 0;font-size:15px}
 .final{text-align:left}.final h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.03em}.final .cta{margin-top:20px}
+
+.tags{margin:14px 0 0;color:#C9CED8;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.also{margin:6px 0 0;color:var(--m);font-size:15px}.also a{color:var(--t)}
+.h3cap .lbl{display:inline-block;margin-right:8px;border:1px solid rgba(255,212,59,.5);color:var(--y);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.btn.ghost{border:1.5px solid rgba(243,245,248,.55)!important;background:rgba(11,15,23,.72)!important}
+.h3text .lead,.h3cap,.promise{color:#E6E8EC}
+a[href^="mailto"]{overflow-wrap:anywhere}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" rx="120" fill="#FFD43B"/><g fill="#0B0F17" transform="translate(84,0)"><rect x="118" y="215" width="104" height="370"/><rect x="362" y="215" width="104" height="370"/><polygon points="118,215 222,215 466,585 362,585"/><ellipse cx="572" cy="322" rx="70" ry="85" fill="none" stroke="#0B0F17" stroke-width="44"/><rect x="480" y="471" width="184" height="40"/></g></svg>Headline Numbers</a><nav><a href="#how">How we check</a><a class="keep" href="corrections.html">Corrections</a><a class="keep" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe</a></nav></div></header>
 <main id="main"><section class="hero3d" aria-label="Introduction"><div class="pin">
 <canvas id="hero3d" aria-hidden="true"></canvas><div class="shade"></div>
-<div class="wrap h3text"><span class="kicker">EVERY NUMBER SOURCED</span>
+<div class="wrap h3text"><span class="kicker">EVERY NUMBER SOURCED</span><p class="tags">AI · Money · Science · Sport · Politics</p>
 <h1>The number<br>behind <mark>the news.</mark></h1>
-<p class="lead">One checkable number that changes how you see the news. Under a minute. Source in the first line, always.</p>
+<p class="lead">One number that changes how you see the news. Under a minute. Source named in every description.</p>
 <div class="cta"><a class="btn primary" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Get the next number on YouTube →</a><a class="btn ghost" href="#how">How we check</a></div>
 <p class="promise">We get numbers right, or we fix them in public. <a href="corrections.html">Corrections</a></p>
-<p class="h3cap"><b id="h3count">925 / 925</b> Each bar is one machine check of an AI's proof. All passed. The $1M prize is still unpaid. <a href="#example">Why?</a></p></div>
+<p class="also">Also on <a href="https://www.tiktok.com/@headlinenumbers">TikTok</a> · <a href="https://www.instagram.com/headlinenumbers/">Instagram</a></p>
+<p class="h3cap"><span class="lbl">Example number</span><b id="h3count">925 / 925</b> checks passed. The AI's proof held, and the $1M is still unpaid.<sup>1</sup> <a href="#example">Why?</a></p></div>
 <div class="wrap h3after"><p>One number.<br><span>Every source.</span></p></div>
 <div class="scrollhint" aria-hidden="true">Scroll</div>
 </div></section>
