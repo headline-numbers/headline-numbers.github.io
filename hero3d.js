@@ -102,8 +102,9 @@ try {
         const dly = gx0 === gx1 ? 0 : ((tgt.x - gx0) / (gx1 - gx0)) * 0.22; // korte veeg: alles staat vóór 80% scroll
         const mi = ease(Math.min(1, Math.max(0, (morphRaw - dly) / 0.55)));
         p.set(g.x + (tgt.x - g.x) * mi, tgt.y * mi, g.z + (tgt.z - g.z) * mi);
-        const sy = h + (CELL * 0.92 - h) * mi;
-        const sc = 1 + ((CELL * 0.92) / 0.42 - 1) * mi; s.set(sc, sy + ((CELL * 0.92) - sy) * morph * 0, sc);
+        const shr = Math.min(1, mi * 3.5); // eerst krimpen tot blokje, dán vliegen: geen uitgerekte strepen
+        const sy = h + (CELL * 0.92 - h) * shr;
+        const sc = 1 + ((CELL * 0.92) / 0.42 - 1) * shr; s.set(sc, sy + ((CELL * 0.92) - sy) * morph * 0, sc);
       } else {
         p.set(g.x, -4 * morph, g.z);
         s.set(1, Math.max(0.001, h * (1 - morph)), 1);
