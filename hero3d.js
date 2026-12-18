@@ -105,10 +105,10 @@ try {
 
     // camera: high oblique view over the landscape → straight-on view of the mark
     const a = 0.25 + Math.sin(t * 0.08) * 0.08 + pointer.x * 0.35;
-    const dist = (small ? 15.5 : 17) - (small ? -3 : 3) * morph;
+    const dist = (small ? 15.5 : 17) - (small ? -3 : 1) * morph;
     const camY = 9 * (1 - morph) + 4.2 * morph + pointer.y * 0.8;
     camera.position.set(Math.sin(a) * dist * (1 - morph), camY, Math.cos(a) * dist * (1 - morph) + dist * morph);
-    camera.lookAt(small ? 0 : -1.5 * (1 - morph), (small ? -3.2 : 1.2) * (1 - morph) + 2.9 * morph, 0);
+    camera.lookAt(small ? 0 : -1.5 * (1 - morph), (small ? -3.2 : 1.2) * (1 - morph) + 3.4 * morph, 0);
 
     renderer.render(scene, camera);
     stage.style.setProperty('--morph', morph.toFixed(3));
