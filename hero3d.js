@@ -1,0 +1,121 @@
+// Headline Numbers — 3D hero. A data landscape of "checks" counts up to 925/925, then (on scroll) reassembles into the № mark.
+// Vanilla Three.js (MIT, self-hosted). Respects prefers-reduced-motion, pauses when off-screen, falls back gracefully.
+import * as THREE from './three.module.min.js';
+
+const canvas = document.getElementById('hero3d');
+const stage = document.querySelector('.hero3d');
+const counter = document.getElementById('h3count');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = matchMedia('(max-width: 860px)').matches;
+
+function fail() { document.documentElement.classList.add('no3d'); }
+
+try {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0b0f17, 16, 40);
+  const camera = new THREE.PerspectiveCamera(small ? 52 : 40, 1, 0.1, 100);
+
+  scene.add(new THREE.HemisphereLight(0xdfe7ff, 0x0b0f17, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(6, 12, 8); scene.add(key);
+  const rim = new THREE.PointLight(0xffd43b, 40, 30); rim.position.set(-6, 5, -4); scene.add(rim);
+
+  // grid of "checks": 37 x 25 = 925 on desktop (one bar per check); lighter on phones
+  const C = small ? 25 : 37, R = small ? 18 : 25, N = C * R, GAP = small ? 0.62 : 0.55;
+  const geo = new THREE.BoxGeometry(0.42, 1, 0.42); geo.translate(0, 0.5, 0);
+  const mat = new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.15 });
+  const mesh = new THREE.InstancedMesh(geo, mat, N); scene.add(mesh);
+
+  const grid = [], order = [];
+  for (let i = 0; i < N; i++) {
+    const cx = i % C, cz = Math.floor(i / C);
+    grid.push(new THREE.Vector3((cx - (C - 1) / 2) * GAP, 0, (cz - (R - 1) / 2) * GAP));
+    order.push(i);
+  }
+  // light-up order: a sweep from the front-left, like a counter running through the checks
+  order.sort((a, b) => (grid[a].x - grid[a].z * 1.4) - (grid[b].x - grid[b].z * 1.4));
+  const rank = new Float32Array(N); order.forEach((id, k) => { rank[id] = k; });
+
+  // target shape: the № mark, sampled from a 2D canvas
+  const glyph = (() => {
+    const W = 120, H = 80, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d'); g.fillStyle = '#fff';
+    g.font = '900 78px Inter, system-ui, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    g.fillText('№', W / 2, H / 2 + 4);
+    const d = g.getImageData(0, 0, W, H).data, pts = [];
+    for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
+    const step = Math.max(1, pts.length / N), out = [];
+    for (let k = 0; k < N && Math.floor(k * step) < pts.length; k++) {
+      const [x, y] = pts[Math.floor(k * step)];
+      out.push(new THREE.Vector3((x - W / 2) * 0.095, (H - y) * 0.095 - 0.6, 0));
+    }
+    return out;
+  })();
+
+  const yellow = new THREE.Color(0xffd43b), dim = new THREE.Color(0x1b2434), tmpC = new THREE.Color();
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', (e) => { pointer.tx = e.clientX / innerWidth - 0.5; pointer.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let visible = true, t0 = performance.now();
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(stage);
+
+  function frame(now) {
+    const t = reduce ? 6 : (now - t0) / 1000;
+    // scroll progress through the pinned hero (0 = top, 1 = fully morphed into the mark)
+    const r = stage.getBoundingClientRect();
+    const span = Math.max(1, r.height - innerHeight);
+    const sp = reduce ? 0 : Math.min(1, Math.max(0, -r.top / span));
+    const morph = ease(Math.min(1, Math.max(0, (sp - 0.15) / 0.7)));
+    const lit = Math.min(N, Math.floor(Math.max(0, t - 0.6) * (N / 2.6)));
+    if (counter) counter.textContent = `${Math.round((lit / N) * 925)} / 925`;
+
+    pointer.x += (pointer.tx - pointer.x) * 0.05; pointer.y += (pointer.ty - pointer.y) * 0.05;
+    for (let i = 0; i < N; i++) {
+      const g = grid[i];
+      const wave = 0.5 + 0.5 * Math.sin(g.x * 0.55 + t * 0.9) * Math.cos(g.z * 0.6 + t * 0.6);
+      const on = rank[i] < lit;
+      const h = (on ? 0.6 : 0.25) + wave * (on ? 2.2 : 0.6);
+      const tgt = glyph[i];
+      if (tgt) {
+        p.set(g.x + (tgt.x - g.x) * morph, h * 0 + (tgt.y) * morph, g.z + (tgt.z - g.z) * morph);
+        const sy = h + (0.42 - h) * morph;
+        s.set(1, sy, 1);
+      } else {
+        p.set(g.x, -4 * morph, g.z);
+        s.set(1, Math.max(0.001, h * (1 - morph)), 1);
+      }
+      m4.compose(p, q, s); mesh.setMatrixAt(i, m4);
+      tmpC.copy(on ? yellow : dim);
+      if (on) tmpC.multiplyScalar(0.75 + 0.35 * wave);
+      if (morph > 0 && tgt) tmpC.lerp(yellow, morph);
+      mesh.setColorAt(i, tmpC);
+    }
+    mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+
+    // camera: high oblique view over the landscape → straight-on view of the mark
+    const a = 0.25 + Math.sin(t * 0.08) * 0.08 + pointer.x * 0.35;
+    const dist = (small ? 15.5 : 17) - (small ? -3 : 3) * morph;
+    const camY = 9 * (1 - morph) + 4.2 * morph + pointer.y * 0.8;
+    camera.position.set(Math.sin(a) * dist * (1 - morph), camY, Math.cos(a) * dist * (1 - morph) + dist * morph);
+    camera.lookAt(small ? 0 : -1.5 * (1 - morph), (small ? -3.2 : 1.2) * (1 - morph) + 2.9 * morph, 0);
+
+    renderer.render(scene, camera);
+    stage.style.setProperty('--morph', morph.toFixed(3));
+    if (!reduce) requestAnimationFrame(loop);
+  }
+  function loop(now) { if (visible) frame(now); else requestAnimationFrame(loop); }
+  requestAnimationFrame(frame);
+  if (reduce) { addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true }); }
+  document.documentElement.classList.add('has3d');
+} catch (e) { console.warn('3D hero disabled:', e); fail(); }
