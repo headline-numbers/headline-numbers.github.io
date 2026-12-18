@@ -1,12 +1,54 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Headline Numbers — the number behind the news</title><style>:root{--bg:#0B0F17;--y:#FFD43B;--t:#F5F7FA;--m:#C3C9D4}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:760px;margin:0 auto;padding:56px 24px 80px}a{color:var(--y)}header{display:flex;gap:16px;align-items:center;margin-bottom:40px}
-header img{width:56px;height:56px;border-radius:50%}h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
-h1 mark{background:var(--y);color:var(--bg);padding:0 .12em;border-radius:6px}h2{margin-top:36px}p,li{color:var(--m)}
-nav a{margin-right:18px}footer{margin-top:56px;font-size:14px;color:var(--m)}</style></head><body><main><header><img src="logo.png" alt="Headline Numbers logo"><nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
-<h1>Headline <mark>Numbers</mark></h1><p><strong>The number behind the news.</strong> Short videos that explain a headline you already care about (sport, politics, AI and technology) with one surprising, verifiable number.</p>
-<h2>How we work</h2><ul><li>Every number is sourced. Sources are listed in each video description.</li><li>Politics is covered even-handedly: mechanics, numbers and history, never which side is right.</li>
-<li>Videos are produced with the help of AI tools (script drafting, synthetic voice, animation) and checked against our sources before publishing. We label synthetic media where platforms require it.</li></ul>
-<h2>Find us</h2><p><a href="https://www.youtube.com/@headlinenumbers">YouTube</a> · <a href="https://www.instagram.com/headlinenumbers/">Instagram</a> · <a href="https://www.tiktok.com/@headlinenumbers">TikTok</a></p>
-<footer>Headline Numbers · contact: headlinenumbers@proton.me · last updated 18 December 2026</footer></main></body></html>
+<title>Headline Numbers — the number behind the news</title><meta name="description" content="One surprising, sourced number that explains the news. Sport, politics and AI in under a minute."><meta property="og:title" content="Headline Numbers — the number behind the news"><meta property="og:description" content="One surprising, sourced number that explains the news. Sport, politics and AI in under a minute."><meta property="og:image" content="https://headline-numbers.github.io/logo.png"><meta name="theme-color" content="#0B0F17"><link rel="icon" href="logo.png"><style>
+:root{--bg:#0B0F17;--s:#121826;--y:#FFD43B;--t:#F5F7FA;--m:#C3C9D4;--r:#FF4D4F}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--y)}a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid #1C2433}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;gap:12px;align-items:center;color:var(--t);text-decoration:none;font-weight:900;letter-spacing:-.01em}
+.brand svg{width:36px;height:36px}
+nav a{color:var(--m);text-decoration:none;margin-left:22px;font-weight:600;font-size:15px}nav a:hover{color:var(--t)}
+.hero{padding:96px 0 72px;background:radial-gradient(ellipse at 70% 30%,rgba(255,212,59,.10),transparent 60%),repeating-linear-gradient(0deg,transparent 0 63px,#141B28 63px 64px),repeating-linear-gradient(90deg,transparent 0 63px,#141B28 63px 64px)}
+.kicker{display:inline-block;border:2px solid var(--y);color:var(--y);border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px;letter-spacing:.12em}
+h1{font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:22px 0 18px;font-weight:900}
+h1 mark{background:var(--y);color:var(--bg);padding:0 .1em;border-radius:8px;display:inline-block;white-space:nowrap;line-height:1.02;margin-top:.04em}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--m);max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:800;text-decoration:none}
+.btn.primary{background:var(--y);color:var(--bg)}.btn.ghost{border:1px solid #2A3446;color:var(--t)}
+.big{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.04em}
+.demo{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--s);border:1px solid #1C2433;border-radius:20px;padding:24px}
+.card .big{font-size:52px;line-height:1;color:var(--y)}.card p{margin:10px 0 0;color:var(--m)}
+.pill{display:inline-block;margin-top:14px;border:1.5px solid var(--y);color:var(--y);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;letter-spacing:.08em}
+section{padding:72px 0;border-top:1px solid #161D2A}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps .card h3{margin:0 0 6px}.steps .card h3::before{counter-increment:s;content:"0" counter(s);display:block;color:var(--y);font-weight:900;font-size:14px;letter-spacing:.1em;margin-bottom:8px}
+.pillars{display:flex;flex-wrap:wrap;gap:12px}.pillars span{background:var(--s);border:1px solid #1C2433;border-radius:99px;padding:10px 18px;font-weight:800}
+.trust{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.corr{display:inline-block;background:var(--r);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;letter-spacing:.08em}
+footer{padding:40px 0 60px;color:var(--m);font-size:14px;border-top:1px solid #161D2A}footer a{margin-right:16px}
+.doc h1{font-size:clamp(36px,6vw,56px)}.doc{padding:64px 0}.doc p,.doc li{color:var(--m)}
+@media(max-width:820px){.demo,.steps,.trust{grid-template-columns:1fr}nav a{margin-left:14px}.hero{padding:64px 0 48px}}
+@media(max-width:480px){nav a:not(.keep){display:none}h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" rx="120" fill="#FFD43B"/><g fill="#0B0F17" transform="translate(84,0)"><rect x="118" y="215" width="104" height="370"/><rect x="362" y="215" width="104" height="370"/><polygon points="118,215 222,215 466,585 362,585"/><ellipse cx="572" cy="322" rx="70" ry="85" fill="none" stroke="#0B0F17" stroke-width="44"/><rect x="480" y="471" width="184" height="40"/></g></svg>Headline Numbers</a><nav><a href="index.html#how">How it works</a><a href="corrections.html">Corrections</a><a class="keep" href="https://www.youtube.com/@headlinenumbers">Watch</a></nav></div></header><main><div class="hero"><div class="wrap"><span class="kicker">EVERY NUMBER SOURCED</span>
+<h1>The number<br>behind <mark>the news.</mark></h1>
+<p class="lead">One surprising, checkable number that changes how you see a headline you already care about. Sport, politics and AI, explained in under a minute.</p>
+<div class="cta"><a class="btn primary" href="https://www.youtube.com/@headlinenumbers">Watch on YouTube →</a><a class="btn ghost" href="#how">How we check our numbers</a></div>
+<div class="demo" aria-label="What a Headline Numbers Short looks like">
+<div class="card"><div class="big">1 number</div><p>The headline is the story. The number shows you what it really means.</p></div>
+<div class="card"><div class="big">÷ base</div><p>We always show what a number is compared with, not just how big it looks.</p></div>
+<div class="card"><div class="big">&lt; 60 s</div><p>Short, visual and sourced. Watch it with the sound off and you still get it.</p><span class="pill">SOURCE · IN EVERY DESCRIPTION</span></div>
+</div></div></div>
+<section id="how"><div class="wrap"><h2>How we check every number</h2><div class="steps">
+<div class="card"><h3>Named source</h3><p>Every figure comes from a named source with a date. The source is the first line of every description.</p></div>
+<div class="card"><h3>Fair context</h3><p>Claims that companies make about themselves are labelled as such. Politics covers how things work and the numbers, never which side is right.</p></div>
+<div class="card"><h3>Public corrections</h3><p>If we get something wrong, we say so in public and fix it. <a href="corrections.html">Read our corrections policy</a>.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>What we cover</h2><div class="pillars"><span>⚽ Sport</span><span>🏛 Politics, even-handed</span><span>🤖 AI &amp; tech</span></div></div></section>
+<section><div class="wrap trust"><div><h2>Made with AI, checked against sources</h2><p class="lead">We use AI tools to draft scripts, generate the voice and build animation. Every video passes a fact check and a review before it goes out, and we label synthetic media where platforms require it.</p></div>
+<div class="card"><p style="margin:0">Spotted an error?</p><p style="color:var(--t);font-weight:800;margin:6px 0 12px">headlinenumbers@proton.me</p><span class="corr">CORRECTION</span><p>This is the label you will see on any video we have corrected.</p></div></div></section></main><footer><div class="wrap"><a href="https://www.youtube.com/@headlinenumbers">YouTube</a><a href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a href="https://www.instagram.com/headlinenumbers/">Instagram</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="corrections.html">Corrections</a><p>© 2026 Headline Numbers · headlinenumbers@proton.me</p></div></footer></body></html>
