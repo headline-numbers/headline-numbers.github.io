@@ -1,230 +1,770 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Headline Numbers: the number behind the headline</title>
-<meta name="description" content="Sport’s biggest numbers, each with a named, dated source. Nine short videos on football, basketball and athletics.">
-<link rel="canonical" href="https://headline-numbers.com/"><meta name="theme-color" content="#F9D65C">
-<meta property="og:type" content="website"><meta property="og:url" content="https://headline-numbers.com/"><meta property="og:title" content="Headline Numbers: the number behind the headline"><meta property="og:description" content="Sport’s biggest numbers, each with a named, dated source. Nine short videos on football, basketball and athletics."><meta property="og:image" content="https://headline-numbers.com/og-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Headline Numbers", "url": "https://headline-numbers.com/", "email": "headlinenumbers@proton.me", "sameAs": ["https://www.youtube.com/@headlinenumbers", "https://www.tiktok.com/@headlinenumbers", "https://www.instagram.com/headlinenumbers/"]}, {"@type": "WebSite", "name": "Headline Numbers", "url": "https://headline-numbers.com/"}]}</script>
-<link rel="preload" href="fonts/archivo-home.woff2" as="font" type="font/woff2" crossorigin>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headline Numbers · The number behind the sports headline</title>
+<meta name="claude:search" content="Homepage concept for Headline Numbers, a sports-statistics channel: one number, always sourced. A cinematic 3D night penalty box where every real penalty shootout is a shot of light into the net. Four chapters grow the sample from 15 World Cup shootouts to 7,116, joined by film-like transitions: the camera rides along with a kicked ball into the net, cranes up into the floodlights, and pulls back to an aerial view. A chapter rail, live percentages and a legend keep it clear; below are the latest numbers as thin-line charts, the series, the method and the channels.">
+<meta name="description" content="One number behind each sports headline, always sourced. Kicking second won 13 of the last 15 World Cup shootouts. What do 7,116 shootouts say?">
+<meta property="og:title" content="Headline Numbers: the number behind the headline">
+<meta property="og:description" content="Kicking second won 13 of the last 15 World Cup shootouts. The biggest study of 7,116 says: a coin toss.">
+<link rel="canonical" href="https://headline-numbers.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://headline-numbers.com/"><meta property="og:image" content="https://headline-numbers.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05070C">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Headline Numbers","url":"https://headline-numbers.com/","email":"headlinenumbers@proton.me","sameAs":["https://www.youtube.com/@headlinenumbers","https://www.tiktok.com/@headlinenumbers","https://www.instagram.com/headlinenumbers/"]},{"@type":"WebSite","name":"Headline Numbers","url":"https://headline-numbers.com/"},{"@type":"VideoObject","name":"35 PL Games, No Clean Sheet. Only 16 Were O'Neil's","description":"Ipswich hold a Premier League record: 35 games without a clean sheet. Only 16 came under Gary O'Neil. A study of 52 mid-season manager changes finds results would likely have risen anyway.","thumbnailUrl":"https://i.ytimg.com/vi/xUraiVoj2TE/hqdefault.jpg","uploadDate":"2026-12-24T01:45:00+01:00","duration":"PT44S","embedUrl":"https://www.youtube.com/embed/xUraiVoj2TE","url":"https://www.youtube.com/shorts/xUraiVoj2TE"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo-hn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-hn.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <style>
-@font-face{font-family:Archivo;src:url(fonts/archivo-home.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--y:#F9D65C;--k:#0B0F14;--g:#0E7C4A;--r:#C23B2B;--o:#E8622C;--b:#2453C9;--pad:20px}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-body{font:500 17px/1.45 Archivo,"Arial Narrow",Arial,sans-serif;color:var(--k);background:var(--y)}
-a{color:inherit}ol{list-style:none;padding:0}fieldset{border:0;padding:0;min-width:0}svg{display:block}
-svg text{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%}
-h1,h2,dt,.ti,.no,.brand,.big,.strip{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;word-spacing:.07em;text-wrap:balance}
-h2{font-size:clamp(3.2rem,7.2vw,5.75rem)}
-.wrap{max-width:1280px;margin:auto;padding-inline:var(--pad)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:fixed;left:12px;top:-80px;z-index:9;background:var(--k);color:#fff;padding:12px 18px}.skip:focus{top:8px}
-:focus-visible{outline:3px solid var(--k);outline-offset:3px;box-shadow:0 0 0 3px #fff}
-.sub{text-wrap:balance;font-weight:700;font-size:1.125rem;margin-top:12px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;font-weight:800;font-size:1.0625rem;text-decoration:none;border-radius:8px;border:3px solid transparent;white-space:nowrap}
-.btn.ink{background:var(--k);color:var(--y)}.btn.ink:hover{color:#fff}
-.btn.yel{background:var(--y);color:var(--k)}.btn.yel:hover{background:#fff}
-.btn.line{border-color:#fff;color:#fff}.btn.line:hover{background:#fff;color:var(--r)}
-.btn.out{border-color:var(--k);background:var(--y)}.btn.out:hover{background:var(--k);color:var(--y)}
-.btn.sm{min-height:44px;padding:0 16px;font-size:1rem}
-
-header{position:sticky;top:0;z-index:5;background:var(--y);display:flex;align-items:center;gap:28px;height:60px;padding-inline:max(var(--pad),calc((100% - 1280px)/2 + var(--pad)))}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.2rem;margin-right:auto}.brand .mark{height:36px}
-nav{display:none;gap:28px}nav a{font-weight:700;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
-.wide{display:none;white-space:pre}
-
-.hero{background:var(--r);color:#fff;overflow:hidden}
-.hero .wrap{padding-block:28px 32px}
-.lead{display:block;font-size:clamp(2.8rem,14.4vw,5rem)}
-.stage{display:block;position:relative;padding:34px 0 40px;margin-top:6px}
-.lanes{position:absolute;inset:0 -60px;width:calc(100% + 120px);height:100%;opacity:.42}
-.bib{position:relative;display:block;background:#fff;color:var(--k);border-radius:10px;transform:rotate(-4deg);box-shadow:5px 9px 0 rgba(0,0,0,.24);overflow:hidden;container-type:inline-size;animation:pin .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes pin{from{transform:rotate(-9deg)}}
-.bib i{width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--k)}
-.bib .strip{display:flex;justify-content:space-between;align-items:center;background:var(--y);padding:2.6cqw 3.6cqw;font-size:8.6cqw}
-.big{display:block;text-align:center;font-size:45cqw;line-height:.8;padding:6.5cqw 0 8.5cqw;letter-spacing:-.02em;white-space:nowrap}
-.big small{font-size:1em;text-transform:none;}
-.bl,.br{position:absolute;bottom:3.6cqw;left:3.6cqw}.br{left:auto;right:3.6cqw}
-.note{font-weight:600;max-width:34ch;margin-bottom:18px}
-.hero :focus-visible,.count :focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--k)}
-
-.videos .wrap{padding-block:52px 60px}
-.vh{display:grid;gap:22px;margin-bottom:22px}
-fieldset{display:flex;flex-wrap:wrap;gap:8px}
-label{flex:1 0 auto;position:relative;cursor:pointer}
-label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-label span{display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:3px solid var(--k);border-radius:8px;font-weight:700}
-label b{font-weight:900;font-stretch:62%;font-size:1.2em}
-label:hover span{background:#fff}label input:checked+span{background:var(--k);color:#fff}
-label input:focus-visible+span{outline:3px solid var(--b);outline-offset:3px}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{--c:var(--g);--ink:#fff}.athletics{--c:var(--r)}.basketball{--c:var(--o);--ink:var(--k)}
-.tile a{display:flex;flex-direction:column;height:100%;background:var(--c);color:var(--ink);text-decoration:none;border-radius:10px;overflow:hidden}
-.art{display:block;overflow:hidden;aspect-ratio:400/270}.art svg{width:100%;height:100%}
-.ob{transition:transform .25s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
-.tile a:hover .ob,.tile a:focus-visible .ob{transform:scale(1.05)}
-.panel{position:relative;background:var(--c);flex:1;display:flex;flex-direction:column;padding:12px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.no{display:flex;align-items:center;gap:4px;font-size:2.3rem;line-height:.8}.no .mark{height:.7em}
-.sport{font-size:.8125rem;line-height:1.2;font-weight:700;text-align:right}
-.ti{font-size:1.5rem;line-height:.96;letter-spacing:0;margin-bottom:12px}
-.tile a:hover .ti{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
-.src{margin-top:auto;padding-top:9px;border-top:2px solid;font-size:.8125rem;line-height:1.35;font-weight:600}
-.videos:has(#s-all:checked) .tile:first-child,.videos:has(#s-athletics:checked) .tile{grid-column:span 2}
-.videos:has(#s-all:checked) .tile:first-child .ti,.videos:has(#s-athletics:checked) .ti{font-size:2.3rem;line-height:.92}
-.videos:has(#s-football:checked) .tile:not(.football),.videos:has(#s-basketball:checked) .tile:not(.basketball),.videos:has(#s-athletics:checked) .tile:not(.athletics){display:none}
-
-.count{background:var(--g);color:#fff}
-.count .wrap{padding-block:52px 48px;display:grid;gap:28px}
-.count h2{color:var(--y);font-size:clamp(5rem,25vw,8.5rem);line-height:.84}
-.upd{display:inline-block;background:var(--y);color:var(--k);font-weight:800;padding:6px 12px;border-radius:6px;margin-bottom:18px}
-.who{font-weight:700;font-size:1.25rem;margin-top:30px}.who span{display:block;font-size:1rem;font-weight:600;margin-top:2px}
-figure svg{width:100%}figcaption{margin-top:14px;font-weight:600;font-size:.9375rem}
-
-.check{background:#fff}
-.check .wrap{padding-block:56px 60px;display:grid;gap:30px}
-.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:18px}
-.links a{font-weight:800;color:var(--b);text-decoration-thickness:2px;text-underline-offset:5px;padding:10px 0}.links a:hover{color:var(--k)}
-dl>div{border-top:4px solid var(--k);padding:16px 0 26px}dl>div:last-child{padding-bottom:0}
-dt{font-size:2rem;margin-bottom:10px}dd{margin:0;max-width:52ch}
-.cite{font-weight:700;background:var(--y);padding:2px 7px;white-space:nowrap}
-
-.sub-s{position:relative;overflow:hidden}
-.pat{position:absolute;inset:0;width:100%;height:100%}
-.sub-s .wrap{position:relative;padding-block:48px 60px;display:grid;gap:22px}
-.kit{width:170px;margin-left:-6px}.sub-s .btns{margin-top:24px}.sub-s .btn.ink{flex:1 0 100%}.sub-s .btn.out{flex:1}
-
-footer{background:var(--k);color:#fff}
-footer .wrap{padding-block:36px 44px;display:grid;gap:18px}
-footer .mark{height:40px;color:var(--y);justify-self:start}footer p{max-width:62ch}
-footer a{color:var(--y);font-weight:700;display:inline-block;padding:8px 0;text-underline-offset:4px}
-footer :focus-visible{outline-color:var(--y);box-shadow:none}
-
-@media(min-width:800px){
-:root{--pad:40px}
-html{scroll-padding-top:72px}header{height:68px}nav{display:flex}.wide{display:inline}.brand{font-size:1.3rem}.brand .mark{height:40px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto;column-gap:48px;padding-block:52px 56px}
-.hero h1{display:contents}
-.lead{font-size:clamp(4rem,8vw,6.6rem);align-self:end;line-height:.88}
-.stage{grid-column:2;grid-row:1/3;align-self:stretch;display:grid;align-items:center;margin:-52px 0 -56px;padding:70px 0}
-.lanes{inset:0 -60px;width:calc(100% + 120px);-webkit-mask:linear-gradient(90deg,transparent 8%,#000 28%,#000 78%,transparent);mask:linear-gradient(90deg,transparent 8%,#000 28%,#000 78%,transparent)}
-.act{padding-top:26px}
-.vh{grid-template-columns:1fr auto;align-items:end;margin-bottom:30px}.videos .wrap{padding-block:80px 88px}
-.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.panel{padding:16px}.ti{font-size:1.75rem}.src,.sport{font-size:.875rem}.no{font-size:2.75rem}
-.videos:has(#s-football:checked) .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-.videos:has(#s-basketball:checked) .tiles,.videos:has(#s-athletics:checked) .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-.videos:has(#s-athletics:checked) .tile a{flex-direction:row}.videos:has(#s-athletics:checked) .art{flex:1}
-.count .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding-block:84px}
-.count h2{font-size:clamp(6rem,12vw,9.6rem)}
-.check .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;padding-block:92px}
-dt{font-size:2.5rem}dd{font-size:1.125rem}
-.sub-s .wrap{grid-template-columns:auto 1fr;gap:56px;align-items:center;padding-block:72px}.kit{width:320px}
-.sub-s .btn.ink,.sub-s .btn.out{flex:none}
-footer .wrap{grid-template-columns:auto 1fr auto;gap:40px;align-items:start}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-hn.woff2) format("woff2");font-weight:400 800;font-stretch:70% 100%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-hn.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/plexmono-hn.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--bg:#05070C;--ink:#F5F7FA;--mute:#AEB6C4;--dim:#7D8797;--y:#FFD43B;--line:#1A202B;--cool:#DCE6F5;--f-num:"Archivo",system-ui,sans-serif;--f-head:"Newsreader",Georgia,"Times New Roman",serif;--f-body:"Archivo",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--y);outline-offset:4px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--y);color:#05070C;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{left:12px}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:30;background:#05070C;box-shadow:0 1px 0 var(--line);transition:background-color .25s,box-shadow .25s}
+.js header{background:linear-gradient(180deg,rgba(5,7,12,.9),rgba(5,7,12,.55) 60%,rgba(5,7,12,0));box-shadow:none}
+.js header.solid{background:#05070C;box-shadow:0 1px 0 var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 21px/1 var(--f-head);letter-spacing:-0.01em;white-space:nowrap}
+.mark{width:34px;height:34px;border-radius:6px;background:var(--y);color:#05070C;display:grid;place-items:center;font:800 15px var(--f-num);font-stretch:85%;flex-shrink:0}
+nav.main{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
+nav.main a{text-decoration:none;color:var(--mute);padding:10px 0}nav.main a:hover{color:var(--ink)}
+.mot{display:flex;align-items:center;gap:8px;background:none;border:1px solid #2A3240;color:var(--mute);font:500 13px var(--f-body);border-radius:6px;padding:9px 14px;cursor:pointer;min-height:44px;flex-shrink:0;white-space:nowrap}
+.mot[aria-pressed="true"]{background:var(--ink);color:#05070C;border-color:var(--ink)}
+.mot:hover{color:var(--ink);border-color:#3A4352}
+.sub{text-decoration:none;font-weight:600;font-size:15px;color:#05070C;background:var(--y);padding:12px 18px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+.sub .s{display:none}
+@media(max-width:600px){header .wrap{gap:10px}.logo{font-size:18px;gap:8px}.mark{width:30px;height:30px;font-size:13px}.sub .l{display:none}.sub .s{display:inline}.sub{padding:12px 14px}.mot .ml{display:none}.mot{width:44px;height:44px;padding:0;justify-content:center}}
+@media(max-width:380px){.logo .wm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:900px){nav.main{display:none}.mot{margin-left:auto}}
+/* story: one sticky stage, four chapters, three filmed transitions */
+.story{position:relative}
+.js .story{height:calc(var(--story-vh,920) * 1vh)}
+.stage{position:relative}
+.js .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#05070C url(still.jpg) center/cover no-repeat;background-image:image-set(url(still.webp) type("image/webp"),url(still.jpg) type("image/jpeg"))}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+#gl.on{opacity:1}
+.js .stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(5,7,12,.94) 0%,rgba(5,7,12,.74) 34%,rgba(5,7,12,0) 62%),linear-gradient(180deg,rgba(5,7,12,.5) 0%,rgba(5,7,12,0) 14%)}
+.js .stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:rgba(5,7,12,0);transition:background-color .6s}
+.js .stage.no3d.later::before{background:rgba(5,7,12,.74)}
+.js .stage::after{transition:opacity .25s}.js .stage.glare::after{opacity:.12}
+.lab{position:absolute;z-index:2;transform:translate(-50%,-100%);text-align:center;pointer-events:none;white-space:nowrap;transition:opacity .35s}
+.lab b{display:block;font:800 clamp(28px,3vw,46px)/1 var(--f-num);font-stretch:78%;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+.lab .pc{display:block;font:400 14px/1.2 var(--f-mono);color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums;font-style:normal}
+.lab span{font-size:13px;color:var(--cool);text-shadow:0 0 10px #05070C,0 0 2px #05070C}
+.lab.a b,.lab.a .pc{color:var(--y)}
+.chs{position:relative}
+.js .chs{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ch{padding:120px 0 60px}
+.js .ch{position:absolute;inset:0;display:flex;align-items:center;padding:96px 0 120px;opacity:0}
+.js .ch:not(.vis) .copy{pointer-events:none}
+.js .ch[data-k="0"]{opacity:1}
+.lab{opacity:0}
+.ch .wrap{width:100%}
+.copy{max-width:540px;padding-left:clamp(0px,6vw,92px);pointer-events:auto}
+.promise{font:400 15px/1.45 var(--f-body);color:var(--mute);margin:0 0 22px;max-width:430px}
+.kick{font:400 14px/1.45 var(--f-mono);color:var(--y);margin:0 0 14px}
+.kick .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.kick .dot.w{background:var(--cool)}.kick .dot.y{background:var(--y)}
+.num{font:800 clamp(104px,13vw,200px)/.84 var(--f-num);font-stretch:72%;letter-spacing:-0.015em;font-variant-numeric:tabular-nums;margin:0}
+.num small{font-size:.48em;letter-spacing:-0.03em;margin-left:.04em}
+.rule{width:84px;height:3px;background:var(--y);margin:22px 0 18px}
+.say{font:500 clamp(26px,2.5vw,38px)/1.14 var(--f-head);letter-spacing:-0.01em;margin:0 0 18px;text-wrap:balance}
+.fcap{font:400 16px/1.4 var(--f-body);color:var(--mute);margin:-6px 0 14px}
+.src{font:400 13px/1.5 var(--f-mono);color:var(--mute);text-decoration:none;border-bottom:1px solid #3A4352;padding-bottom:2px}
+.srcl{font:400 12.5px/1.6 var(--f-mono);color:var(--mute);margin:0;max-width:470px}.srcs-s{display:none}.srcl a{color:var(--mute);text-decoration:none;border-bottom:1px solid #3A4352}.srcl a:hover{color:var(--ink);border-color:var(--y)}
+.src:hover{color:var(--ink);border-color:var(--y)}
+.funnel{display:grid;gap:10px;margin:4px 0 20px;max-width:440px}
+.fh{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;font:400 11.5px/1.3 var(--f-mono);color:var(--mute);margin-bottom:2px}.fh span:first-child{text-align:right}
+.fr{display:grid;grid-template-columns:64px minmax(0,1fr) 58px;align-items:center;gap:14px;font:400 13px/1.2 var(--f-mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.fr span{text-align:right}.fr b{color:var(--ink);font-weight:600}
+.fr i{display:block;height:2px;background:#2A3240;position:relative}
+.fr i::before{content:"";position:absolute;left:0;top:-1px;height:4px;width:var(--v);background:var(--y);border-radius:2px}
+.fr i::after{content:"";position:absolute;left:50%;top:-7px;height:16px;width:1px;background:var(--ink);opacity:.7}
+.next{margin-top:26px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.next i{display:block;width:1px;height:30px;background:linear-gradient(var(--y),transparent)}
+/* chapter rail, legend */
+.rail{display:none}
+.js .rail{position:absolute;z-index:4;left:clamp(14px,2.2vw,34px);top:50%;transform:translateY(-50%);display:grid;gap:6px}
+.rail button{all:unset;cursor:pointer;display:grid;grid-template-columns:18px auto;gap:10px;align-items:center;padding:8px 6px;border-radius:6px;color:var(--mute);font:400 13px/1.1 var(--f-mono);min-height:32px}
+.rail button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.rail .rc{font:400 11px/1 var(--f-mono);color:var(--mute);padding:0 6px 4px;opacity:0;transition:opacity .3s}.rail:hover .rc,.rail:focus-within .rc{opacity:1}
+.rail button i{width:10px;height:10px;border-radius:50%;border:1.5px solid #7D8797;justify-self:center;transition:all .3s}
+.rail button span{display:grid;opacity:.0;transition:opacity .3s;white-space:nowrap}
+.rail button span em{font:400 11px var(--f-body);font-style:normal;color:var(--mute)}
+.rail:hover button span,.rail button.on span,.rail button:focus-visible span{opacity:1}
+.rail button.on{color:var(--ink)}.rail button.on i{background:var(--y);border-color:var(--y);transform:scale(1.25)}
+.legend{display:none}
+.js .legend{display:flex;position:absolute;z-index:4;right:clamp(16px,3vw,44px);bottom:22px;gap:16px;align-items:center;font-size:13px;color:var(--mute);background:rgba(5,7,12,.82);border:1px solid var(--line);border-radius:6px;padding:8px 14px;transition:opacity .3s}
+.js .stage.moving .legend,.js .stage.no3d .legend{opacity:0}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.legend .ly{background:var(--y);box-shadow:0 0 10px var(--y)}.legend .lw{background:var(--cool);box-shadow:0 0 10px var(--cool)}
+@media(max-width:900px),(max-aspect-ratio:23/20){
+ .js .stage::after{background:linear-gradient(0deg,rgba(5,7,12,.98) 0%,rgba(5,7,12,.93) 44%,rgba(5,7,12,0) 64%),linear-gradient(180deg,rgba(5,7,12,.6) 0%,rgba(5,7,12,0) 14%)}
+ .js .ch{align-items:flex-end;padding:0 0 calc(64px + 3vh)}
+ .copy{padding-left:0}
+ .num{font-size:92px}.say{font-size:23px;margin-bottom:12px}.rule{margin:14px 0 12px}.promise{font-size:14px;margin-bottom:14px}
+ .next{display:none}.funnel{gap:6px;margin-bottom:12px}.fcap{font-size:14px;margin:-4px 0 8px}.srcl{font-size:11.5px}.fh{display:none}
+ .lab{white-space:normal;width:124px}.lab span{display:block;font-size:12px;line-height:1.25}
+ .ch[data-k="3"] .num{font-size:64px}.ch[data-k="3"] .say{font-size:21px}.ch[data-k="3"] .kick{margin-bottom:8px}.srcs-s{display:block}.srcs-l{display:none}
+ .js .stage.k3::after{background:linear-gradient(0deg,rgba(5,7,12,.98) 0%,rgba(5,7,12,.94) 58%,rgba(5,7,12,0) 80%),linear-gradient(180deg,rgba(5,7,12,.6) 0%,rgba(5,7,12,0) 14%)}
+ .js .rail{left:0;right:0;top:auto;bottom:14px;transform:none;display:flex;justify-content:center;gap:4px}
+ .rail button{grid-template-columns:auto;justify-items:center;gap:4px;padding:4px 10px;min-height:44px;min-width:44px;box-sizing:border-box}
+ .rail button span{opacity:1;font-size:12px}.rail button span em{display:none}.rail .rc{display:none}
+ .js .legend{display:none}
 }
-@media(min-width:800px) and (max-width:1079px){.videos:has(#s-all:checked) .tile:first-child{grid-column:auto}.videos:has(#s-all:checked) .tile:first-child .ti{font-size:1.75rem}}
-@media(min-width:1080px){.videos:has(#s-all:checked) .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
-.videos:has(#s-athletics:checked) .ti{font-size:3.2rem}
-.videos:has(#s-all:checked) .tile:first-child{grid-row:span 2}
-.videos:has(#s-all:checked) .tile:first-child .art{background:repeating-linear-gradient(90deg,var(--g) 0 16.667%,#0B6B40 16.667% 33.334%);flex:1;aspect-ratio:auto;min-height:0;position:relative}
-.videos:has(#s-all:checked) .tile:first-child .art svg{position:absolute;inset:0}
-.videos:has(#s-all:checked) .tile:first-child .panel{flex:none;padding:22px}
-.videos:has(#s-all:checked) .tile:first-child .ti{font-size:3.4rem}
-.videos:has(#s-all:checked) .tile:first-child .src{font-size:1rem}
-.videos:has(#s-all:checked) .tile:first-child .no{font-size:4rem}
-}
-@media(max-width:480px){label{flex-basis:40%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* lower sections */
+.band{padding:clamp(80px,11vw,150px) 0;border-top:1px solid var(--line)}
+.band h2{font:500 clamp(40px,5vw,68px)/1.02 var(--f-head);letter-spacing:-0.015em;margin:0 0 14px}
+.lede{color:var(--mute);max-width:620px;margin:0 0 48px;font-size:18px}
+.rows{border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,1.5fr) minmax(0,1.4fr);gap:clamp(18px,3vw,48px);align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.r .n{font:800 clamp(60px,7vw,104px)/.88 var(--f-num);font-stretch:72%;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+.r .c b{display:block;font:500 clamp(21px,2.1vw,27px)/1.2 var(--f-head);letter-spacing:-0.005em;margin-bottom:6px}
+.r .c span{font-size:15px;color:var(--mute)}
+.r .c em{display:block;font:400 12.5px/1.5 var(--f-mono);font-style:normal;color:var(--mute);margin-top:10px}.r .c em a{text-decoration:none;border-bottom:1px solid #3A4352}.r .c em a:hover{color:var(--ink);border-color:var(--y)}
+.r svg{width:100%;height:auto;display:block;overflow:visible}
+.r .lg{font-size:13px;color:#8D97A8;margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.r .lg i{font-style:normal;color:var(--ink)}
+.bars{display:grid;gap:12px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13px;color:#8D97A8}.bars b{color:var(--ink);font-weight:600}.bars i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:#2A3240;position:relative}.bars i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);border-radius:2px}
+@media(max-width:860px){.r{grid-template-columns:1fr;gap:14px;padding:28px 0}}
+.series{border-top:1px solid var(--line)}
+.ser{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
+.ser .sn{font:500 clamp(28px,3.2vw,46px)/1.05 var(--f-head);letter-spacing:-0.01em}
+.ser .sd{color:var(--mute);font-size:16px}
+@media(max-width:860px){.ser{grid-template-columns:1fr;gap:8px}}
+.trail{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.trail li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,240px);gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+.trail .tn{font:800 48px/.9 var(--f-num);font-stretch:72%;color:var(--y)}
+.trail h3{font:500 clamp(26px,2.6vw,34px)/1.1 var(--f-head);margin:0 0 6px}
+.trail p{margin:0;color:var(--mute);font-size:16px;max-width:560px}
+.trail .tl{font:400 13px/1.45 var(--f-mono);color:var(--mute);text-align:right}.trail .tl b{display:block;font:800 30px/1 var(--f-num);font-stretch:72%;color:var(--ink);margin-bottom:4px}
+@media(max-width:860px){.trail li{grid-template-columns:44px minmax(0,1fr);gap:8px 16px}.trail .tl{grid-column:2;text-align:left}.trail .tn{font-size:38px}}
+.more{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;font-size:16px}
+.more a{text-decoration:none;border-bottom:1px solid var(--y);padding-bottom:3px}
+.fol{border-top:1px solid var(--line)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.fl .fp{font:500 clamp(28px,3.2vw,46px)/1.05 var(--f-head);letter-spacing:-0.01em}
+.fl .fh{color:var(--mute)}
+.fl .fa{font-weight:600;color:#05070C;background:var(--y);border-radius:6px;padding:12px 20px;font-size:15px;white-space:nowrap}
+.endcta .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;text-decoration:none;font-weight:600;font-size:16px}
+.btn.y{background:var(--y);color:#05070C}.btn.o{border:1px solid #3A4352;color:var(--ink)}.btn.o:hover{border-color:var(--y)}
+.fl:hover .fp{color:var(--y)}
+@media(max-width:860px){.fl{grid-template-columns:1fr auto}.fl .fh{grid-column:1;order:3}}
+.srcs{color:var(--mute);max-width:900px;padding-left:20px;font-size:15px}
+.srcs li{margin-bottom:10px}.srcs a{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:48px 0 70px;color:var(--dim);font-size:15px}
+footer p{max-width:780px;margin:0 0 16px}
+footer a{color:var(--mute)}
+.flashnum{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;opacity:0;font:800 clamp(130px,21vw,340px)/1 var(--f-num);font-stretch:72%;letter-spacing:-0.015em;color:#05070C;font-variant-numeric:tabular-nums}
+/* test the luck yourself (simulator) */
+.sim{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:860px){.sim{grid-template-columns:1fr}}
+.strip{display:flex;gap:3px;margin:0}.strip i{flex:1;height:26px;border-radius:3px;background:var(--y)}.strip i.s{background:var(--cool)}.strip i.o{opacity:.5}.strip i.s{background:transparent;box-shadow:inset 0 0 0 2px var(--cool)}
+.sl{font:400 13px/1.5 var(--f-mono);color:var(--mute);margin:10px 0 28px}.sl b{color:var(--ink);font-weight:600}
+.sk{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 14px}.sk i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--y)}.sk i.s{background:transparent;box-shadow:inset 0 0 0 2px var(--cool)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 22px}
+.ctl label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.ctl select{font:500 16px var(--f-body);color:var(--ink);background:#0B0F17;border:1px solid #3A4352;border-radius:6px;min-height:48px;padding:0 14px}
+.ctl select:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+button.btn{border:0;cursor:pointer;font-family:var(--f-body)}button.btn.o{background:none;border:1px solid #3A4352}
+.res{border-top:1px solid var(--line);padding-top:18px;min-height:120px}
+.res .rn{font:800 clamp(64px,8vw,104px)/.9 var(--f-num);font-stretch:72%;font-variant-numeric:tabular-nums;color:var(--y);display:block}
+.res p{margin:8px 0 0;color:var(--ink);font-size:17px}.res .rn{margin-bottom:8px}.res .rm{color:var(--mute);font:400 13px/1.5 var(--f-mono)}
+.r .c em a,.more a{display:inline-block;padding:12px 0}.r .c em.w,.r .c em.pf{margin-top:2px}
+@media(max-width:860px){.how{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}}
+.how{font-size:15px;color:var(--mute);max-width:620px}.how p{margin:0 0 12px}.how a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){#gl,header,.legend{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#latest">Skip to the latest numbers</a>
+<header><div class="wrap">
+<a class="logo" href="#top"><span class="mark" aria-hidden="true">N°</span><span class="wm">Headline Numbers</span></a>
+<nav class="main" aria-label="Main"><a href="#latest">Latest numbers</a><a href="#series">Series</a><a href="#check">How we check</a><a href="#follow">Follow</a></nav>
+<button class="mot" id="mot" type="button" aria-pressed="false" aria-label="Reduce motion"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="M7 4.5v11M13 4.5v11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ml">Reduce motion</span></button>
+<a class="sub" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1" aria-label="Subscribe on YouTube"><span class="l">Subscribe on YouTube</span><span class="s" aria-hidden="true">Subscribe</span></a>
+</div></header>
 
-.go{font-weight:800;font-size:.9375rem;margin-bottom:12px}nav a{white-space:nowrap}
-.who a,.bon a{display:inline-block;padding:6px 0}
-@media(min-width:800px) and (max-width:979px){nav{gap:18px}.wide{display:none}}
-.check{background:var(--b);color:#fff}.check :focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--k)}
-.check .btn.line:hover{color:var(--b)}.who a{color:inherit;text-underline-offset:4px}
-.rules{list-style:none;padding:0;display:grid;gap:22px;margin:26px 0 30px}
-h3{font-size:1.875rem;line-height:1;font-weight:900;font-stretch:62%;text-transform:uppercase;word-spacing:.07em}.rules p{margin-top:5px;max-width:46ch}
-.bon{position:relative;align-self:center;background:#fff;color:var(--k);padding:42px 24px 38px;box-shadow:5px 9px 0 rgba(0,0,0,.24)}
-.bon:before,.bon:after{content:"";position:absolute;left:14px;right:14px;border-top:3px dashed var(--b)}.bon:before{top:14px}.bon:after{bottom:14px}
-.dg{font-size:clamp(6rem,13vw,10rem);line-height:.8;font-weight:900;font-stretch:62%;padding-bottom:20px;border-bottom:5px solid var(--k);white-space:nowrap}
-.bon dl>div{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:11px 0;border:0;border-bottom:1px solid #b9c0ca;line-height:1.35}.bon dl>div:last-child{border:0;padding-bottom:0}
-.bon dt{font-size:1.0625rem;font-weight:800;font-stretch:100%;text-transform:none;letter-spacing:0;line-height:1.35;margin:0}.bon dd{font-size:1.0625rem}.bon a{color:var(--b);text-underline-offset:3px;font-weight:700}
-.more{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:28px;font-weight:700;font-size:1.125rem}.more span{flex:1 1 280px;max-width:44ch}
-</style></head><body>
-<a class="skip" href="#videos">Skip to the videos</a>
-<header><a class="brand" href="#top" aria-label="Headline Numbers, home"><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg><span>Headline<br>Numbers</span></a>
-<nav aria-label="Main"><a href="#videos">Videos</a><a href="#counter">Ronaldo counter</a><a href="#check">How we check</a></nav>
-<a class="btn ink sm" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe<span class="wide"> on YouTube</span></a></header>
 <main id="top">
-<section class="hero"><div class="wrap">
-<h1><span class="lead">Kipchoge’s 2018 marathon record</span>
-<span class="stage"><svg class="lanes" viewBox="0 0 1000 800" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path d="M252 0L-700 800M314 0L-400 800M376 0L-100 800M438 0L200 800M500 0L500 800M562 0L800 800M624 0L1100 800M686 0L1400 800M748 0L1700 800" stroke="#fff" stroke-width="7"/></svg><span class="bib"><span class="strip"><i></i>would now lose by<i></i></span><span class="big">746<small>&nbsp;m</small></span><i class="bl"></i><i class="br"></i></span></span></h1>
-<div class="act"><p class="note">Against Sabastian Sawe’s 1:59:30, London 2026. Our math at Kipchoge’s average pace; different races. World&nbsp;Athletics, 22&nbsp;Jul&nbsp;2026.</p>
-<p class="btns"><a class="btn yel" href="https://www.youtube.com/shorts/afWY6SgHvNI">Watch the video</a><a class="btn line" href="#videos">See all nine</a></p></div>
+<section class="story" id="story" aria-label="Data story: does kicking first or second win a penalty shootout?">
+<div class="stage">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="flashnum" id="flashnum" aria-hidden="true">53.3%</div>
+<div class="lab a" id="labA" aria-hidden="true"><b id="cA">2</b><em class="pc" id="pA">13.3%</em><span>won kicking first</span></div>
+<div class="lab" id="labB" aria-hidden="true"><b id="cB">13</b><em class="pc" id="pB">86.7%</em><span>won kicking second</span></div>
+<nav class="rail" id="rail" aria-label="Story chapters">
+<span class="rc" aria-hidden="true">Shootouts studied</span>
+<button type="button" data-k="0" class="on" aria-current="step" aria-label="15 World Cup: chapter 1 of 4, 15 shootouts at the men's World Cup"><i></i><span>15 <em>World Cup</em></span></button>
+<button type="button" data-k="1" aria-label="129 2010 study: chapter 2 of 4, 129 shootouts"><i></i><span>129 <em>2010 study</em></span></button>
+<button type="button" data-k="2" aria-label="540 2012 study: chapter 3 of 4, 540 shootouts"><i></i><span>540 <em>2012 study</em></span></button>
+<button type="button" data-k="3" aria-label="7,116 2025 study: chapter 4 of 4, 7,116 shootouts"><i></i><span>7,116 <em>2025 study</em></span></button>
+</nav>
+<p class="legend" aria-hidden="true"><span><i class="ly"></i>won kicking first</span><span><i class="lw"></i>won kicking second</span><span>one light = one shootout</span></p>
+<div class="chs">
+<article class="ch" data-k="0"><div class="wrap"><div class="copy">
+<p class="promise">The number behind the sports headline. Always with a named, dated source.</p>
+<p class="kick"><i class="dot w" aria-hidden="true"></i>Myth vs Data · team kicking second · last 15 men's World Cup shootouts</p>
+<p class="num">86.7<small>%</small></p>
+<div class="rule"></div>
+<h1 class="say">Kicking second won 13 of the last 15 World Cup shootouts.</h1>
+<a class="src" href="https://theanalyst.com/articles/penalty-shootout-does-going-first-or-second-matter">Source: The Analyst (Opta), 9 Jul 2026</a>
+<p class="next"><i></i>Fluke or pattern? Scroll through the bigger studies.</p>
+</div></div></article>
+<article class="ch" data-k="1"><div class="wrap"><div class="copy">
+<p class="kick"><i class="dot y" aria-hidden="true"></i>Team kicking first · 2010 study, 129 shootouts</p>
+<p class="num">60.5<small>%</small></p>
+<div class="rule"></div>
+<h2 class="say">A famous study said the opposite: kicking first won 78 of 129.</h2>
+<a class="src" href="https://doi.org/10.1257/aer.100.5.2548">Source: Apesteguia &amp; Palacios-Huerta, AER, 2010</a>
+</div></div></article>
+<article class="ch" data-k="2"><div class="wrap"><div class="copy">
+<p class="kick"><i class="dot y" aria-hidden="true"></i>Team kicking first · 2012 study, 540 shootouts</p>
+<p class="num">53.3<small>%</small></p>
+<div class="rule"></div>
+<h2 class="say">With 540 shootouts the edge shrinks; it could just be luck.</h2>
+<a class="src" href="https://doi.org/10.1287/mnsc.1120.1516">Source: Kocher, Lenz &amp; Sutter, via Pipke 2025</a>
+</div></div></article>
+<article class="ch" data-k="3"><div class="wrap"><div class="copy">
+<p class="kick"><i class="dot y" aria-hidden="true"></i>Team kicking first · 2025 study, 7,116 shootouts</p>
+<p class="num">50.2<small>%</small></p>
+<div class="rule"></div>
+<h2 class="say">The biggest study: a coin toss.</h2>
+<p class="fcap">The extremes came from small samples.</p>
+<div class="funnel" role="img" aria-label="Won by the team kicking first: 13.3% of 15 shootouts, 43.6% of all 39 World Cup shootouts, 60.5% of 129, 53.3% of 540, 50.2% of 7,116. 50% would be a coin toss.">
+<div class="fh" aria-hidden="true"><span>Shootouts</span><span>Won by team kicking first · line: 50%</span></div>
+<div class="fr"><span>15</span><i style="--v:13.3%"></i><b>13.3%</b></div>
+<div class="fr"><span>39</span><i style="--v:43.6%"></i><b>43.6%</b></div>
+<div class="fr"><span>129</span><i style="--v:60.5%"></i><b>60.5%</b></div>
+<div class="fr"><span>540</span><i style="--v:53.3%"></i><b>53.3%</b></div>
+<div class="fr"><span>7,116</span><i style="--v:50.2%"></i><b>50.2%</b></div>
+</div>
+<p class="srcl srcs-s">Sources: <a href="https://theanalyst.com/articles/penalty-shootout-does-going-first-or-second-matter">The Analyst 2026</a> (15, 39) · <a href="https://doi.org/10.1257/aer.100.5.2548">Apesteguia 2010</a> · <a href="https://doi.org/10.1287/mnsc.1120.1516">Kocher 2012</a> · <a href="https://doi.org/10.1016/j.joep.2025.102816">Pipke 2025</a></p>
+<p class="srcl srcs-l">Sources: <a href="https://theanalyst.com/articles/penalty-shootout-does-going-first-or-second-matter">The Analyst (Opta), 2026</a> for 15 and 39 · <a href="https://doi.org/10.1257/aer.100.5.2548">Apesteguia &amp; Palacios-Huerta, 2010</a> · <a href="https://doi.org/10.1287/mnsc.1120.1516">Kocher, Lenz &amp; Sutter, 2012, via Pipke</a> · <a href="https://doi.org/10.1016/j.joep.2025.102816">Pipke, Journal of Economic Psychology, 2025</a></p>
+</div></div></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="luck" aria-labelledby="luck-h"><div class="wrap">
+<h2 id="luck-h">Test the luck yourself</h2>
+<p class="lede">Kicking second won 13 of the last 15 men's World Cup shootouts. Is that a pattern, or could luck do it? We replay all 39 World Cup shootouts with a fair coin, thousands of times, and count how often one side wins 13 of 15 in a row.</p>
+<div class="sim">
+<div>
+<p class="sk" aria-hidden="true"><span><i></i>won kicking first</span><span><i class="s"></i>won kicking second</span></p>
+<div class="strip" id="real" role="img" aria-label="The real record: 39 men's World Cup shootouts from 1982 to 2026. Kicking second won 22 of 39, including 13 of the last 15."></div>
+<p class="sl">The real record, 1982-2026: <b>39</b> shootouts. Last 15 highlighted: kicking second won <b>13</b>. <a class="src" href="#src-analyst">The Analyst (Opta), 9 Jul 2026</a></p>
+<div class="strip" id="fake" role="img" aria-label="A fair-coin replay will appear here after you flip the coins."></div>
+<p class="sl" id="fake-l">A fair-coin replay will appear here.</p>
+</div>
+<div>
+<form class="ctl" id="simf">
+<label for="simn">Replays<select id="simn"><option value="1000">1,000</option><option value="10000" selected>10,000</option><option value="100000">100,000</option></select></label>
+<button class="btn y" type="submit">Flip the coins</button>
+</form>
+<div class="res"><div id="simo" role="status" aria-live="polite" aria-atomic="true"><p>Press Flip the coins. Each replay is 39 shootouts, each a 50/50 coin flip.</p></div><p class="rm" id="simm"></p></div>
+<noscript><p>The coin flips need JavaScript. Our own run of 200,000 fair replays: 6.4%, about 1 in 16.</p></noscript>
+</div>
+</div>
+<div class="how">
+<p><b>What we count.</b> One replay = all 39 men's World Cup shootouts, each won by either side with a 50% chance. A replay counts if one side, first or second, wins 13 or more of any 15 in a row. Each press uses a new fixed starting point (seed), so anyone can repeat our result.</p>
+<p><b>Why the odds change with the question.</b> Ask "any 15 in a row, either side" and our 200,000-replay run says 6.4%, about 1 in 16: close to the chance of four heads in a row (6.25%). Ask "the last 15, kicking second only" and it's 0.37%. But nobody chose "the last 15" before looking, so the first question is the fairer one. Count streaks of any length from 8 to 39 that are as unlikely as 13 of 15, and it's about 1 in 8: that is the figure you'll see in our Short on this record. Data: <a href="#src-analyst">The Analyst (Opta), 9 Jul 2026</a>, and the free dataset <a href="https://github.com/martj42/international_results">martj42/international_results</a> (same counts); simulation by Headline Numbers, 23 Dec 2026.</p>
+</div>
 </div></section>
-<section class="videos" id="videos"><div class="wrap">
-<span id="latest"></span><span id="series"></span><div class="vh"><div><h2>All nine videos</h2><p class="sub">Tap a number to watch it on YouTube.</p></div>
-<fieldset><legend class="sr">Show videos by sport</legend>
-<label class="f-all"><input type="radio" name="s" id="s-all" checked><span>All <b>9</b></span></label><label class="f-football"><input type="radio" name="s" id="s-football"><span>Football <b>6</b></span></label><label class="f-basketball"><input type="radio" name="s" id="s-basketball"><span>Basketball <b>2</b></span></label><label class="f-athletics"><input type="radio" name="s" id="s-athletics"><span>Athletics <b>1</b></span></label></fieldset></div>
-<ol reversed class="tiles"><li class="tile football"><a href="https://www.youtube.com/shorts/zfDj0b5a8cM">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax meet"><rect x="66.66666666666667" width="67.5" height="270" fill="#0B6B40"/><rect x="200" width="67.5" height="270" fill="#0B6B40"/><rect x="333.3333333333333" width="67.5" height="270" fill="#0B6B40"/><path d="M47.7 28V270M75.4 28V270M103.1 28V270M130.8 28V270M158.5 28V270M186.2 28V270M213.9 28V270M241.6 28V270M269.29999999999995 28V270M297 28V270M324.7 28V270M352.4 28V270M20 55.7H380M20 83.4H380M20 111.1H380M20 138.8H380M20 166.5H380M20 194.2H380M20 221.9H380M20 249.6H380" stroke="#fff" stroke-width="1.6" opacity=".34" fill="none"/><path d="M20 274V24H380V274" fill="none" stroke="#fff" stroke-width="12"/><g class="ob"><text x="200" y="72" font-size="40" fill="#fff" text-anchor="middle">KICKING FIRST WON</text><text x="200" y="194" font-size="140" fill="#F9D65C" text-anchor="middle">50.2%</text><g transform="translate(171 210) scale(0.29)"><circle cx="100" cy="100" r="96" fill="#fff"/><path d="M100 62L136 88L122 131H78L64 88Z" fill="#0B0F14"/><path d="M100 62V6M136 88L190 70M122 131L155 178M78 131L45 178M64 88L10 70" stroke="#0B0F14" stroke-width="8"/><path d="M76 8L100 26L124 8Q100 0 76 8ZM196 90L180 74L190 50Q200 70 196 90ZM4 90L20 74L10 50Q0 70 4 90ZM142 184L150 164L174 160Q160 178 142 184ZM58 184L50 164L26 160Q40 178 58 184Z" fill="#0B0F14"/></g></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>9</span><span class="sport">Football<br><time datetime="2026-12-28">28 Dec 2026</time></span></span>
-<strong class="ti">Is it better to kick second in a penalty shootout?</strong><span class="go">▶ Watch</span><span class="src">50.2% won by the team kicking first, in 7,116 shootouts. Pipke, J. Economic Psychology, 2025</span></span></a></li>
-<li class="tile football"><a href="https://www.youtube.com/shorts/a_P1hOL7-fo">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice"><rect x="66.66666666666667" width="67.5" height="270" fill="#0B6B40"/><rect x="200" width="67.5" height="270" fill="#0B6B40"/><rect x="333.3333333333333" width="67.5" height="270" fill="#0B6B40"/><path d="M47.7 28V270M75.4 28V270M103.1 28V270M130.8 28V270M158.5 28V270M186.2 28V270M213.9 28V270M241.6 28V270M269.29999999999995 28V270M297 28V270M324.7 28V270M352.4 28V270M20 55.7H380M20 83.4H380M20 111.1H380M20 138.8H380M20 166.5H380M20 194.2H380M20 221.9H380M20 249.6H380" stroke="#fff" stroke-width="1.6" opacity=".34" fill="none"/><path d="M20 274V24H380V274" fill="none" stroke="#fff" stroke-width="12"/><g class="ob"><text x="200" y="72" font-size="40" fill="#fff" text-anchor="middle">SCORED IN SHOOTOUTS</text><text x="200" y="194" font-size="140" fill="#F9D65C" text-anchor="middle">74.9%</text></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>8</span><span class="sport">Football<br><time datetime="2026-12-27">27 Dec 2026</time></span></span>
-<strong class="ti">Why penalties go wrong more often in a shootout</strong><span class="go">▶ Watch</span><span class="src">82.6% go in during normal play, 74.9% in shootouts. Vollmer et al., PLOS ONE, 9 Dec 2024</span></span></a></li>
-<li class="tile athletics"><a href="https://www.youtube.com/shorts/afWY6SgHvNI">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice"><path d="M104 0L-240 270M128 0L-130 270M152 0L-20 270M176 0L90 270M200 0L200 270M224 0L310 270M248 0L420 270M272 0L530 270M296 0L640 270" stroke="#fff" stroke-width="3.5" opacity=".4"/><g class="ob"><g transform="rotate(-4 200 140) translate(24 32) scale(.6)"><rect x="6" y="12" width="588" height="356" rx="14" opacity=".22"/><rect width="588" height="356" rx="14" fill="#fff"/><path d="M0 66V14Q0 0 14 0H574Q588 0 588 14V66Z" fill="#F9D65C"/><circle cx="30" cy="33" r="9" fill="#0B0F14"/><circle cx="558" cy="33" r="9" fill="#0B0F14"/><circle cx="30" cy="326" r="9" fill="#0B0F14"/><circle cx="558" cy="326" r="9" fill="#0B0F14"/><text x="294" y="49" font-size="42" fill="#0B0F14" text-anchor="middle">WOULD NOW LOSE BY</text><text x="294" y="284" font-size="215" fill="#0B0F14" text-anchor="middle">746 m</text></g></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>7</span><span class="sport">Athletics<br><time datetime="2026-12-27">27 Dec 2026</time></span></span>
-<strong class="ti">Kipchoge’s 2018 marathon record would now lose by 746 meters</strong><span class="go">▶ Watch</span><span class="src">Our math at average pace; different races. World Athletics, 22 Jul 2026</span></span></a></li>
-<li class="tile basketball"><a href="https://www.youtube.com/shorts/5lx8Ix5aq2I">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice"><path d="M0 60H400M70 270V60M330 270V60M70 200A130 90 0 0 0 330 200" fill="none" stroke="#0B0F14" stroke-width="3" opacity=".22"/><g class="ob"><rect x="50" y="18" width="300" height="196" rx="8" fill="#fff" stroke="#0B0F14" stroke-width="10"/><text x="200" y="176" font-size="190" fill="#0B0F14" text-anchor="middle">2×</text><path d="M138 222L158 280M262 222L242 280M168 222L186 280M232 222L214 280M200 222V280M146 250H254" stroke="#fff" stroke-width="5"/><rect x="128" y="208" width="144" height="14" rx="7" fill="#0B0F14"/></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>6</span><span class="sport">Basketball<br><time datetime="2026-12-26">26 Dec 2026</time></span></span>
-<strong class="ti">Cooper Flagg doubled LeBron’s teenage record</strong><span class="go">▶ Watch</span><span class="src">Regular-season 40-point games before turning 20: Flagg 6, LeBron 3. NBA.com stats, checked 25 Dec 2026</span></span></a></li>
-<li class="tile football"><a href="https://www.youtube.com/shorts/07gBR86khXo">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice"><rect x="66.66666666666667" width="67.5" height="270" fill="#0B6B40"/><rect x="200" width="67.5" height="270" fill="#0B6B40"/><rect x="333.3333333333333" width="67.5" height="270" fill="#0B6B40"/><g class="ob"><g transform="translate(14 -2) scale(.93)"><path d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z" fill="#fff"/><path d="M128 26C160 52 240 52 272 26L258 20C232 36 168 36 142 20Z" fill="#0B0F14"/><path d="M10 137L74 179M390 137L326 179" stroke="#0B0F14" stroke-width="9" fill="none"/><path d="M94 158L110 230L102 402L94 400ZM306 158L290 230L298 402L306 400Z" fill="#000" opacity=".16"/><text x="200" y="246" font-size="138" fill="#0B0F14" text-anchor="middle">260</text></g></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>5</span><span class="sport">Football<br><time datetime="2026-12-26">26 Dec 2026</time></span></span>
-<strong class="ti">The year Haaland catches Shearer, if he keeps this pace</strong><span class="go">▶ Watch</span><span class="src">Shearer’s record is 260 (Premier League). Haaland had 127 on 19 Dec 2026 (Reuters)</span></span></a></li>
-<li class="tile football"><a href="https://www.youtube.com/shorts/11er1JgovVw">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice"><rect x="66.66666666666667" width="67.5" height="270" fill="#0B6B40"/><rect x="200" width="67.5" height="270" fill="#0B6B40"/><rect x="333.3333333333333" width="67.5" height="270" fill="#0B6B40"/><g class="ob"><g transform="translate(14 -2) scale(.93)"><path d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z" fill="#0B0F14"/><path d="M128 26C160 52 240 52 272 26L258 20C232 36 168 36 142 20Z" fill="#F9D65C"/><path d="M10 137L74 179M390 137L326 179" stroke="#F9D65C" stroke-width="9" fill="none"/><path d="M94 158L110 230L102 402L94 400ZM306 158L290 230L298 402L306 400Z" fill="#000" opacity=".16"/><text x="200" y="237.84" font-size="122" fill="#F9D65C" text-anchor="middle">1974</text></g></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>4</span><span class="sport">Football<br><time datetime="2026-12-25">25 Dec 2026</time></span></span>
-<strong class="ti">Man United could go down for the first time since 1974</strong><span class="go">▶ Watch</span><span class="src">1974 was the last time they went down. AFP, 21 Dec 2026</span></span></a></li>
-<li class="tile basketball"><a href="https://www.youtube.com/shorts/XoEosaR-8JM">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice"><path d="M0 60H400M70 270V60M330 270V60M70 200A130 90 0 0 0 330 200" fill="none" stroke="#0B0F14" stroke-width="3" opacity=".22"/><g class="ob"><path d="M118 14H152C156 74 244 74 248 14H282C280 72 296 104 326 118V280H74V118C104 104 120 72 118 14Z" fill="#fff"/><path d="M118 14C120 72 104 104 74 118M282 14C280 72 296 104 326 118M152 14C156 74 244 74 248 14" fill="none" stroke="#0B0F14" stroke-width="9"/><path d="M74 124L92 190L86 280H74ZM326 124L308 190L314 280H326Z" opacity=".14"/><text x="200" y="236" font-size="138" fill="#0B0F14" text-anchor="middle">6/16</text></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>3</span><span class="sport">Basketball<br><time datetime="2026-12-25">25 Dec 2026</time></span></span>
-<strong class="ti">6 of 16: Cooper Flagg’s teenage 40-point record</strong><span class="go">▶ Watch</span><span class="src">Flagg has 6 of the 16 regular-season 40-point games by NBA teenagers. NBA.com stats, checked 25 Dec 2026</span></span></a></li>
-<li class="tile football"><a href="https://www.youtube.com/shorts/yWceW_3gy70">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice"><rect x="66.66666666666667" width="67.5" height="270" fill="#0B6B40"/><rect x="200" width="67.5" height="270" fill="#0B6B40"/><rect x="333.3333333333333" width="67.5" height="270" fill="#0B6B40"/><path d="M47.7 28V270M75.4 28V270M103.1 28V270M130.8 28V270M158.5 28V270M186.2 28V270M213.9 28V270M241.6 28V270M269.29999999999995 28V270M297 28V270M324.7 28V270M352.4 28V270M20 55.7H380M20 83.4H380M20 111.1H380M20 138.8H380M20 166.5H380M20 194.2H380M20 221.9H380M20 249.6H380" stroke="#fff" stroke-width="1.6" opacity=".34" fill="none"/><path d="M20 274V24H380V274" fill="none" stroke="#fff" stroke-width="12"/><g class="ob"><text x="200" y="188" font-size="164" fill="#F9D65C" text-anchor="middle">13/15</text><circle cx="53" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="74" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="95" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="116" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="137" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="158" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="179" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="200" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="221" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="242" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="263" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="284" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="305" cy="232" r="7.5" fill="#F9D65C" stroke="#F9D65C" stroke-width="2.5"/><circle cx="326" cy="232" r="7.5" fill="#0E7C4A" stroke="#F9D65C" stroke-width="2.5"/><circle cx="347" cy="232" r="7.5" fill="#0E7C4A" stroke="#F9D65C" stroke-width="2.5"/></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>2</span><span class="sport">Football<br><time datetime="2026-12-24">24 Dec 2026</time></span></span>
-<strong class="ti">13 of the last 15 World Cup shootouts: won kicking second</strong><span class="go">▶ Watch</span><span class="src">Over all 39 World Cup shootouts it is 22. The Analyst (Opta), 9 Jul 2026</span></span></a></li>
-<li class="tile football"><a href="https://www.youtube.com/shorts/xUraiVoj2TE">
-<span class="art"><svg class="" viewBox="0 0 400 270" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice"><rect x="66.66666666666667" width="67.5" height="270" fill="#0B6B40"/><rect x="200" width="67.5" height="270" fill="#0B6B40"/><rect x="333.3333333333333" width="67.5" height="270" fill="#0B6B40"/><g class="ob"><g transform="translate(14 -2) scale(.93)"><path d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z" fill="#F9D65C"/><path d="M128 26C160 52 240 52 272 26L258 20C232 36 168 36 142 20Z" fill="#0B0F14"/><path d="M10 137L74 179M390 137L326 179" stroke="#0B0F14" stroke-width="9" fill="none"/><path d="M94 158L110 230L102 402L94 400ZM306 158L290 230L298 402L306 400Z" fill="#000" opacity=".16"/><text x="200" y="279.6" font-size="180" fill="#0B0F14" text-anchor="middle">35</text></g></g></svg></span>
-<span class="panel"><span class="meta"><span class="no"><span class="sr">Video </span><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg>1</span><span class="sport">Football<br><time datetime="2026-12-24">24 Dec 2026</time></span></span>
-<strong class="ti">35 PL games, no clean sheet. Only 16 were O’Neil’s</strong><span class="go">▶ Watch</span><span class="src">Ipswich Town. The run ended at 35 on 26 Dec 2026. ESPN with Press Association, 20 Dec 2026</span></span></a></li></ol>
-<p class="more"><span>Does kicking first or second win a shootout? See four studies and test the luck yourself.</span><a class="btn ink" href="stories/penalty-shootouts.html">Read the full story</a></p></div></section>
-<section class="count" id="counter" aria-labelledby="ch"><div class="wrap"><div class="ct">
-<p class="upd">Running counter, updated <time datetime="2026-12-23">23 Dec 2026</time></p>
-<h2 id="ch">8&nbsp;goals to&nbsp;1,000</h2><p class="who">Cristiano Ronaldo has 992 career goals.<span>Source: <a href="https://www.espn.com/soccer/story/_/id/46751020/cristiano-ronaldo-goal-tracker-road-1000-career-goals">ESPN goal tracker</a>, 23 Dec 2026</span></p></div>
-<figure><svg class="" viewBox="-18 -18 836 344" aria-hidden="true" focusable="false" ><defs><pattern id="c" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/></pattern></defs><rect width="800" height="320" fill="#085231"/><rect x="736" width="64" height="32" fill="#F9D65C"/><rect width="800" height="320" fill="url(#c)"/><path d="M-9 326V-9H809V326" fill="none" stroke="#fff" stroke-width="18"/><text x="400" y="281" font-size="340" fill="#fff" text-anchor="middle">992</text></svg><figcaption>1,000 squares of net, one per goal. The 8 in the top corner are still open.</figcaption></figure>
+
+<section class="band endcta" aria-labelledby="endcta-h"><div class="wrap">
+<h2 id="endcta-h">Get the next number in your feed.</h2>
+<div class="ctas"><a class="btn y" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe on YouTube</a><a class="btn o" href="https://www.tiktok.com/@headlinenumbers">Follow on TikTok</a></div>
 </div></section>
-<section class="check" id="check"><div class="wrap"><div><span id="mission"></span><h2>How we check</h2>
-<ul class="rules"><li><h3>One number per story</h3><p>With a comparison that shows what it means.</p></li>
-<li><h3>A source under every number</h3><p>Named and dated, so you can look it up yourself.</p></li>
-<li><h3>Corrections in public</h3><p>When we get something wrong, it goes in a log anyone can read.</p></li></ul>
-<p class="btns"><a class="btn yel" href="method.html">Read the full method</a><a class="btn line" href="corrections.html">See all corrections</a></p></div>
-<div class="bon"><p class="dg">746 m</p><dl>
-<div><dt>Then</dt><dd>2:01:39, Eliud Kipchoge, Berlin 2018</dd></div>
-<div><dt>Now</dt><dd>1:59:30, Sabastian Sawe, London, 26 Apr 2026</dd></div>
-<div><dt>Gap</dt><dd>129 seconds</dd></div>
-<div><dt>Our math</dt><dd>129 seconds at Kipchoge’s average pace is about 746 m. Different races, courses and days.</dd></div>
-<div><dt>Source</dt><dd><a href="https://worldathletics.org/news/press-releases/ratified-world-records-sawe-ehammer-charlton-mcrae-yan-duplantis-assefa">World Athletics</a>, 22 Jul 2026</dd></div></dl></div></div></section>
-<section class="sub-s" id="subscribe"><svg class="pat" viewBox="0 0 1500 600" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" fill="#EFC842"><path transform="translate(-40 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(130 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(300 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(470 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(640 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(810 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(980 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1150 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1320 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1490 -40) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(-125 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(45 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(215 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(385 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(555 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(725 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(895 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1065 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1235 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1405 130) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(-40 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(130 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(300 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(470 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(640 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(810 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(980 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1150 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1320 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1490 300) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(-125 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(45 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(215 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(385 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(555 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(725 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(895 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1065 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1235 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/><path transform="translate(1405 470) scale(.36)" d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z"/></svg><div class="wrap">
-<svg class="kit" viewBox="0 0 400 420" aria-hidden="true" focusable="false" ><path d="M128 26C160 52 240 52 272 26L334 50L396 146L332 188L306 158V402Q200 418 94 402V158L68 188L4 146L66 50Z" fill="#0B0F14"/><path d="M128 26C160 52 240 52 272 26L258 20C232 36 168 36 142 20Z" fill="#F9D65C"/><path d="M10 137L74 179M390 137L326 179" stroke="#F9D65C" stroke-width="9" fill="none"/><path d="M94 158L110 230L102 402L94 400ZM306 158L290 230L298 402L306 400Z" fill="#000" opacity=".16"/><g transform="translate(118 150) scale(1.46)" fill="#F9D65C"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></g></svg>
-<div><span id="follow"></span><h2>The number behind the headline</h2><p class="sub">One big sports number per video. Find us as @headlinenumbers.</p>
-<p class="btns"><a class="btn ink" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1">Subscribe on YouTube</a><a class="btn out" href="https://www.tiktok.com/@headlinenumbers">TikTok</a><a class="btn out" href="https://www.instagram.com/headlinenumbers/">Instagram</a></p></div></div></section>
+
+<section class="band" id="latest"><div class="wrap">
+<h2>Latest numbers</h2>
+<p class="lede">Every number comes with a comparison and a named, dated source.</p>
+<div class="rows" id="rows"></div>
+</div></section>
+
+<section class="band" id="series"><div class="wrap">
+<h2>Series</h2>
+<p class="lede">Three recurring formats, on YouTube, TikTok and Instagram.</p>
+<div class="series">
+<div class="ser"><h3 class="sn">Football in Numbers</h3><p class="sd">The number behind this week's biggest football story, within a day.</p></div>
+<div class="ser"><h3 class="sn">Myth vs Data</h3><p class="sd">A belief everyone repeats, tested against the biggest study we can find.</p></div>
+<div class="ser"><h3 class="sn">Which is higher?</h3><p class="sd">Two numbers, one guess. The answer, with its source.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+<p class="kick" id="mission">One number behind every sports headline. Always sourced.</p>
+<h2>How we check every number</h2>
+<p class="lede">A number means little on its own. So every Short shows what it's compared with, right under it.</p>
+<ol class="trail">
+<li><span class="tn" aria-hidden="true">1</span><div><h3>Find</h3><p>The one number that changes how you see the story, plus what to compare it with.</p></div><span class="tl"><b>1</b>number per story</span></li>
+<li><span class="tn" aria-hidden="true">2</span><div><h3>Check</h3><p>We go to the original wherever we can, and say so when we can't.</p></div><span class="tl"><b>1</b>named, dated source under every number</span></li>
+<li><span class="tn" aria-hidden="true">3</span><div><h3>Correct</h3><p>Got something wrong? We fix it in public and log it.</p></div><span class="tl"><b>1</b>public corrections log</span></li>
+</ol>
+<div class="more"><a href="https://headline-numbers.com/method.html">Read the full method</a><a href="https://headline-numbers.com/corrections.html">See all corrections</a></div>
+</div></section>
+
+<section class="band" id="follow"><div class="wrap">
+<h2>Follow us where you watch</h2>
+<p class="lede">Same checked numbers, cut to fit each app.</p>
+<div class="fol">
+<a class="fl" href="https://www.youtube.com/@headlinenumbers?sub_confirmation=1"><span class="fp">YouTube</span><span class="fh">@headlinenumbers · Shorts, grouped in series</span><span class="fa">Subscribe</span></a>
+<a class="fl" href="https://www.tiktok.com/@headlinenumbers"><span class="fp">TikTok</span><span class="fh">@headlinenumbers · every number, searchable by sport</span><span class="fa">Follow</span></a>
+<a class="fl" href="https://www.instagram.com/headlinenumbers/"><span class="fp">Instagram</span><span class="fh">@headlinenumbers · Reels and carousels</span><span class="fa">Follow</span></a>
+</div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ol class="srcs">
+<li id="src-analyst">Segar, D. (9 July 2026). <a href="https://theanalyst.com/articles/penalty-shootout-does-going-first-or-second-matter">Does going first or second in a penalty shootout matter?</a> <i>The Analyst</i> (Opta/Stats Perform): 13 of the last 15 men's World Cup shootouts, and all 4 in 2026, were won by the team going second; the full World Cup record is 22 of 39.</li>
+<li id="src-pipke">Pipke, D. (2025). No evidence of first-mover advantage in a large sample of penalty shootouts. <i>Journal of Economic Psychology</i> 108, 102816. <a href="https://doi.org/10.1016/j.joep.2025.102816">doi:10.1016/j.joep.2025.102816</a></li>
+<li id="src-aer">Apesteguia, J. &amp; Palacios-Huerta, I. (2010). Psychological Pressure in Competitive Environments. <i>American Economic Review</i> 100(5), 2548–2564. <a href="https://doi.org/10.1257/aer.100.5.2548">doi:10.1257/aer.100.5.2548</a></li>
+<li id="src-kls">Kocher, M.G., Lenz, M.V. &amp; Sutter, M. (2012). <i>Management Science</i> 58(8), 1585–1591: 540 shootouts, as reported in Pipke (2025), Table 1. <a href="https://doi.org/10.1287/mnsc.1120.1516">doi:10.1287/mnsc.1120.1516</a></li>
+<li id="src-ipswich">Ipswich: ESPN with Press Association (<a href="https://www.espn.com/soccer/story/_/id/50838835">20 Dec 2026</a>) and <a href="https://www.skysports.com/football/brighton-vs-ipswich/report/559597">Sky Sports match report</a> (20 Dec 2026).</li>
+<li id="src-vanours25">van Ours, J.C. (12 Sep 2025). For What It's Worth: Outcome Bias in Managerial Decisions. Tinbergen Institute Discussion Paper <a href="https://papers.tinbergen.nl/25054.pdf">TI 2025-054</a>: 52 mid-season Premier League changes, Tables 2 and 3.</li>
+<li id="src-vanours">van Ours, J.C. (17 Aug 2026). Dust in the Wind: Causes and Consequences of Managerial Replacements. Tinbergen Institute Discussion Paper <a href="https://papers.tinbergen.nl/26059.pdf">TI 2026-059</a> (working paper): Eredivisie, Table 4.</li>
+<li id="src-mccarrick">McCarrick, D. et al. (2021). Home advantage during the COVID-19 pandemic. <i>Psychology of Sport and Exercise</i> 56, 102013. <a href="https://doi.org/10.1016/j.psychsport.2021.102013">doi:10.1016/j.psychsport.2021.102013</a></li>
+</ol>
+</div></section>
 </main>
-<footer><div class="wrap"><svg class="mark" viewBox="0 0 112 100" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0H19L42 47V0H60V100H41L18 53V100H0Z"/><path fill-rule="evenodd" d="M68 0H112V52H68ZM82 14V38H98V14Z"/><path d="M68 64H112V79H68Z"/></svg><p>Edited by Tim B., independent, no sponsors. AI tools assist with research, writing, voice and animation; every number is checked against its source and a person approves every video.</p><p><a href="mailto:headlinenumbers@proton.me">headlinenumbers@proton.me</a><br><a href="stories/">Stories</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></p></div></footer>
+
+<footer><div class="wrap">
+<p>Headline Numbers is edited by Tim B., an independent editor with no sponsors. AI tools help us research, write, voice and animate; every number is checked against its source and every video is approved by a person before it goes out. Spotted an error? Email <a href="mailto:headlinenumbers@proton.me">headlinenumbers@proton.me</a></p>
+<p>The 3D scene is our own illustration: no real stadium, club or player.</p>
+</div></footer>
+
+<script>
+{
+/* Latest numbers as thin-line charts (SVG strings, values from data/facts) */
+const Y = '#FFD43B', G = '#6B7587', W = '#DCE6F5';
+const ticks = (n, split, marker) => {
+  const w = 600, step = w / n;
+  let s = `<svg viewBox="0 0 ${w} 40" aria-hidden="true">`;
+  for (let i = 0; i < n; i++) s += `<line x1="${(i + 0.5) * step}" x2="${(i + 0.5) * step}" y1="8" y2="36" stroke="${i < split ? G : Y}" stroke-width="${Math.min(8, Math.max(2, step * 0.32))}" stroke-linecap="round"/>`;
+  if (marker) s += `<line x1="${marker * step}" x2="${marker * step}" y1="0" y2="40" stroke="${W}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  return s + '</svg>';
+};
+const seg = (parts) => {
+  const w = 600, tot = parts.reduce((a, p) => a + p.v, 0); let x = 0, s = `<svg viewBox="0 0 ${w} 16" aria-hidden="true">`;
+  for (const p of parts) { const pw = p.v / tot * w; if (pw > 0) s += `<rect x="${x}" y="5" width="${Math.max(0, pw - 4)}" height="6" rx="3" fill="${p.c}"/>`; x += pw; }
+  return s + '</svg>';
+};
+const prog = (v, max) => `<svg viewBox="0 0 600 16" aria-hidden="true"><line x1="2" x2="598" y1="8" y2="8" stroke="#2A3240" stroke-width="4" stroke-linecap="round"/><line x1="2" x2="${598 * v / max}" y1="8" y2="8" stroke="${Y}" stroke-width="4" stroke-linecap="round"/><line x1="598" x2="598" y1="0" y2="16" stroke="${W}" stroke-width="1.5"/></svg>`;
+const bars = (rows) => `<div class="bars">${rows.map(r => `<div><span>${r.t}</span><b>${r.v}</b><i style="--w:${r.f * 100}%;--c:${r.c}"></i></div>`).join('')}</div>`;
+const slope = (a, b) => `<svg viewBox="0 0 600 70" aria-hidden="true"><line x1="40" x2="560" y1="${66 - a * 150}" y2="${66 - b * 150}" stroke="${Y}" stroke-width="3" stroke-linecap="round"/><line x1="40" x2="40" y1="0" y2="70" stroke="#2A3240" stroke-width="1.5"/><line x1="560" x2="560" y1="0" y2="70" stroke="#2A3240" stroke-width="1.5"/></svg>`;
+const lg = (...items) => `<div class="lg">${items.map(t => `<span>${t}</span>`).join('')}</div>`;
+const ROWS = [
+  { n: '35', b: 'Premier League games without a clean sheet', s: 'Ipswich Town: a Premier League record. 19 came before Gary O\'Neil, 16 under him. He was sacked on 20 Dec 2026.', w: [['YouTube', 'https://www.youtube.com/shorts/xUraiVoj2TE'], ['TikTok', 'https://www.tiktok.com/@headlinenumbers/video/7722650767135493409'], ['Instagram', 'https://www.instagram.com/reel/DhT2I5KqLNV/']], e: 'ESPN/PA, Sky Sports · 20 Dec 2026', id: 'src-ipswich', p: 'numbers/ipswich-35.html', v: ticks(35, 19, 34) + lg('<i>19</i> in 2024-25, before O\'Neil', '<i>16</i> in 2026-27, under him', 'dashed line = old record, 34') },
+  { n: '+0.32', b: 'points per game after a mid-season manager change', s: 'Premier League, after a bad run. But the gap didn\'t close: 4.19 points behind the odds when the manager went, and still 4.19 behind at season end.', e: 'van Ours, TI 2025-054, 12 Sep 2025', id: 'src-vanours25', v: bars([{ t: 'Behind the odds when the manager went', v: '4.19', f: 1, c: Y }, { t: 'Still behind at season end', v: '4.19', f: 1, c: G }]) },
+  { n: '+0.21', b: 'points per game after a coach change in the Eredivisie', s: 'Dutch league, 31 changes, 2018/19 to 2024/25. Clubs in a similar slump that kept their coach improved too (+0.38); statistically, no difference.', e: 'van Ours, TI 2026-059, 17 Aug 2026', id: 'src-vanours', v: bars([{ t: 'Coach changed', v: '+0.21', f: 0.21 / 0.38, c: Y }, { t: 'Similar slump, coach kept', v: '+0.38', f: 1, c: G }]) },
+  { n: '0.22', b: 'extra points per home game, with no fans in the stadium', s: 'Empty stadiums almost halved home advantage.', e: 'McCarrick et al., 2021', id: 'src-mccarrick', v: slope(0.39, 0.22) + lg('With fans <i>0.39</i>', 'without fans <i>0.22</i>') },
+];
+document.getElementById('rows').innerHTML = ROWS.map(r => `<div class="r"><div class="n">${r.n}</div><div class="c"><b>${r.b}</b><span>${r.s}</span><em>Source: <a href="#${r.id}">${r.e}</a></em>${r.p ? `<em class="pf"><a href="${r.p}">Proof page: every source, the chart and what we don't know</a></em>` : ''}${r.w ? `<em class="w">Watch the Short: ${r.w.map(x => `<a href="${x[0+1]}">${x[0]}</a>`).join(' · ')}</em>` : ''}</div><div>${r.v}</div></div>`).join('');
+}
+</script>
+<script>
+{
+/* Test the luck yourself: seeded fair-coin simulation (mulberry32), client-side */
+const REAL = 'aabaabaaababbbabbbbbbbbbaaaaaaabbaaaaaa'; /* a = kicking second won (data/facts/penalty_first_mover.md) */
+const N = 39, W = 15, K = 13, SEED0 = 20261223;
+let seed = SEED0;
+const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const paint = (el, h, from) => { el.innerHTML = h.map((x, i) => `<i class="${x ? 's' : ''}${from >= 0 && (i < from || i >= from + W) ? ' o' : ''}"></i>`).join(''); };
+paint(document.getElementById('real'), [...REAL].map(c => c === 'a'), N - W);
+const best = h => { let s = 0, at = -1, hi = -1, lo = 99, ah = 0, al = 0; for (let i = 0; i < N; i++) { s += h[i]; if (i >= W) s -= h[i - W]; if (i >= W - 1) { if (s > hi) { hi = s; ah = i - W + 1; } if (s < lo) { lo = s; al = i - W + 1; } } } return hi >= K ? [hi, ah, 'second'] : lo <= W - K ? [W - lo, al, 'first'] : null; };
+const f = document.getElementById('simf'), out = document.getElementById('simo'), fake = document.getElementById('fake'), fl = document.getElementById('fake-l');
+const mot = document.getElementById('mot'), mm = document.getElementById('simm'), sysRM = matchMedia('(prefers-reduced-motion: reduce)');
+f.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const n = +document.getElementById('simn').value, r = rng(seed); let hits = 0, ex = null, exh = null;
+  for (let j = 0; j < n; j++) { const h = new Array(N); for (let i = 0; i < N; i++) h[i] = r() < 0.5 ? 1 : 0; const b = best(h); if (b) { hits++; if (!ex) { ex = b; exh = h; } } }
+  const p = hits / n, moe = 1.96 * Math.sqrt(p * (1 - p) / n), oneIn = p > 0 ? Math.round(1 / p) : 0;
+  const pct = x => (x * 100).toFixed(1) + '%';
+  out.innerHTML = `<p><span class="rn">${pct(p)}</span>In ${hits.toLocaleString('en-GB')} of ${n.toLocaleString('en-GB')} fair replays, one side won 13 of 15 in a row somewhere.${oneIn ? ` That's about 1 in ${oneIn}.` : ''}</p>`;
+  mm.textContent = `Seed ${seed} · margin of error ±${pct(moe)} · our 200,000-replay run: 6.4%`;
+  if (ex) { paint(fake, exh, ex[1]); fake.setAttribute('aria-label', `A fair-coin replay: in shootouts ${ex[1] + 1} to ${ex[1] + W}, the team kicking ${ex[2]} won ${ex[0]} of 15 by pure chance.`); fl.textContent = `A fair-coin replay that did it: kicking ${ex[2]} won ${ex[0]} of 15 in a row (highlighted), by chance alone.`; }
+  else { fake.innerHTML = ''; fake.setAttribute('aria-label', 'No replay in this batch reached 13 of 15.'); fl.textContent = 'No replay in this batch reached 13 of 15.'; }
+  if (mot.getAttribute('aria-pressed') !== 'true' && !sysRM.matches && out.animate) out.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
+  seed++;
+});
+}
+</script>
+<script type="module">
+
+const Q = new URLSearchParams(location.search);
+const story = document.getElementById('story'), canvas = document.getElementById('gl');
+const chs = [...document.querySelectorAll('.ch')], rail = [...document.querySelectorAll('#rail button')];
+const labA = document.getElementById('labA'), labB = document.getElementById('labB');
+const cA = document.getElementById('cA'), cB = document.getElementById('cB'), pA = document.getElementById('pA'), pB = document.getElementById('pB');
+const mot = document.getElementById('mot'), hdr = document.querySelector('header'), stage = document.querySelector('.stage');
+
+/* ---------- motion preference: system setting, overridable with the header button ---------- */
+let motionOff = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try { const s = localStorage.getItem('hn-motion'); if (s) motionOff = s === 'off'; } catch (e) {}
+const motUI = () => { mot.setAttribute('aria-pressed', String(motionOff)); };
+motUI();
+mot.addEventListener('click', () => { motionOff = !motionOff; try { localStorage.setItem('hn-motion', motionOff ? 'off' : 'on'); } catch (e) {} motUI(); });
+
+/* ---------- scroll layout: four chapters (holds) joined by three filmed transitions ---------- */
+let SEG = [], TOTAL = 0, mobile = false, sTop = 0;
+const layout = () => {
+  mobile = innerWidth < 900 || innerWidth / innerHeight < 1.15;
+  const hold = 100, trans = mobile ? 75 : 90;
+  SEG = []; let x = 0;
+  for (let k = 0; k < 4; k++) { SEG.push({ type: 'hold', k, a: x, b: x + hold }); x += hold; if (k < 3) { SEG.push({ type: 'trans', k, a: x, b: x + trans }); x += trans; } }
+  TOTAL = x; story.style.setProperty('--story-vh', String(TOTAL + 100));
+  sTop = story.getBoundingClientRect().top + scrollY;
+};
+layout();
+const segAt = p => SEG.find(s => p >= s.a && p <= s.b) || SEG[SEG.length - 1];
+const holdOf = k => SEG.find(s => s.type === 'hold' && s.k === k);
+const SWITCH = [0.45 * 0.14 + 0.86, 0.66, 0.5];   // where each transition hands over to the next chapter
+const chapterAt = (s, t) => s.type === 'hold' ? s.k : (t >= SWITCH[s.k] ? s.k + 1 : s.k);
+rail.forEach(b => b.addEventListener('click', () => {
+  const h = holdOf(+b.dataset.k);
+  scrollTo({ top: sTop + (h.a + (h.k ? 30 : 0)) * innerHeight / 100, behavior: motionOff ? 'auto' : 'smooth' });
+}));
+addEventListener('resize', () => { layout(); });
+document.fonts && document.fonts.ready.then(layout);
+
+/* ---------- the 3D scene (skipped on software renderers: the poster stays) ---------- */
+let S3 = null;
+const start3D = async () => {   // after first paint: the page is readable and scrollable before three.js arrives
+  try {
+    const [THREE, a, b, c, d, e] = await Promise.all([import('three'), import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'),
+      import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/ShaderPass.js'), import('three/addons/postprocessing/OutputPass.js')]);
+    S3 = makeScene(THREE, a.EffectComposer, b.RenderPass, c.UnrealBloomPass, d.ShaderPass, e.OutputPass);
+  } catch (err) { S3 = null; }
+  if (!S3) stage.classList.add('no3d');
+};
+const kick3D = () => { if ('requestIdleCallback' in window) requestIdleCallback(start3D, { timeout: 1500 }); else setTimeout(start3D, 200); };
+// three.js (~700 KB) is fetched only after the page has loaded and painted, so it never competes with the first screen
+if (document.readyState === 'complete') setTimeout(kick3D, 700); else addEventListener('load', () => setTimeout(kick3D, 700), { once: true });
+
+function makeScene(THREE, EffectComposer, RenderPass, UnrealBloomPass, ShaderPass, OutputPass) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const glc = renderer.getContext(), dbg = glc.getExtension('WEBGL_debug_renderer_info');
+  const gpu = dbg ? String(glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+  if (/swiftshader|llvmpipe|software/i.test(gpu) && !Q.has('force3d')) { renderer.dispose(); return null; }
+
+  const STATES = [{ a: 2, b: 13 }, { a: 78, b: 51 }, { a: 288, b: 252 }, { a: 3572, b: 3544 }];
+  const NMAX = 3572 + 3544, SPOT = new THREE.Vector3(0, 0.12, 11), GOAL = new THREE.Vector3(0, 1.2, -0.4);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05070c); scene.fog = new THREE.FogExp2(0x060910, 0.022);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 200);
+
+  /* pitch, lines */
+  const tex = (() => {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 2048; const g = c.getContext('2d');
+    for (let i = 0; i < 24; i++) { g.fillStyle = i % 2 ? '#123322' : '#163c28'; g.fillRect(0, i * 2048 / 24, 1024, 2048 / 24 + 1); }
+    const img = g.getImageData(0, 0, 1024, 2048), d = img.data;
+    for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 22; d[i] += n * 0.6; d[i + 1] += n; d[i + 2] += n * 0.6; }
+    g.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+  })();
+  const pitch = new THREE.Mesh(new THREE.PlaneGeometry(80, 72), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }));
+  pitch.rotation.x = -Math.PI / 2; pitch.position.z = 26; pitch.receiveShadow = true; scene.add(pitch);
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xe8edf3, transparent: true, opacity: 0.62 });
+  const strip = (x1, z1, x2, z2, w = 0.12) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(Math.hypot(x2 - x1, z2 - z1), w), lineMat); m.rotation.x = -Math.PI / 2; m.rotation.z = -Math.atan2(z2 - z1, x2 - x1); m.position.set((x1 + x2) / 2, 0.012, (z1 + z2) / 2); scene.add(m); };
+  strip(-30, 0, 30, 0); strip(-9.16, 0, -9.16, 5.5); strip(9.16, 0, 9.16, 5.5); strip(-9.16, 5.5, 9.16, 5.5);
+  strip(-20.16, 0, -20.16, 16.5); strip(20.16, 0, 20.16, 16.5); strip(-20.16, 16.5, 20.16, 16.5);
+  const arcA = Math.acos(5.5 / 9.15); let prev = null;
+  for (let i = 0; i <= 28; i++) { const t = -arcA + 2 * arcA * i / 28, p = [9.15 * Math.sin(t), 11 + 9.15 * Math.cos(t)]; if (prev) strip(prev[0], prev[1], p[0], p[1], 0.11); prev = p; }
+  const spot = new THREE.Mesh(new THREE.CircleGeometry(0.12, 24), lineMat); spot.rotation.x = -Math.PI / 2; spot.position.set(0, 0.013, 11); scene.add(spot);
+
+  /* goal and net */
+  const postMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, emissive: 0xffffff, emissiveIntensity: 0.25 });
+  for (const x of [-3.66, 3.66]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.44, 24), postMat); p.position.set(x, 1.22, 0); p.castShadow = true; scene.add(p); }
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 7.44, 24), postMat); bar.rotation.z = Math.PI / 2; bar.position.set(0, 2.44, 0); bar.castShadow = true; scene.add(bar);
+  const netPts = [], D = 1.9, HB = 2.15, M = 0.16;
+  const sag = (u, v) => 0.14 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+  const back = (u, v) => [-3.66 + 7.32 * u, HB * v, -D - sag(u, v)];
+  const top = (u, v) => [-3.66 + 7.32 * u, 2.44 + (HB - 2.44) * v, -D * v - 0.05 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v)];
+  const side = s => (u, v) => [s * 3.66, (2.44 + (HB - 2.44) * u) * v, -D * u];
+  const grid = (f, nu, nv) => { for (let i = 0; i <= nu; i++) for (let k = 0; k < 16; k++) netPts.push(...f(i / nu, k / 16), ...f(i / nu, (k + 1) / 16)); for (let j = 0; j <= nv; j++) for (let k = 0; k < 24; k++) netPts.push(...f(k / 24, j / nv), ...f((k + 1) / 24, j / nv)); };
+  grid(back, Math.round(7.32 / M), Math.round(HB / M)); grid(top, Math.round(7.32 / M), Math.round(D / M)); grid(side(-1), Math.round(D / M), Math.round(2.4 / M)); grid(side(1), Math.round(D / M), Math.round(2.4 / M));
+  const netGeo = new THREE.BufferGeometry(); netGeo.setAttribute('position', new THREE.Float32BufferAttribute(netPts, 3));
+  const net = new THREE.LineSegments(netGeo, new THREE.LineBasicMaterial({ color: 0xdfe7f2, transparent: true, opacity: 0.3 })); scene.add(net);
+
+  /* floodlights with beams; two visible lamps behind the goal for the glare cut */
+  scene.add(new THREE.HemisphereLight(0x5d7396, 0x0b130d, 0.5));
+  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(255,255,255,.65)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const lamps = [];
+  const flood = (x, y, z, color, intensity, tx, tz, shadow, beam, lamp) => {
+    const L = new THREE.SpotLight(color, intensity, 0, 0.36, 0.75, 0); L.position.set(x, y, z); L.target.position.set(tx, 0, tz); scene.add(L, L.target);
+    if (shadow) { L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.0004; L.shadow.camera.near = 10; L.shadow.camera.far = 80; }
+    const dir = new THREE.Vector3(tx - x, -y, tz - z), len = dir.length();
+    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      uniforms: { uColor: { value: new THREE.Color(color) }, uOpacity: { value: beam } },
+      vertexShader: `varying vec3 vN; varying vec3 vV; varying float vT; void main(){ vT = uv.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform vec3 uColor; uniform float uOpacity; varying vec3 vN; varying vec3 vV; varying float vT; void main(){ float f = pow(abs(dot(vN, vV)), 2.0); float a = uOpacity * f * smoothstep(0.0, 0.9, vT); gl_FragColor = vec4(uColor * a, a); }` });
+    const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.4, len * Math.tan(0.36) * 0.9, len, 48, 1, true), mat);
+    cone.position.set(x + dir.x / 2, y + dir.y / 2, z + dir.z / 2); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir.clone().normalize()); scene.add(cone);
+    if (lamp) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(color).multiplyScalar(3.2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.set(x, y, z); sp.scale.set(3.2, 3.2, 1); scene.add(sp); lamps.push(sp); }
+  };
+  flood(-24, 26, 20, 0xfff1dc, 3.2, -1, 3, true, 0.03, false);
+  flood(24, 26, 20, 0xfff1dc, 3.0, 1, 3, false, 0.03, false);
+  flood(-30, 14, -34, 0xc4d4ff, 1.5, 2, 6, false, 0.07, true);
+  flood(30, 14, -34, 0xc4d4ff, 1.5, -2, 6, false, 0.07, true);
+  const LAMP = new THREE.Vector3(-30, 14, -34);
+
+  /* dust */
+  const dN = 1400, dPos = new Float32Array(dN * 3), dSeed = new Float32Array(dN);
+  for (let i = 0; i < dN; i++) { dPos[i * 3] = (Math.random() - 0.5) * 30; dPos[i * 3 + 1] = Math.random() * 10; dPos[i * 3 + 2] = -6 + Math.random() * 24; dSeed[i] = Math.random(); }
+  const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3)); dGeo.setAttribute('aSeed', new THREE.BufferAttribute(dSeed, 1));
+  const dustMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uTime: { value: 0 }, uScale: { value: 1 } },
+    vertexShader: `attribute float aSeed; uniform float uTime; uniform float uScale; varying float vA; void main(){ vec3 p = position; p.y = mod(p.y + uTime * (0.05 + aSeed * 0.08), 10.0); p.x += sin(uTime * 0.2 + aSeed * 30.0) * 0.4; vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_PointSize = min((0.025 + aSeed * 0.03) * uScale / -mv.z, 3.0); vA = (0.25 + 0.35 * aSeed) * smoothstep(3.0, 9.0, -mv.z); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(1.0, 0.95, 0.85) * vA * smoothstep(0.5, 0.0, d), 1.0); }` });
+  scene.add(new THREE.Points(dGeo, dustMat));
+
+  /* the data: every shootout is a shot of light into the net */
+  const GH = 3;
+  const pointMat = (extra) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, ...extra });
+  const makeVolley = () => {
+    const n = NMAX * (GH + 1), geo = new THREE.BufferGeometry();
+    const attr = (name, size) => { const a = new THREE.BufferAttribute(new Float32Array(n * size), size); a.setUsage(THREE.DynamicDrawUsage); geo.setAttribute(name, a); return a; };
+    const o = { geo, to: attr('aTo', 3), from: attr('aFrom', 3), meta: attr('aMeta', 4) }; geo.setAttribute('position', o.to);
+    o.mat = pointMat({ uniforms: { uTime: { value: 0 }, uStart: { value: -100 }, uFade: { value: -1 }, uDur: { value: 0.9 }, uSize: { value: 0.2 }, uScale: { value: 1 } },
+      vertexShader: `attribute vec3 aTo; attribute vec3 aFrom; attribute vec4 aMeta; uniform float uTime, uStart, uFade, uDur, uSize, uScale; varying vec3 vCol; varying float vA;
+        void main(){ float delay = aMeta.x, kind = aMeta.y, ghost = aMeta.z, vis = aMeta.w;
+          float p = clamp((uTime - uStart - delay - ghost * 0.035) / uDur, 0.0, 1.0); float e = 1.0 - pow(1.0 - p, 3.0);
+          vec3 mid = mix(aFrom, aTo, 0.5) + vec3(0.0, 1.1 + 0.9 * fract(delay * 37.0), 0.0); vec3 pos = mix(mix(aFrom, mid, e), mix(mid, aTo, e), e);
+          float g = ghost < 0.5 ? 1.0 : (p < 1.0 ? 0.5 - ghost * 0.13 : 0.0); float fade = uFade < 0.0 ? 1.0 : 1.0 - clamp((uTime - uFade) / 0.45, 0.0, 1.0);
+          vA = vis * step(0.0001, p) * g * fade; vCol = kind < 0.5 ? vec3(1.0, 0.80, 0.20) : vec3(0.80, 0.87, 1.0);
+          vec4 mv = modelViewMatrix * vec4(pos, 1.0); gl_PointSize = uSize * mix(1.7, 1.0, e) * (ghost < 0.5 ? 1.0 : 0.75) * uScale / -mv.z; gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `varying vec3 vCol; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); float core = smoothstep(0.5, 0.0, d); float a = vA * smoothstep(0.5, 0.18, d); if (a < 0.01) discard; gl_FragColor = vec4(vCol * (0.55 + 2.6 * pow(core, 3.0)) * a, a); }` });
+    o.points = new THREE.Points(geo, o.mat); o.points.frustumCulled = false; scene.add(o.points); return o;
+  };
+  const volleys = [makeVolley(), makeVolley()];
+  let cur = 0, fired = -1, landed = null, clock = 0, t0Faded = false;
+  const shoot = (st, instant) => {
+    const { a, b } = STATES[st], mx = Math.max(a, b), Wd = 3.3, Hd = 2.18;
+    const cols = Math.ceil(Math.sqrt(mx * Wd / Hd)), rows = Math.ceil(mx / cols), s = Math.min(Wd / cols, Hd / rows);
+    volleys[cur].mat.uniforms.uFade.value = clock; cur = 1 - cur; t0Faded = false;
+    const v = volleys[cur], n = a + b, spread = Math.min(2.4, 0.08 + n * 0.06), dur = n < 200 ? 0.95 : 0.8;
+    const order = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    const delays = new Float32Array(n);
+    for (let i = 0; i < NMAX; i++) {
+      const vis = i < n ? 1 : 0, kind = i < a ? 0 : 1, j = kind === 0 ? i : i - a, r = Math.floor(j / cols), c = j % cols, cx = kind === 0 ? -1.83 : 1.83;
+      const tx = cx - cols * s / 2 + (c + 0.5) * s, ty = 0.13 + (r + 0.5) * s, tz = -0.32 - 0.04 * Math.sin(c * 1.7 + r), delay = vis ? order[i] / Math.max(1, n - 1) * spread : 0;
+      if (vis) delays[i] = delay;
+      for (let gh = 0; gh <= GH; gh++) { const q = i * (GH + 1) + gh; v.to.setXYZ(q, tx, ty, tz); v.from.setXYZ(q, SPOT.x + (Math.random() - 0.5) * 0.12, SPOT.y, SPOT.z + (Math.random() - 0.5) * 0.12); v.meta.setXYZW(q, delay, kind, gh, vis); }
+    }
+    v.to.needsUpdate = v.from.needsUpdate = v.meta.needsUpdate = true;
+    v.mat.uniforms.uSize.value = Math.min(s * 0.74, 0.26); v.mat.uniforms.uDur.value = dur; v.mat.uniforms.uFade.value = -1;
+    v.mat.uniforms.uStart.value = instant ? clock - 100 : clock + 0.2;
+    landed = { a, b, delays, dur, start: v.mat.uniforms.uStart.value, n };
+  };
+
+  /* the kicked ball and its light trail */
+  const FLIGHT = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.11, 11), new THREE.Vector3(0.35, 0.95, 8), new THREE.Vector3(0.8, 1.85, 4.6), new THREE.Vector3(1.25, 2.02, 1.7), new THREE.Vector3(1.6, 1.62, -0.6), new THREE.Vector3(1.72, 1.3, -1.55)]);
+  const FL = FLIGHT.getLength();
+  const ballTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#f4f6f8'; g.fillRect(0, 0, 512, 256);
+    g.strokeStyle = 'rgba(70,80,95,.55)'; g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); for (let x = 0; x <= 512; x += 8) { const y = 128 + Math.sin(x / 512 * Math.PI * 2 * 2 + i) * 70 * Math.cos(i * 1.3); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.11, 32, 16), new THREE.MeshStandardMaterial({ map: ballTex, roughness: 0.45, metalness: 0, emissive: 0xffffff, emissiveIntensity: 0.18 })); ball.visible = false; scene.add(ball);
+  const TN = 22, tPos = new Float32Array(TN * 3), tIdx = new Float32Array(TN).map((_, i) => i / (TN - 1));
+  const tGeo = new THREE.BufferGeometry(); tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3)); tGeo.setAttribute('aI', new THREE.BufferAttribute(tIdx, 1));
+  const trailMat = pointMat({ uniforms: { uScale: { value: 1 }, uA: { value: 0 } },
+    vertexShader: `attribute float aI; uniform float uScale; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = 0.2 * (1.0 - aI * 0.8) * uScale / -mv.z; vA = 1.0 - aI; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uA; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); float a = uA * vA * smoothstep(0.5, 0.0, d); gl_FragColor = vec4(vec3(1.1, 1.05, 0.9) * a, a); }` });
+  const trail = new THREE.Points(tGeo, trailMat); trail.frustumCulled = false; scene.add(trail);
+  const chase = (s) => {   // camera 3.0 m behind and 0.35 m above the ball, horizon level
+    const back = 3.0 / FL; const sp = s - back;
+    const base = sp >= 0 ? FLIGHT.getPointAt(sp) : FLIGHT.getPointAt(0).add(FLIGHT.getTangentAt(0).multiplyScalar(sp * FL));
+    return base.add(new THREE.Vector3(0, 0.35, 0));
+  };
+  const look = (s) => FLIGHT.getPointAt(Math.min(1, s + 0.07)).lerp(GOAL, 0.35);
+
+  /* type in the world: numbers that perform only during transitions */
+  const typeTex = (text) => {
+    const c = document.createElement('canvas'); c.width = 2048; c.height = 800; const g = c.getContext('2d');
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const draw = () => { g.clearRect(0, 0, c.width, c.height); g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '-8px'; if ('fontStretch' in g) g.fontStretch = 'condensed'; g.font = '800 620px Archivo, system-ui, sans-serif'; g.fillText(text, c.width / 2, c.height / 2 + 24); t.needsUpdate = true; };
+    draw(); if (document.fonts) document.fonts.load('800 620px Archivo').then(draw).catch(() => {});
+    return t;
+  };
+  const typeMat = (text, col, tm = true) => new THREE.MeshBasicMaterial({ map: typeTex(text), color: col, transparent: true, depthWrite: false, opacity: 0, toneMapped: tm });
+  const netType = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.4), typeMat('60.5%', new THREE.Color(1.3, 1.3, 1.26)));
+  netType.position.set(1.3, 1.15, -6.6); scene.add(netType);
+  const pitchType = new THREE.Mesh(new THREE.PlaneGeometry(17, 6.64), typeMat('50.2%', new THREE.Color('#FFD43B'), false));
+  pitchType.rotation.x = -Math.PI / 2; pitchType.position.set(0, 0.03, 8.4); scene.add(pitchType);
+  const flashnum = document.getElementById('flashnum');
+
+  /* post: bloom, speed blur, grain, vignette, blink and the net-grid wipe */
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.4, 0.7); composer.addPass(bloom);
+  const blur = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uStrength: { value: 0 }, uCenter: { value: new THREE.Vector2(0.5, 0.5) } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uStrength; uniform vec2 uCenter; varying vec2 vUv; void main(){ vec2 d = (vUv - uCenter) * uStrength; vec4 acc = vec4(0.0); float tot = 0.0; for (int i = 0; i < 8; i++){ float k = float(i) / 7.0; float w = 1.0 - 0.6 * k; acc += texture2D(tDiffuse, vUv - d * k) * w; tot += w; } gl_FragColor = acc / tot; }` });
+  composer.addPass(blur);
+  composer.addPass(new OutputPass());
+  const fin = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uBlink: { value: 0 }, uGrid: { value: 0 }, uGridA: { value: 0 }, uCenter: { value: new THREE.Vector2(0.5, 0.5) } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uBlink, uGrid, uGridA; uniform vec2 uRes, uCenter; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      void main(){ vec4 c = texture2D(tDiffuse, vUv);
+        float v = smoothstep(1.25, 0.3, length((vUv - 0.5) * vec2(1.25, 1.0)) * 1.3); c.rgb *= mix(0.62, 1.0, v);
+        vec2 q = (vUv - uCenter) * vec2(uRes.x / uRes.y, 1.0); float cell = mix(0.035, 0.9, uGrid * uGrid);
+        vec2 g = abs(fract(q / cell + 0.5) - 0.5) * cell; float line = 1.0 - smoothstep(0.0015, 0.0045 + uGrid * 0.004, min(g.x, g.y));
+        c.rgb += line * uGridA * vec3(0.92, 0.95, 1.0);
+        c.rgb = mix(c.rgb, vec3(1.0, 0.98, 0.94), clamp(uBlink, 0.0, 1.0));
+        c.rgb += (h(vUv * uRes + fract(uTime * 7.0) * 91.0) - 0.5) * 0.022; gl_FragColor = c; }` });
+  composer.addPass(fin);
+
+  /* camera shots for the four chapters */
+  const SH = [
+    { p: new THREE.Vector3(3.4, 1.7, 19.5), t: new THREE.Vector3(0, 1.1, 0) },
+    { p: new THREE.Vector3(-9.5, 3.1, 13.5), t: new THREE.Vector3(0, 1.1, 0) },
+    { p: new THREE.Vector3(9.0, 2.0, 11.5), t: new THREE.Vector3(0, 1.1, -0.2) },
+    { p: new THREE.Vector3(0, 1.45, 17.5), t: new THREE.Vector3(0, 1.2, -0.3) },
+  ];
+  const shotP = (k, t = 0) => { const s = SH[k]; const p = s.p.clone().sub(s.t).multiplyScalar(mobile ? 1.45 : 1).add(s.t); return p.lerp(s.t, 0.06 * t); };
+  const AERIAL = new THREE.Vector3(0, 26, 30), AERT = new THREE.Vector3(0, 0, 3);
+  const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const flightEase = x => { const a = 0.12, b = 0.08; if (x < a) return 0.5 * x * x / a / (1 - a / 2 - b / 2); if (x > 1 - b) { const y = 1 - x; return 1 - 0.5 * y * y / b / (1 - a / 2 - b / 2); } return (x - a / 2) / (1 - a / 2 - b / 2); };
+  const bump = (x, c, w) => Math.exp(-((x - c) * (x - c)) / (2 * w * w));
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+
+  let W = 1, H = 1, dpr = 1, px = 0, py = 0, tpx = 0, tpy = 0;
+  const resize = () => {
+    W = canvas.clientWidth; H = canvas.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); composer.setPixelRatio(dpr); composer.setSize(W, H);
+    camera.aspect = W / H;
+    const scale = H * dpr / (2 * Math.tan(THREE.MathUtils.degToRad(mobile ? 44 : 30) / 2));
+    volleys.forEach(v => v.mat.uniforms.uScale.value = scale); dustMat.uniforms.uScale.value = scale; trailMat.uniforms.uScale.value = scale;
+    fin.uniforms.uRes.value.set(W * dpr, H * dpr);
+  };
+  new ResizeObserver(resize).observe(canvas); resize();
+  addEventListener('pointermove', e => { tpx = e.clientX / innerWidth - 0.5; tpy = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  const v3 = new THREE.Vector3(), fmt = n => n.toLocaleString('en-US');
+  const place = (el, x, y, z) => { v3.set(x, y, z).project(camera); el.style.transform = `translate(${(v3.x * 0.5 + 0.5) * W}px, ${(-v3.y * 0.5 + 0.5) * H}px) translate(-50%, -100%)`; };
+  labA.style.left = labB.style.left = '0px'; labA.style.top = labB.style.top = '0px';
+
+  // warm every shader before the first transition so the kick never stutters
+  blur.uniforms.uStrength.value = 0.001; ball.visible = true; camera.position.copy(SH[0].p); camera.lookAt(SH[0].t);
+  renderer.compile(scene, camera); composer.render(); ball.visible = false; blur.enabled = false;
+  canvas.classList.add('on');
+
+  return {
+    update(pos, dt, still) {
+      clock += dt;
+      const s = segAt(pos), t = clamp01((pos - s.a) / (s.b - s.a)), chapter = chapterAt(s, t);
+      const P = new THREE.Vector3(), T = new THREE.Vector3();
+      let fovAdd = 0, sb = 0, blink = 0, gridV = 0, gridA = 0, ofs = 1, ballOn = false, bs = 0, lab = s.type === 'hold' ? 1 : 0;
+      if (s.type === 'hold') { P.copy(shotP(s.k, t)); T.copy(SH[s.k].t); }
+      else if (still) { const k = t < SWITCH[s.k] ? s.k : s.k + 1; P.copy(shotP(k, k === s.k ? 1 : 0)); T.copy(SH[k].t); }
+      else if (s.k === 0) {                                     // 1 -> 2: ride along with the ball into the net
+        const c0 = chase(0), l0 = look(0);
+        if (t < 0.22) { const a = ease(t / 0.22); P.copy(shotP(0, 1)).lerp(c0, a); T.copy(SH[0].t).lerp(l0, a); ofs = 1 - a; ballOn = true; bs = 0; }
+        else if (t < 0.3) { const a = (t - 0.22) / 0.08; P.copy(c0).add(new THREE.Vector3(0, -0.05 * Math.sin(Math.PI * a), 0)); T.copy(l0); ofs = 0; ballOn = true; bs = 0; blink = 0.25 * bump(a, 0.85, 0.12); }
+        else if (t < 0.86) { bs = flightEase((t - 0.3) / 0.56); P.copy(chase(bs)); T.copy(look(bs)); ofs = 0; ballOn = true; fovAdd = 5 * Math.sin(Math.PI * bs); sb = 0.035 * Math.sin(Math.PI * bs); }
+        else { const w = (t - 0.86) / 0.14; if (w < 0.45) { const fwd = FLIGHT.getTangentAt(1).multiplyScalar(w * 1.6); P.copy(chase(1)).add(fwd); T.copy(look(1)).add(fwd); ofs = 0; } else { P.copy(shotP(1, 0)); T.copy(SH[1].t); }
+          bs = 1; ballOn = w < 0.12; blink = 0.35 * bump(w, 0.45, 0.16); }
+      } else if (s.k === 1) {                                   // 2 -> 3: crane up into the floodlight glare
+        if (t < SWITCH[1]) { const a = flightEase(t / SWITCH[1]); P.copy(shotP(1, 1)).lerp(new THREE.Vector3(-13, 8, 15), a); T.copy(SH[1].t).lerp(LAMP, a * 0.92); ofs = 1 - 0.7 * a; }
+        else { P.copy(shotP(2, 0)); T.copy(SH[2].t); }
+        blink = Math.max(0, t < SWITCH[1] ? Math.pow(clamp01((t - 0.3) / (SWITCH[1] - 0.3)), 2.0) : 1 - clamp01((t - SWITCH[1]) / 0.24)) * 0.96;
+      } else {                                                  // 3 -> 4: pull back to the sky, the stream of 7,116 shots, come down
+        if (t < 0.5) { const a = flightEase(t / 0.5); P.copy(shotP(2, 1)).lerp(AERIAL, a); T.copy(SH[2].t).lerp(AERT, a); ofs = 1 - 0.7 * a; }
+        else { const a = flightEase((t - 0.5) / 0.5); P.copy(AERIAL).lerp(shotP(3, 0), a); T.copy(AERT).lerp(SH[3].t, a); ofs = 0.3 + 0.7 * a; }
+      }
+      if (chapter !== fired) { shoot(chapter, still); fired = chapter; }
+      if (!still && s.type === 'trans' && s.k === 0 && t > 0.74 && chapter === 0) { if (!t0Faded) { volleys[cur].mat.uniforms.uFade.value = clock; t0Faded = true; } }
+      else if (t0Faded && chapter === 0) shoot(0, true);
+      let netA = 0, pitchA = 0, flashA = 0;
+      if (!still && s.type === 'trans') {
+        if (s.k === 0) { if (t < 0.86) netA = 0.5 * clamp01((t - 0.72) / 0.14); else { const w = (t - 0.86) / 0.14; netA = w < 0.45 ? 0.5 + 0.35 * clamp01(w / 0.3) : 0; } }
+        if (s.k === 1) flashA = clamp01((blink - 0.55) / 0.4);
+        if (s.k === 2) pitchA = 0.9 * Math.min(clamp01((t - 0.12) / 0.3), 1 - clamp01((t - 0.58) / 0.3));
+      }
+      netType.material.opacity = netA; netType.visible = netA > 0.003;
+      pitchType.material.opacity = pitchA; pitchType.visible = pitchA > 0.003;
+      flashnum.style.opacity = flashA.toFixed(3);
+      // gentle life in the holds: drift and pointer parallax
+      if (s.type === 'hold' && !still) { px += (tpx - px) * 0.04; py += (tpy - py) * 0.04; P.x += px * 0.8 + Math.sin(clock * 0.25) * 0.12; P.y -= py * 0.35; }
+      camera.position.copy(P); camera.lookAt(T);
+      camera.fov = (mobile ? 44 : 30) + fovAdd;
+      if (mobile) camera.setViewOffset(W, H, 0, H * 0.19 * ofs, W, H); else camera.setViewOffset(W, H, -W * 0.25 * ofs, 0, W, H);
+      camera.updateProjectionMatrix();
+      // ball and trail
+      ball.visible = ballOn && !still;
+      if (ball.visible) {
+        ball.position.copy(FLIGHT.getPointAt(bs));
+        for (let i = 0; i < TN; i++) { const q = FLIGHT.getPointAt(Math.max(0, bs - i * 0.012)); tPos[i * 3] = q.x; tPos[i * 3 + 1] = q.y; tPos[i * 3 + 2] = q.z; }
+        tGeo.attributes.position.needsUpdate = true; trailMat.uniforms.uA.value = bs > 0.01 ? 0.3 : 0;
+      } else trailMat.uniforms.uA.value = 0;
+      // post
+      blur.enabled = sb > 0.002; blur.uniforms.uStrength.value = sb;
+      v3.copy(ball.position).project(camera); blur.uniforms.uCenter.value.set(v3.x * 0.5 + 0.5, v3.y * 0.5 + 0.5);
+      bloom.strength = 0.75 + 0.3 * blink;
+      fin.uniforms.uBlink.value = blink; fin.uniforms.uGrid.value = gridV; fin.uniforms.uGridA.value = gridA; fin.uniforms.uTime.value = clock;
+      volleys.forEach(v => v.mat.uniforms.uTime.value = clock); dustMat.uniforms.uTime.value = still ? 0 : clock;
+      // live counts and shares above each half of the goal
+      if (landed) {
+        const el = clock - landed.start - landed.dur; let ca = 0, cb = 0;
+        for (let i = 0; i < landed.n; i++) if (landed.delays[i] <= el) { if (i < landed.a) ca++; else cb++; }
+        cA.textContent = fmt(ca); cB.textContent = fmt(cb);
+        const tot = ca + cb, done = ca === landed.a && cb === landed.b;   // shares appear only when every light has landed
+        pA.textContent = done && tot ? (100 * ca / tot).toFixed(1) + '%' : '\u00a0'; pB.textContent = done && tot ? (100 * cb / tot).toFixed(1) + '%' : '\u00a0';
+        if (done) landed = null;
+      }
+      if (mobile && s.type === 'hold' && s.k === 3) lab = 0;
+      labA.style.opacity = labB.style.opacity = String(lab);
+      stage.classList.toggle('glare', s.type === 'trans' && s.k === 1 && blink > 0.4);
+      place(labA, -1.83, 2.95, 0); place(labB, 1.83, 2.95, 0);
+      composer.render();
+    },
+  };
+}
+
+/* ---------- the driver: damped scroll progress, never scroll-jacking ---------- */
+let pos = 0, last = performance.now(), visible = true, lastCh = -1, roll = null;
+const VALS = [86.7, 60.5, 53.3, 50.2], numNodes = chs.map(el => el.querySelector('.num').firstChild);
+new IntersectionObserver(es => { for (const e of es) visible = e.isIntersecting; }).observe(story);
+const nodamp = Q.has('nodamp');
+const frame = (now) => {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const target = Math.max(0, Math.min(TOTAL, (scrollY - sTop) / (innerHeight / 100)));
+  if (nodamp || motionOff) pos = target; else { const d = (target - pos) * (1 - Math.exp(-dt / 0.28)), cap = 160 * dt; pos += Math.max(-cap, Math.min(cap, d)); }
+  // copy: one chapter at a time, faded in and out inside its hold
+  chs.forEach((el, k) => {
+    const h = holdOf(k), fin = k === 0 ? 1 : (pos - h.a) / 18, fout = k === 3 ? 1 : (h.b - pos) / 22;
+    const a = pos < h.a - 0.01 || pos > h.b + 0.01 ? 0 : Math.max(0, Math.min(1, fin, fout));
+    el.style.opacity = a.toFixed(3); el.classList.toggle('vis', a > 0.01); el.style.transform = `translateY(${((1 - a) * 14).toFixed(1)}px)`;
+    const on = a > 0.5; if (el._on !== on) { el._on = on; el.querySelectorAll('a').forEach(x => { x.tabIndex = on ? 0 : -1; }); }
+  });
+  const s = segAt(pos), t = Math.max(0, Math.min(1, (pos - s.a) / (s.b - s.a))), ch = chapterAt(s, t);
+  hdr.classList.toggle('solid', scrollY > sTop + TOTAL * innerHeight / 100 - 2);
+  stage.classList.toggle('moving', s.type === 'trans'); stage.classList.toggle('later', ch >= 1); stage.classList.toggle('k3', ch === 3);
+  if (ch !== lastCh) {   // the big number rolls only between chapters that use the same measure (team kicking first)
+    numNodes.forEach((n, i) => { n.nodeValue = VALS[i].toFixed(1); });
+    rail.forEach(b => { const on = +b.dataset.k === ch; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    roll = lastCh >= 1 && ch >= 1 && !motionOff ? { k: ch, from: VALS[lastCh], to: VALS[ch], t0: now } : null;
+    lastCh = ch;
+  }
+  if (roll) {
+    const a = Math.min(1, (now - roll.t0) / 900), e = 1 - Math.pow(1 - a, 3), node = numNodes[roll.k];
+    node.nodeValue = (roll.from + (roll.to - roll.from) * e).toFixed(1);
+    if (a >= 1) { node.nodeValue = roll.to.toFixed(1); roll = null; }
+  }
+  if (S3 && visible) S3.update(pos, dt, motionOff);
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+</script>
 <script data-goatcounter="https://headlinenumbers.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body></html>
+</body>
+</html>
